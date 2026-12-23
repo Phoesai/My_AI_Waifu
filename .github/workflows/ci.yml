@@ -99,7 +99,7 @@ jobs:
           cache-provider: basic
       # 单测、调试包、设备测试编译（不执行）和 Lint，命令见 tools/check.sh。
       - name: Unit tests, debug build, device test compilation and lint
-        run: tools/check.sh app
+        run: chmod +x tools/check.sh gradlew && bash tools/check.sh app
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v7
