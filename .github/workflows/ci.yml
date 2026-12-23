@@ -132,7 +132,7 @@ jobs:
           cache-provider: basic
       # Go 单测和 Kotlin→网关→隧道全链路，命令见 tools/check.sh。
       - name: Relay unit and integration tests
-        run: tools/check.sh relay
+        run: chmod +x tools/check.sh gradlew && bash tools/check.sh relay
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v7
