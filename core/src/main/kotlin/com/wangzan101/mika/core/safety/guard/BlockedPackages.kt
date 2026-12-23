@@ -1,7 +1,7 @@
 package com.wangzan101.mika.core.safety.guard
 
 /**
- * Safety blocklist ported from Project_Waifu_Android for Task 1B.
+ * Safety blocklist for Task 1B (Project Waifu edition).
  *
  * Blocks automated agent actions and screen reads against Myanmar banking/wallet apps
  * and sensitive HyperOS/MIUI system security packages.
