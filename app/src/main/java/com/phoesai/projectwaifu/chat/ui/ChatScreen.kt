@@ -670,7 +670,7 @@ fun ChatScreen(
 
         val composerBottomDp = with(density) { composerHeight.toDp() }
         ScrollToBottomButton(
-            visible = showScrollToBottom,
+            visible = showScrollToBottom && !showBentoCockpit,
             onClick = {
                 if (rowCount <= 0) return@ScrollToBottomButton
                 scrollToBottomJob?.cancel()
@@ -689,19 +689,35 @@ fun ChatScreen(
                 .align(Alignment.BottomCenter)
                 .behindMenu(menuOpen) { lift.value }
                 .voiceDim(voiceHolding, reduceMotion)
-                .padding(bottom = composerBottomDp + 8.dp),
+                .padding(bottom = composerBottomDp + if (composerFocused) 8.dp else 56.dp),
             haze = haze,
             reduceMotion = reduceMotion,
         )
 
         var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
         var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
+            showBentoCockpit = false
+            railDestination = WaifuRailDestination.CHAT
+        }
         val avatarPaths by profileStore.avatarPaths.collectAsState()
         val rt = remember { Runtime.getRuntime() }
         val heapUsedMb = remember(showBentoCockpit) { ((rt.totalMemory() - rt.freeMemory()) / (1024 * 1024)).toInt() }
         val heapTotalMb = remember(showBentoCockpit) { (rt.maxMemory() / (1024 * 1024)).toInt() }
 
         if (showBentoCockpit) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(WaifuThemeTokens.OledBackground.copy(alpha = 0.45f))
+                    .clickable(
+                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        showBentoCockpit = false
+                        railDestination = WaifuRailDestination.CHAT
+                    },
+            )
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
@@ -725,41 +741,43 @@ fun ChatScreen(
             }
         }
 
-        FloatingIconRail(
-            selected = railDestination,
-            onSelect = { dest ->
-                railDestination = dest
-                when (dest) {
-                    WaifuRailDestination.CHAT -> showBentoCockpit = false
-                    WaifuRailDestination.ASSISTANT -> showBentoCockpit = !showBentoCockpit
-                    WaifuRailDestination.WORKSPACE -> {
-                        showBentoCockpit = false
-                        deviceBrowserConversation = vm.libraryTargetConversation()
+        if (!composerFocused) {
+            FloatingIconRail(
+                selected = railDestination,
+                onSelect = { dest ->
+                    railDestination = dest
+                    when (dest) {
+                        WaifuRailDestination.CHAT -> showBentoCockpit = false
+                        WaifuRailDestination.ASSISTANT -> showBentoCockpit = !showBentoCockpit
+                        WaifuRailDestination.WORKSPACE -> {
+                            showBentoCockpit = false
+                            deviceBrowserConversation = vm.libraryTargetConversation()
+                        }
+                        WaifuRailDestination.BRAIN -> {
+                            showBentoCockpit = false
+                            onOpenDrawer()
+                        }
+                        WaifuRailDestination.CONTROL -> {
+                            showBentoCockpit = false
+                            openSettings()
+                        }
                     }
-                    WaifuRailDestination.BRAIN -> {
-                        showBentoCockpit = false
-                        onOpenDrawer()
+                },
+                activePersonaName = activePersona.displayName,
+                onSelectPersona = { name ->
+                    WaifuPersona.entries.firstOrNull { it.displayName.equals(name, ignoreCase = true) }?.let {
+                        profileStore.setActivePersona(it)
                     }
-                    WaifuRailDestination.CONTROL -> {
-                        showBentoCockpit = false
-                        openSettings()
-                    }
-                }
-            },
-            activePersonaName = activePersona.displayName,
-            onSelectPersona = { name ->
-                WaifuPersona.entries.firstOrNull { it.displayName.equals(name, ignoreCase = true) }?.let {
-                    profileStore.setActivePersona(it)
-                }
-            },
-            accentColor = personaAccent,
-            reduceMotion = reduceMotion,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .behindMenu(menuOpen) { lift.value }
-                .padding(horizontal = 12.dp, vertical = 4.dp)
-                .padding(bottom = (composerBottomDp - 4.dp).coerceAtLeast(0.dp)),
-        )
+                },
+                accentColor = personaAccent,
+                reduceMotion = reduceMotion,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .behindMenu(menuOpen) { lift.value }
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .padding(bottom = (composerBottomDp - 4.dp).coerceAtLeast(0.dp)),
+            )
+        }
 
         if (showMainModel) {
             MainModelSheet(
