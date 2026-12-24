@@ -143,7 +143,7 @@
     <string name="terminal_close_body">Programs still running will be stopped too.</string>
     <string name="terminal_close_confirm">Close</string>
     <string name="terminal_retry">Open again</string>
-    <string name="terminal_task_running">Mika is working in this workspace too; changes from both sides may interfere.</string>
+    <string name="terminal_task_running">Project Waifu is working in this workspace too; changes from both sides may interfere.</string>
     <string name="terminal_copy_all">Copy all</string>
     <string name="terminal_copied">Copied</string>
     <string name="terminal_keyboard">Show keyboard</string>
