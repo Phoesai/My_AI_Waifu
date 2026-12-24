@@ -632,6 +632,14 @@ private fun ListenCard(
     s: HoldToTalk.State.Listening, title: String, engine: String, haze: HazeState?, onPlaced: (Rect) -> Unit,
 ) {
     val c = MikaTheme.colors
+    val context = LocalContext.current
+    val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+    val activePersona by profileStore.activePersona.collectAsState()
+    val (personaPrimary, personaSecondary) = when (activePersona) {
+        WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
+        WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
+        WaifuPersona.MIKASA -> WaifuColors.MikasaPrimary to WaifuColors.MikasaSecondary
+    }
     val shape = RoundedCornerShape(MikaRadius.Bubble)
     GlassBar(
         Modifier.fillMaxWidth().testTag("voice-listen").onGloballyPositioned { onPlaced(it.boundsInRoot()) }
@@ -651,6 +659,15 @@ private fun ListenCard(
                 Spacer(Modifier.weight(1f))
                 Text(ChatCopy.clock(s.elapsedMs), style = TimeText, color = c.ink3)
             }
+            QuantumHologramCard(
+                personaName = activePersona.displayName,
+                state = if (s.cancelArmed) HologramState.STANDBY else HologramState.LISTENING,
+                accentColor = if (s.cancelArmed) c.bad else if (s.sendArmed) c.ok else personaSecondary,
+                highlightColor = personaPrimary,
+                audioLevel = s.level,
+                onTapCube = {},
+                modifier = Modifier.padding(top = 8.dp),
+            )
             val heard = s.stable + s.tail
             val style = if (s.cancelArmed) ListenText.copy(textDecoration = TextDecoration.LineThrough) else ListenText
             val modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 54.dp).alpha(if (s.cancelArmed) 0.4f else 1f)
