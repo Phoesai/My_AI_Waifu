@@ -165,9 +165,10 @@ class MemoryRuntime(context: Context) {
             val s = store()
             BurmeseBiographyExtractor.recordToStore(utterance, s) { quote ->
                 MemorySource(
-                    type = "chat",
-                    ref = conversationId,
+                    type = "user_said",
                     quote = quote,
+                    conversationId = conversationId,
+                    atMs = System.currentTimeMillis(),
                 )
             }
         }.getOrDefault(emptyList())
