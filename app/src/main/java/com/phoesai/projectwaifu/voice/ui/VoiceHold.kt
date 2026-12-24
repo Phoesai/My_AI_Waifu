@@ -636,6 +636,7 @@ private fun ListenCard(
     val context = LocalContext.current
     val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
     val activePersona by profileStore.activePersona.collectAsState()
+    val ttsState by TtsPlaybackStateHolder.state.collectAsState()
     val (personaPrimary, personaSecondary) = when (activePersona) {
         WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
         WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
@@ -660,12 +661,23 @@ private fun ListenCard(
                 Spacer(Modifier.weight(1f))
                 Text(ChatCopy.clock(s.elapsedMs), style = TimeText, color = c.ink3)
             }
+            val hologramState = when {
+                s.cancelArmed -> HologramState.STANDBY
+                ttsState.isSpeaking -> HologramState.SPEAKING
+                ttsState.isLoading -> HologramState.THINKING
+                else -> HologramState.LISTENING
+            }
+            val hologramLevel = when {
+                s.cancelArmed -> 0f
+                ttsState.isSpeaking -> ttsState.audioLevel
+                else -> s.level
+            }
             QuantumHologramCard(
                 personaName = activePersona.displayName,
-                state = if (s.cancelArmed) HologramState.STANDBY else HologramState.LISTENING,
+                state = hologramState,
                 accentColor = if (s.cancelArmed) c.bad else if (s.sendArmed) c.ok else personaSecondary,
                 highlightColor = personaPrimary,
-                audioLevel = s.level,
+                audioLevel = hologramLevel,
                 onTapCube = {},
                 modifier = Modifier.padding(top = 8.dp),
             )
