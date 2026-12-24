@@ -113,6 +113,12 @@ fun MemoryScreen(vm: MemoryViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val ui by vm.ui.collectAsState()
     var searching by rememberSaveable { mutableStateOf(false) }
+    var viewMode by rememberSaveable { mutableIntStateOf(0) }
+    var selectedTier by remember { mutableStateOf(MemoryTierChip.ALL) }
+    val filteredKinds = remember(selectedTier) {
+        val target = selectedTier.mappedKind
+        if (target == null) MEMORY_KINDS else MEMORY_KINDS.filter { it.first == target }
+    }
     SubPage(
         stringResource(R.string.memory_memory), onBack,
         right = { BarIconButton(MikaIcons.Search, stringResource(R.string.search), { searching = !searching; if (!searching) vm.search("") }) },
@@ -123,7 +129,45 @@ fun MemoryScreen(vm: MemoryViewModel, onBack: () -> Unit) {
         if (searching || ui.query.isNotEmpty()) {
             SearchField(ui.query, vm::search, stringResource(R.string.search), Modifier.testTag("memory-search"))
         }
-        MemoryEntries(vm, ui, MEMORY_KINDS)
+        SegmentedControl(
+            listOf("List", "Graph"),
+            viewMode,
+            { viewMode = it },
+            Modifier.padding(top = 8.dp, bottom = 8.dp),
+            tags = listOf("memory-mode-list", "memory-mode-graph"),
+        )
+        MemoryTierChipRow(
+            selected = selectedTier,
+            onSelect = { selectedTier = it },
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+        if (viewMode == 0) {
+            MemoryEntries(vm, ui, filteredKinds)
+        } else {
+            val graphNodes = remember(ui.rows, selectedTier) {
+                val target = selectedTier.mappedKind
+                ui.rows
+                    .filter { r -> target == null || r.kind == target }
+                    .map { r ->
+                        val nodeType = when (r.kind) {
+                            MemoryKind.fact -> MemoryNodeType.PROJECT
+                            MemoryKind.preference -> MemoryNodeType.DECISION
+                            MemoryKind.procedure -> MemoryNodeType.DOC
+                        }
+                        MemoryGraphNode(
+                            id = r.id,
+                            title = r.content.take(24),
+                            type = nodeType,
+                            detail = r.content,
+                        )
+                    }
+            }
+            MemoryGraphView(
+                nodes = graphNodes,
+                edges = emptyList(),
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
     }
     MemoryMessage(vm, ui.message)
 }
