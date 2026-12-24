@@ -1,10 +1,12 @@
 package com.wangzan101.mika.core.safety.guard
 
 /**
- * Safety blocklist for Task 1B (Project Waifu edition).
+ * Safety policy for Project Waifu — Mika Edition.
  *
- * Blocks automated agent actions and screen reads against Myanmar banking/wallet apps
- * and sensitive HyperOS/MIUI system security packages.
+ * - Myanmar banking & wallet apps are hard-blocked (`isBlocked = true`).
+ * - HyperOS/MIUI system security packages are NOT hard-blocked so Mika's guided
+ *   permission/setup flow continues to work; instead they require explicit user
+ *   confirmation (`requiresUserConfirmation = true`).
  */
 object BlockedPackages {
 
@@ -28,13 +30,23 @@ object BlockedPackages {
     )
 
     /**
-     * Returns true if [packageName] matches a blocked HyperOS system package
-     * or any Myanmar banking/wallet keyword (case-insensitive substring match).
+     * Returns true ONLY if [packageName] matches a hard-blocked Myanmar banking/wallet keyword.
+     * HyperOS system packages are intentionally allowed through with confirmation so onboarding
+     * and guided permission setup remain functional.
      */
     fun isBlocked(packageName: String?): Boolean {
         if (packageName.isNullOrBlank()) return false
         val normalized = packageName.trim().lowercase()
-        if (normalized in SYSTEM_PACKAGES) return true
         return MYANMAR_BANKING_KEYWORDS.any { keyword -> normalized.contains(keyword) }
+    }
+
+    /**
+     * Returns true if interacting with [packageName] should prompt the user for explicit
+     * confirmation rather than being hard-blocked (e.g. HyperOS security & permission settings).
+     */
+    fun requiresUserConfirmation(packageName: String?): Boolean {
+        if (packageName.isNullOrBlank()) return false
+        val normalized = packageName.trim().lowercase()
+        return normalized in SYSTEM_PACKAGES
     }
 }

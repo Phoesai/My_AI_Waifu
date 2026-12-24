@@ -13,13 +13,15 @@ class BlockedPackagesTest {
     }
 
     @Test
-    fun `blocks HyperOS system security packages`() {
-        assertTrue(BlockedPackages.isBlocked("com.miui.securitycenter"))
-        assertTrue(BlockedPackages.isBlocked("com.lbe.security.miui"))
+    fun `HyperOS system packages require confirmation instead of hard block`() {
+        assertFalse(BlockedPackages.isBlocked("com.miui.securitycenter"))
+        assertFalse(BlockedPackages.isBlocked("com.lbe.security.miui"))
+        assertTrue(BlockedPackages.requiresUserConfirmation("com.miui.securitycenter"))
+        assertTrue(BlockedPackages.requiresUserConfirmation("com.lbe.security.miui"))
     }
 
     @Test
-    fun `blocks Myanmar banking and wallet keywords`() {
+    fun `hard-blocks Myanmar banking and wallet keywords`() {
         assertTrue(BlockedPackages.isBlocked("com.kbzbank.kpaycustomer"))
         assertTrue(BlockedPackages.isBlocked("com.kbzpay.app"))
         assertTrue(BlockedPackages.isBlocked("mm.com.wavemoney.wavepay"))
@@ -35,7 +37,10 @@ class BlockedPackagesTest {
     fun `allows normal packages and handles blank input`() {
         assertFalse(BlockedPackages.isBlocked("com.android.chrome"))
         assertFalse(BlockedPackages.isBlocked("org.telegram.messenger"))
+        assertFalse(BlockedPackages.requiresUserConfirmation("com.android.chrome"))
         assertFalse(BlockedPackages.isBlocked(""))
         assertFalse(BlockedPackages.isBlocked(null))
+        assertFalse(BlockedPackages.requiresUserConfirmation(""))
+        assertFalse(BlockedPackages.requiresUserConfirmation(null))
     }
 }
