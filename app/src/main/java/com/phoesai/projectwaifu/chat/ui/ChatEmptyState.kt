@@ -58,6 +58,7 @@ import com.phoesai.projectwaifu.ui.components.QuantumHologramCard
 import com.phoesai.projectwaifu.ui.theme.MikaMotion
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.WaifuColors
+import com.phoesai.projectwaifu.voice.TtsPlaybackStateHolder
 import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -85,6 +86,7 @@ internal fun EmptyState(
     val context = LocalContext.current
     val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
     val activePersona by profileStore.activePersona.collectAsState()
+    val ttsState by TtsPlaybackStateHolder.state.collectAsState()
     val (personaPrimary, personaSecondary) = when (activePersona) {
         WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
         WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
@@ -109,11 +111,17 @@ internal fun EmptyState(
             enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(240, easing = MikaMotion.Decelerate)) + expandVertically(tween(320, easing = MikaMotion.Decelerate)),
             exit = if (reduceMotion) ExitTransition.None else fadeOut(tween(160)) + shrinkVertically(tween(320, easing = MikaMotion.Decelerate)),
         ) {
+            val hologramState = when {
+                ttsState.isSpeaking -> HologramState.SPEAKING
+                ttsState.isLoading -> HologramState.THINKING
+                else -> HologramState.STANDBY
+            }
             QuantumHologramCard(
                 personaName = activePersona.displayName,
-                state = HologramState.STANDBY,
+                state = hologramState,
                 accentColor = personaSecondary,
                 highlightColor = personaPrimary,
+                audioLevel = if (ttsState.isSpeaking) ttsState.audioLevel else 0f,
                 onTapCube = {},
                 modifier = Modifier.padding(bottom = 18.dp).widthIn(max = 360.dp),
             )
