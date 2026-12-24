@@ -60,6 +60,7 @@ fun FloatingWaifuAvatarHud(
     modifier: Modifier = Modifier,
     audioAmplitude: Float = 0f,
     reduceMotion: Boolean = MikaTheme.reduceMotion,
+    onTapAsk: (() -> Unit)? = null,
 ) {
     val clampedAmplitude = audioAmplitude.coerceIn(0f, 1f)
     val level by animateFloatAsState(
