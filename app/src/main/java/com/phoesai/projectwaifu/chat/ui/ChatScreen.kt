@@ -83,7 +83,9 @@ import com.phoesai.projectwaifu.ui.theme.WordmarkWeight
 import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
 import com.phoesai.projectwaifu.ui.theme.withProjectWaifuBurmeseTypography
 import com.phoesai.projectwaifu.ui.components.cockpit.FloatingIconRail
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuBentoDashboard
 import com.phoesai.projectwaifu.ui.components.cockpit.WaifuRailDestination
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuTelemetrySnapshot
 import com.phoesai.projectwaifu.persona.WaifuPersona
 import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import androidx.compose.foundation.shape.CircleShape
