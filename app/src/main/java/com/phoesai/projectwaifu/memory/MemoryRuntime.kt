@@ -156,6 +156,22 @@ class MemoryRuntime(context: Context) {
         runCatching { ConversationStore.shared(app).stripMemory(ids) }
     }
 
+    /**
+     * Extracts Burmese/English Master biography, preference, and procedure statements
+     * from a chat utterance and saves non-duplicate entries into the encrypted local [MemoryStore].
+     */
+    fun captureMasterBiography(utterance: String, conversationId: String = "chat"): List<Change> =
+        runCatching {
+            val s = store()
+            BurmeseBiographyExtractor.recordToStore(utterance, s) { quote ->
+                MemorySource(
+                    type = "chat",
+                    ref = conversationId,
+                    quote = quote,
+                )
+            }
+        }.getOrDefault(emptyList())
+
     /** 给出进程里那一份的 Application。 */
     interface Owner {
         val memory: MemoryRuntime
