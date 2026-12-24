@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 桌面图标前景(108dp 自适应图层),也作安卓 13+ 主题图标的单色层。由 tools/brand/build_icons.py 生成,不要手改 -->
+<!-- Project Waifu adaptive launcher icon foreground (108dp): Quantum Cube in Cyan (#06B6D4) & Gold (#F59E0B) over OLED #05070D -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Subtle outer orbital ring (Cyan) -->
     <path
-        android:fillColor="#FFF6F4EF"
-        android:pathData="M36.38,38.94L46.21,38.94A4.52,4.52 0 0,1 50.72,43.46L50.72,64.54A4.52,4.52 0 0,1 46.21,69.06L36.38,69.06A4.52,4.52 0 0,1 31.86,64.54L31.86,43.46A4.52,4.52 0 0,1 36.38,38.94ZM61.79,38.94L71.62,38.94A4.52,4.52 0 0,1 76.14,43.46L76.14,64.54A4.52,4.52 0 0,1 71.62,69.06L61.79,69.06A4.52,4.52 0 0,1 57.28,64.54L57.28,43.46A4.52,4.52 0 0,1 61.79,38.94ZM49.08,54.64L50.72,54.64A3.28,3.28 0 0,0 57.28,54.64L58.92,54.64L58.92,64.54L57.42,65.67A1.51,1.51 0 0,0 55.96,64.54L52.04,64.54A1.51,1.51 0 0,0 50.58,65.67L49.08,64.54Z" />
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeColor="#6606B6D4"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000" />
+    <!-- Isometric Quantum Cube outer hexagon (Cyan) -->
+    <path
+        android:pathData="M54,30 L74.78,42 L74.78,66 L54,78 L33.22,66 L33.22,42 Z"
+        android:fillColor="#1A06B6D4"
+        android:strokeColor="#FF06B6D4"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round" />
+    <!-- Inner cube edges converging at center (Cyan) -->
+    <path
+        android:pathData="M54,30 L54,54 M54,54 L74.78,42 M54,54 L33.22,42 M54,54 L54,78"
+        android:strokeColor="#FF06B6D4"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round" />
+    <!-- Inner diamond quantum core (Gold highlight) -->
+    <path
+        android:pathData="M54,43 L63.5,48.5 L63.5,59.5 L54,65 L44.5,59.5 L44.5,48.5 Z"
+        android:fillColor="#33F59E0B"
+        android:strokeColor="#FFF59E0B"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round" />
+    <!-- Central energy node (Gold) -->
+    <path
+        android:pathData="M54,49.5 A4.5,4.5 0 1,1 53.99,49.5 Z"
+        android:fillColor="#FFF59E0B" />
 </vector>
