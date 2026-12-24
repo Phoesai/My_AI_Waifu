@@ -128,16 +128,28 @@ internal fun CapsuleController.CapsuleOverlay() {
         OverlayMotion(open = !tucking && !tuckPending, origin = { TransformOrigin(if (dock.side == DockSide.Right) 1f else 0f, 0.5f) },
             onClosed = { finishTuck() }, instant = revealInstant) {
             if (!v.pill && v.kind != CapsuleKind.HandedOver) {
-                val cubeState = when {
-                    talking -> HologramState.LISTENING
-                    v.needCount > 0 -> HologramState.SPEAKING
-                    v.count > 0 -> HologramState.THINKING
-                    else -> HologramState.STANDBY
+                val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+                val activePersona by profileStore.activePersona.collectAsState()
+                val avatarPaths by profileStore.avatarPaths.collectAsState()
+                val (primaryColor, secondaryColor) = when (activePersona) {
+                    WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
+                    WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
+                    WaifuPersona.MIKASA -> WaifuColors.MikasaPrimary to WaifuColors.MikasaSecondary
                 }
-                FloatingCubeHud(
-                    state = cubeState,
-                    size = 60.dp,
-                    onTap = ::tapCapsule,
+                val isActive = talking || v.needCount > 0 || v.count > 0
+                val interactionSource = remember { MutableInteractionSource() }
+                FloatingWaifuAvatarHud(
+                    characterName = activePersona.displayName,
+                    primaryColor = primaryColor,
+                    secondaryColor = secondaryColor,
+                    avatarFilePath = avatarPaths[activePersona],
+                    isActive = isActive,
+                    size = 64.dp,
+                    modifier = Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        onClick = ::tapCapsule,
+                    ),
                 )
             } else {
                 CapsuleContent(
