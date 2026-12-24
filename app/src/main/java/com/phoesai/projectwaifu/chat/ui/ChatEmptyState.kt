@@ -50,9 +50,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import com.phoesai.projectwaifu.settings.RecommendedTask
+import com.phoesai.projectwaifu.ui.components.HologramState
+import com.phoesai.projectwaifu.ui.components.QuantumHologramCard
 import com.phoesai.projectwaifu.ui.theme.MikaMotion
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuColors
+import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalTime
