@@ -5,6 +5,7 @@ import com.phoesai.projectwaifu.core.frontdesk.DeskToolSet
 import com.phoesai.projectwaifu.core.frontdesk.DeskTools
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 import java.io.File
 
