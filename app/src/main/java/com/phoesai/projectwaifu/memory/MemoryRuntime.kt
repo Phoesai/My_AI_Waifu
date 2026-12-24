@@ -135,6 +135,7 @@ class MemoryRuntime(context: Context) {
         File(app.filesDir, "knowledge/app-drafts").deleteRecursively()
         File(app.filesDir, "knowledge/apps").deleteRecursively()
         stripMemory(null)
+        sync.resetOffline()
         _notes.update { m -> m.mapValues { (_, n) -> n.copy(skillNotes = emptyList()) } }
     }
 
