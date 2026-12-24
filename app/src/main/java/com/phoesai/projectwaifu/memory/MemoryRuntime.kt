@@ -7,8 +7,11 @@ import com.phoesai.projectwaifu.cap.sandbox.SandboxState
 import com.phoesai.projectwaifu.cap.sandbox.SkillsSync
 import com.phoesai.projectwaifu.chat.ConversationStore
 import com.phoesai.projectwaifu.core.cap.sandbox.SandboxStatus
+import com.phoesai.projectwaifu.core.learn.memory.BurmeseBiographyExtractor
+import com.phoesai.projectwaifu.core.learn.memory.Change
 import com.phoesai.projectwaifu.core.learn.memory.MemoryItem
 import com.phoesai.projectwaifu.core.learn.memory.MemoryNote
+import com.phoesai.projectwaifu.core.learn.memory.MemorySource
 import com.phoesai.projectwaifu.core.learn.memory.MemoryStore
 import com.phoesai.projectwaifu.core.learn.memory.ProfileStore
 import com.phoesai.projectwaifu.core.learn.memory.TaskMemoryStore
@@ -152,6 +155,23 @@ class MemoryRuntime(context: Context) {
         _notes.update { m -> m.mapValues { (_, n) -> n.copy(memoryNotes = n.memoryNotes.filter { keep(it.memoryId) }, usedMemory = n.usedMemory.filter(::keep)) } }
         runCatching { ConversationStore.shared(app).stripMemory(ids) }
     }
+
+    /**
+     * Extracts Burmese/English Master biography, preference, and procedure statements
+     * from a chat utterance and saves non-duplicate entries into the encrypted local [MemoryStore].
+     */
+    fun captureMasterBiography(utterance: String, conversationId: String = "chat"): List<Change> =
+        runCatching {
+            val s = store()
+            BurmeseBiographyExtractor.recordToStore(utterance, s) { quote ->
+                MemorySource(
+                    type = "user_said",
+                    quote = quote,
+                    conversationId = conversationId,
+                    atMs = System.currentTimeMillis(),
+                )
+            }
+        }.getOrDefault(emptyList())
 
     /** 给出进程里那一份的 Application。 */
     interface Owner {
