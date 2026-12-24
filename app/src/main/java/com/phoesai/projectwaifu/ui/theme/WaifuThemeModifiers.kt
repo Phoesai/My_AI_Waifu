@@ -10,18 +10,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+/**
+ * Backwards-compatible aliases pointing to [WaifuThemeTokens] as the single source of truth.
+ */
 object WaifuColors {
-    val OledBackground = Color(0xFF05070D)
-    val MidnightSurface = Color(0xCC0B1120)
-    val GlassBorderLight = Color(0x33FFFFFF)
+    val OledBackground = WaifuThemeTokens.OledBackground
+    val MidnightSurface = WaifuThemeTokens.MidnightSurfaceGlass
+    val GlassBorderLight = WaifuThemeTokens.GlassBorderLight
 
     // Character Theme Accents
-    val AlicePrimary = Color(0xFFF59E0B)     // Golden Integrity
-    val AliceSecondary = Color(0xFF06B6D4)   // Cyan
-    val ZeroTwoPrimary = Color(0xFFF43F5E)   // Crimson Darling
-    val ZeroTwoSecondary = Color(0xFF06B6D4) // Cyan
-    val MikasaPrimary = Color(0xFF06B6D4)    // Cyan Steel
-    val MikasaSecondary = Color(0xFF94A3B8)  // Slate
+    val AlicePrimary = WaifuThemeTokens.GoldHighlight     // Golden Integrity
+    val AliceSecondary = WaifuThemeTokens.CyanPrimary     // Cyan
+    val ZeroTwoPrimary = WaifuThemeTokens.CrimsonPrimary  // Crimson Darling
+    val ZeroTwoSecondary = WaifuThemeTokens.CyanPrimary   // Cyan
+    val MikasaPrimary = WaifuThemeTokens.CyanPrimary      // Cyan Steel
+    val MikasaSecondary = WaifuThemeTokens.MikasaSlate    // Slate
 }
 
 /**
@@ -37,7 +40,7 @@ fun Modifier.liquidGlass(
         .background(
             Brush.verticalGradient(
                 colors = listOf(
-                    Color(0xD90F172A),
+                    WaifuThemeTokens.MidnightSurfaceTop,
                     WaifuColors.MidnightSurface,
                 )
             )
