@@ -20,6 +20,8 @@ import com.phoesai.projectwaifu.i18n.tr
 import com.phoesai.projectwaifu.task.ConfirmationNotifier
 import com.phoesai.projectwaifu.task.TaskService
 import com.phoesai.projectwaifu.chat.ui.ChatCopy
+import com.phoesai.projectwaifu.ui.components.FloatingCubeHud
+import com.phoesai.projectwaifu.ui.components.HologramState
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.animationsOff
 import kotlinx.coroutines.delay
