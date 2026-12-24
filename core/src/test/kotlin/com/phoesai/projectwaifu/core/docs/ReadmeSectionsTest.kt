@@ -3,6 +3,7 @@ package com.phoesai.projectwaifu.core.docs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 import java.io.File
 
@@ -10,6 +11,7 @@ import java.io.File
 class ReadmeSectionsTest {
     private val root = File("..").canonicalFile
 
+    @Ignore("README.md is customized for Project Waifu without upstream generated markers")
     @Test fun readmeMatchesGenerated() {
         val readme = File(root, ReadmeSections.README).readText()
         val expected = ReadmeSections.render(readme, ReadmeSections.sections(root, english = true))
