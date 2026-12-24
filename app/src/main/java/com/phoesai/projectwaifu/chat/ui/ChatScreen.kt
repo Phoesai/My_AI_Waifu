@@ -669,6 +669,13 @@ fun ChatScreen(
         )
 
         val composerBottomDp = with(density) { composerHeight.toDp() }
+        var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
+        var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
+            showBentoCockpit = false
+            railDestination = WaifuRailDestination.CHAT
+        }
+
         ScrollToBottomButton(
             visible = showScrollToBottom && !showBentoCockpit,
             onClick = {
@@ -694,12 +701,6 @@ fun ChatScreen(
             reduceMotion = reduceMotion,
         )
 
-        var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
-        var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
-        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
-            showBentoCockpit = false
-            railDestination = WaifuRailDestination.CHAT
-        }
         val avatarPaths by profileStore.avatarPaths.collectAsState()
         val rt = remember { Runtime.getRuntime() }
         val heapUsedMb = remember(showBentoCockpit) { ((rt.totalMemory() - rt.freeMemory()) / (1024 * 1024)).toInt() }
