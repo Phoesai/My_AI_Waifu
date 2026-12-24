@@ -110,7 +110,9 @@ fun FloatingWaifuAvatarHud(
     }
 
     Box(
-        modifier = modifier.size(size),
+        modifier = modifier
+            .size(size)
+            .then(if (onTapAsk != null) Modifier.clickable(onClick = onTapAsk) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
