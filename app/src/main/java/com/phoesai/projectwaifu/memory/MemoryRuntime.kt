@@ -101,7 +101,14 @@ class MemoryRuntime(context: Context) {
         skills ?: PersonalSkillFiles(app.filesDir).also { skills = it }
 
     @Synchronized fun profile(): ProfileStore =
-        profile ?: ProfileStore(FileProfileBackend(File(app.filesDir, "memory/profile.bin"), PlainData.codec(KEY_ALIAS)), ids = { UUID.randomUUID().toString() }).also { profile = it }
+        profile ?: ProfileStore(
+            FileProfileBackend(
+                File(app.filesDir, "memory/profile.bin"),
+                PlainData.codec(KEY_ALIAS),
+                onWrite = { sync.markLocalChange() },
+            ),
+            ids = { UUID.randomUUID().toString() },
+        ).also { profile = it }
 
     @Synchronized fun appKnowledge(): AppKnowledgeFiles =
         appKnowledge ?: AppKnowledgeFiles(app.filesDir).also { appKnowledge = it }
