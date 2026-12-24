@@ -44,7 +44,11 @@ import com.phoesai.projectwaifu.ui.theme.MikaRadius
 
 /** 上手第一步:说清 Mika 是什么、能做哪几类事,开始前要做的两件事和大概时间。 */
 @Composable
-fun WelcomeScreen(onStart: () -> Unit) {
+fun WelcomeScreen(
+    onStart: () -> Unit,
+    hyperOsSteps: List<HyperOsChecklistStep> = defaultHyperOsChecklistSteps(),
+    onHyperOsStepClick: (HyperOsChecklistStep) -> Unit = {},
+) {
     val c = MikaTheme.colors
     PageBackground {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).windowInsetsPadding(WindowInsets.navigationBars)) {
@@ -63,6 +67,13 @@ fun WelcomeScreen(onStart: () -> Unit) {
                 }
                 GroupCard(Modifier.padding(top = 28.dp)) {
                     WelcomeCopy.FEATURES.forEachIndexed { i, f -> Feature(f.icon, f.title, f.body, first = i == 0) }
+                }
+                if (hyperOsSteps.isNotEmpty()) {
+                    HyperOsSetupChecklist(
+                        steps = hyperOsSteps,
+                        onStepClick = onHyperOsStepClick,
+                        modifier = Modifier.padding(top = 20.dp),
+                    )
                 }
             }
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp)) {
