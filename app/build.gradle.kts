@@ -12,11 +12,11 @@ val gitHash: String = runCatching {
 }.getOrNull()?.takeIf { it.isNotEmpty() } ?: "dev"
 
 android {
-    namespace = "com.wangzan101.mika"
+    namespace = "com.phoesai.projectwaifu"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.wangzan101.mika"
+        applicationId = "com.phoesai.projectwaifu"
         minSdk = 29
         targetSdk = 35
         versionCode = 73

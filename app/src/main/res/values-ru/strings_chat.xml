@@ -8,7 +8,7 @@
     <string name="chat_greeting_evening">Добрый вечер</string>
     <string name="chat_greeting_night">Не спится?</string>
     <string name="chat_empty_prompt">Что поручить Mika?</string>
-    <string name="chat_example_github_star">Открой https://github.com/wangzan101/mika и поставь звезду этому проекту.</string>
+    <string name="chat_example_github_star">Открой https://github.com/phoesai/projectwaifu и поставь звезду этому проекту.</string>
     <string name="chat_example_follow">Открой X, найди Wang Zan (@wangzan101) и подпишись на этот аккаунт.</string>
     <string name="chat_example_group_summary">Открой WhatsApp и кратко перескажи сегодняшние непрочитанные сообщения, отметив те, на которые нужно ответить.</string>
     <string name="chat_example_alarms">Поставь будильники на завтра на 9:40, 9:50 и 10:00 утра.</string>
@@ -341,7 +341,7 @@
     <string name="chat_idea_meeting">Добавь встречу завтра в 15:00</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
     <string name="chat_example_share_title">Поделиться Mika с другом</string>
-    <string name="chat_example_share">Поделись ссылкой на проект Mika https://github.com/wangzan101/mika с другом и расскажи, что он умеет управлять телефоном.</string>
+    <string name="chat_example_share">Поделись ссылкой на проект Mika https://github.com/phoesai/projectwaifu с другом и расскажи, что он умеет управлять телефоном.</string>
     <string name="chat_video">Видео</string>
     <string name="chat_video_play">Воспроизвести</string>
     <string name="chat_editing_message">Редактирование сообщения</string>
