@@ -126,16 +126,20 @@ internal fun CapsuleController.CapsuleOverlay() {
         OverlayMotion(open = !tucking && !tuckPending, origin = { TransformOrigin(if (dock.side == DockSide.Right) 1f else 0f, 0.5f) },
             onClosed = { finishTuck() }, instant = revealInstant) {
             if (!v.pill && v.kind != CapsuleKind.HandedOver) {
-                val cubeState = when {
-                    talking -> HologramState.LISTENING
-                    v.needCount > 0 -> HologramState.SPEAKING
-                    v.count > 0 -> HologramState.THINKING
-                    else -> HologramState.STANDBY
-                }
-                FloatingCubeHud(
-                    state = cubeState,
-                    size = 60.dp,
-                    onTap = ::tapCapsule,
+                val isActive = talking || v.needCount > 0 || v.count > 0
+                val interactionSource = remember { MutableInteractionSource() }
+                FloatingWaifuAvatarHud(
+                    characterName = "Alice",
+                    primaryColor = WaifuColors.AlicePrimary,
+                    secondaryColor = WaifuColors.AliceSecondary,
+                    avatarFilePath = null,
+                    isActive = isActive,
+                    size = 64.dp,
+                    modifier = Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        onClick = ::tapCapsule,
+                    ),
                 )
             } else {
                 CapsuleContent(
