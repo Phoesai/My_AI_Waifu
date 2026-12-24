@@ -115,7 +115,12 @@ import kotlinx.coroutines.launch
 import com.phoesai.projectwaifu.chat.ui.ChatCopy
 import com.phoesai.projectwaifu.chat.ui.ComposerMode
 import com.phoesai.projectwaifu.chat.ui.Spinner
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import com.phoesai.projectwaifu.settings.ui.models.edit
+import com.phoesai.projectwaifu.ui.components.HologramState
+import com.phoesai.projectwaifu.ui.components.QuantumHologramCard
+import com.phoesai.projectwaifu.ui.theme.WaifuColors
 
 /**
  * 对话输入栏的按住说话:输入框上的手势([holdToTalk])、按住时整条变蓝的输入栏([VoiceBarCover])、
