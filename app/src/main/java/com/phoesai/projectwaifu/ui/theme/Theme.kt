@@ -161,6 +161,27 @@ internal val MikaTypography = Typography(
 
 private fun scheme(c: MikaColors): ColorScheme {
     val base = if (c.isDark) darkColorScheme() else lightColorScheme()
+    if (c.isDark) {
+        return base.copy(
+            // Project Waifu OLED (#05070D) + Cyan / Gold / Crimson app-wide Material scheme
+            primary = c.accent, onPrimary = c.onAccent,
+            primaryContainer = WaifuThemeTokens.MidnightAnswer, onPrimaryContainer = c.ink,
+            secondary = WaifuThemeTokens.CyanPrimary, onSecondary = WaifuThemeTokens.OledBackground,
+            secondaryContainer = WaifuThemeTokens.MidnightSurface, onSecondaryContainer = c.ink,
+            tertiary = WaifuThemeTokens.GoldHighlight, onTertiary = WaifuThemeTokens.OledBackground,
+            background = WaifuThemeTokens.OledBackground, onBackground = c.ink,
+            surface = WaifuThemeTokens.MidnightSurface, onSurface = c.ink,
+            surfaceVariant = WaifuThemeTokens.MidnightAnswer, onSurfaceVariant = c.ink2,
+            surfaceContainerLowest = WaifuThemeTokens.OledBackground,
+            surfaceContainerLow = WaifuThemeTokens.MidnightSurface,
+            surfaceContainer = WaifuThemeTokens.MidnightSurface,
+            surfaceContainerHigh = WaifuThemeTokens.MidnightAnswer,
+            surfaceContainerHighest = WaifuThemeTokens.MidnightAnswer,
+            surfaceTint = WaifuThemeTokens.CyanPrimary,
+            outline = WaifuThemeTokens.CyanBorder, outlineVariant = c.hair,
+            error = WaifuThemeTokens.CrimsonPrimary, onError = Color.White,
+        )
+    }
     return base.copy(
         // Material 自带的按钮、滑块、输入框描边一律黑白;强调色只在对话里明写 c.accent 的地方用
         primary = c.ink, onPrimary = c.surface, primaryContainer = c.fill, onPrimaryContainer = c.ink,
