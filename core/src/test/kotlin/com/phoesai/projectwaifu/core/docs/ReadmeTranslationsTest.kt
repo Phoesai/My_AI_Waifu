@@ -20,6 +20,7 @@ class ReadmeTranslationsTest {
     private val root = File("..").canonicalFile
     private val source get() = File(root, ReadmeSections.README).readText()
 
+    @Ignore("README.md is customized for Project Waifu; upstream translations are not kept in sync")
     @Test fun translationsAreUpToDate() {
         val current = fingerprint(source)
         val stale = TRANSLATIONS.mapNotNull { name ->
