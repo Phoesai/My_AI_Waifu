@@ -145,10 +145,11 @@ internal fun CapsuleController.CapsuleOverlay() {
                     avatarFilePath = avatarPaths[activePersona],
                     isActive = isActive,
                     size = 64.dp,
+                    onTapAsk = if (canTalk()) ::toggleTalk else ::tapCapsule,
                     modifier = Modifier.clickable(
                         interactionSource = interactionSource,
                         indication = null,
-                        onClick = ::tapCapsule,
+                        onClick = if (canTalk()) ::toggleTalk else ::tapCapsule,
                     ),
                 )
             } else {
