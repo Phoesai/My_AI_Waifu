@@ -12,12 +12,12 @@
 
 با برنامه‌ها کار می‌کند، در وب می‌گردد، کد اجرا می‌کند، تصویر و ویدیو می‌سازد، به تماس‌ها پاسخ می‌دهد و تماس می‌گیرد، و داده‌های گوشی‌تان را می‌خواند و می‌نویسد. روی یک صفحهٔ پس‌زمینهٔ پنهان کار می‌کند، پس شما مثل همیشه از گوشی‌تان استفاده می‌کنید.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.fa.dark.svg" /><img src="../media/readme/download.fa.light.svg" height="102" alt="دانلود APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.fa.dark.svg" /><img src="../media/readme/star.fa.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.fa.dark.svg" /><img src="../media/readme/download.fa.light.svg" height="102" alt="دانلود APK" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.fa.dark.svg" /><img src="../media/readme/star.fa.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · متن‌باز و رایگان · بدون سرور · بدون روت</sub><br/>
 <sub><a href="#شروع-در-سه-گام">شروع ↓</a> · <a href="../README.en.md">مستندات</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="ستاره‌ها" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="دانلودها" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="نسخه" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: رتبهٔ نخست مخزن‌های Kotlin در روز و هفته" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="ستاره‌ها" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=downloads&color=2ea043" alt="دانلودها" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=version" alt="نسخه" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: رتبهٔ نخست مخزن‌های Kotlin در روز و هفته" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="انیمیشن معرفی Mika: با لوگوی Mika و جملهٔ «دستیار هوش مصنوعی‌ای که در گوشی شما زندگی می‌کند» شروع می‌شود؛ سپس می‌گویید «سه مغازهٔ چای‌شیر همین نزدیکی را مقایسه کن و یک جدول بساز» و همچنان در گوشی‌تان می‌گردید، در حالی که Mika یک برنامهٔ سفارش غذا را روی صفحهٔ پس‌زمینه‌اش باز می‌کند، مغازه‌ها را یکی‌یکی مقایسه می‌کند و یک جدول تحویل می‌دهد؛ سپس سه ضبط واقعی از صفحه: مقایسهٔ دو گوشی در وب به شکل جدول، ذخیرهٔ سه کافه‌ای که در Xiaohongshu دیده شده در Dianping، و رسم نمودار یک صورت‌حساب؛ و در پایان هشت نوع کاری که از پسش برمی‌آید" />
 
@@ -70,7 +70,7 @@
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="زبانهٔ «پاسخ دادن» در «تماس هوش مصنوعی»: پاسخ خودکار در حالت آماده‌باش است، با تنظیماتی برای اینکه به چه کسانی پاسخ دهد، چقدر صبر کند، چه کسانی را همیشه خودتان جواب می‌دهید، متن خوشامد و دستورالعمل‌های هوش مصنوعی" /><br/><b>به‌جای شما تلفن را جواب می‌دهد و برای انجام کارها تماس می‌گیرد</b><br/><sub>بعد از قطع تماس، خلاصه و فهرست کارها به دستتان می‌رسد</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="در پاسخ به اینکه در 7 روز گذشته از کدام برنامه‌ها بیشتر استفاده شده، Mika آمار استفادهٔ گوشی را مستقیم می‌خواند و در چند ثانیه رتبه‌بندی می‌کند" /><br/><b>«در 7 روز گذشته از کدام برنامه‌ها بیشتر استفاده کرده‌ام؟»</b><br/><sub>بدون باز کردن هیچ برنامه‌ای، رتبه‌بندی در چند ثانیه</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="بگویید «هر روز ساعت 8 صبح issueهای جدید wangzan101/Mika در GitHub را بررسی کن، باگ‌ها را جدا و رتبه‌بندی کن»؛ Mika دربارهٔ قواعد رتبه‌بندی با شما هماهنگ می‌شود و یک کار زمان‌بندی‌شده را تأیید می‌کند که هر روز ساعت 08:00 اجرا می‌شود" /><br/><b>«هر روز ساعت 8 issueهای جدید را بررسی کن و باگ‌ها را رتبه‌بندی کن»</b><br/><sub>یک کار زمان‌بندی‌شده می‌سازد که سر وقت اجرا می‌شود</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="بگویید «هر روز ساعت 8 صبح issueهای جدید Phoesai/mika_reference در GitHub را بررسی کن، باگ‌ها را جدا و رتبه‌بندی کن»؛ Mika دربارهٔ قواعد رتبه‌بندی با شما هماهنگ می‌شود و یک کار زمان‌بندی‌شده را تأیید می‌کند که هر روز ساعت 08:00 اجرا می‌شود" /><br/><b>«هر روز ساعت 8 issueهای جدید را بررسی کن و باگ‌ها را رتبه‌بندی کن»</b><br/><sub>یک کار زمان‌بندی‌شده می‌سازد که سر وقت اجرا می‌شود</sub></td>
 </tr>
 </table>
 
@@ -89,7 +89,7 @@
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="در WeChat برای Mika بفرستید «ببین wangzan101/Mika در GitHub چند ستاره دارد و یک اسکرین‌شات برایم بفرست»؛ Mika در پس‌زمینه بررسی می‌کند و متن و اسکرین‌شات را به WeChat برمی‌گرداند" /><br/><b>بیرون هستید؟ یک خط در WeChat بفرستید</b><br/><sub>نتیجه به WeChat برمی‌گردد؛ Feishu هم کار می‌کند</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="در WeChat برای Mika بفرستید «ببین Phoesai/mika_reference در GitHub چند ستاره دارد و یک اسکرین‌شات برایم بفرست»؛ Mika در پس‌زمینه بررسی می‌کند و متن و اسکرین‌شات را به WeChat برمی‌گرداند" /><br/><b>بیرون هستید؟ یک خط در WeChat بفرستید</b><br/><sub>نتیجه به WeChat برمی‌گردد؛ Feishu هم کار می‌کند</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="در سمت چپ، Claude روی کامپیوتر با یک جمله کاری را واگذار می‌کند؛ در سمت راست، Mika روی گوشی نمودار فروش SUVها را روی صفحهٔ پس‌زمینه‌اش باز می‌کند و نتیجه به کامپیوتر برمی‌گردد" /><br/><b>ایجنت‌های هوش مصنوعی روی کامپیوترتان می‌توانند کار به آن بسپارند</b><br/><sub>یک جمله در Claude Code یا Codex و کار روی گوشی انجام می‌شود (<a href="../computer.en.md">استفاده از Mika از روی کامپیوتر</a>)</sub></td>
 </tr>
 </table>
@@ -116,14 +116,14 @@
 
 ## شروع در سه گام
 
-1. **نصب**: فایل APK را از [صفحهٔ انتشارها (Releases)](https://github.com/wangzan101/Mika/releases/latest) دانلود کنید.
+1. **نصب**: فایل APK را از [صفحهٔ انتشارها (Releases)](https://github.com/Phoesai/mika_reference/releases/latest) دانلود کنید.
 2. **اتصال یک مدل**: در تنظیمات › مدل، یک کلید API وارد کنید، یا خیلی ساده با حساب ChatGPT، xAI یا OpenRouter وارد شوید ([مدل‌ها و ورود](../models.en.md)). هزینهٔ مدل‌ها با قیمت‌های خود ارائه‌دهنده حساب می‌شود؛ خود Mika رایگان است.
 3. **برای کار با برنامه‌های گوشی**: راهنمای گام‌به‌گام «راه‌اندازی کنترل گوشی» را در تنظیمات دنبال کنید و یک بار «اشکال‌زدایی بی‌سیم» را روی گوشی جفت کنید ([راهنمای راه‌اندازی](../setup-guide.en.md)). اگر فقط گفتگو، وب و فایل‌ها را می‌خواهید، از این مرحله بگذرید.
 
 بعد امتحان کنید و بگویید: «برای فردا صبح ساعت 9:40 و 10:00 زنگ هشدار بگذار».
 
 > 💡 کامپیوتری دم دستتان است؟ این را برای ایجنت هوش مصنوعی روی آن بفرستید تا همه‌چیز را برایتان راه بیندازد:<br/>
-> `Follow https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.`
+> `Follow https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.en.md to install Mika on the Android phone connected over USB.`
 
 ## و بیشتر
 
@@ -162,7 +162,7 @@ Mika به‌طور پیش‌فرض در **حالت خودکار** است و هم
 
 ## روی کدام گوشی‌ها
 
-گفتگو، وب و فایل‌ها از Android 10 کار می‌کنند؛ کار با برنامه‌ها به Android 12 نیاز دارد و **Android 14 به بالا توصیه می‌شود**. مطمئن نیستید گوشی‌تان از پسش برمی‌آید؟ تنظیمات › کنترل گوشی › **بررسی سازگاری** را اجرا کنید: حدود یک دقیقه طول می‌کشد و می‌توانید با یک ضربه [نتیجه را برای ما بفرستید](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml).
+گفتگو، وب و فایل‌ها از Android 10 کار می‌کنند؛ کار با برنامه‌ها به Android 12 نیاز دارد و **Android 14 به بالا توصیه می‌شود**. مطمئن نیستید گوشی‌تان از پسش برمی‌آید؟ تنظیمات › کنترل گوشی › **بررسی سازگاری** را اجرا کنید: حدود یک دقیقه طول می‌کشد و می‌توانید با یک ضربه [نتیجه را برای ما بفرستید](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml).
 
 <details>
 <summary>الزامات با جزئیات</summary>
@@ -195,7 +195,7 @@ Mika به‌طور پیش‌فرض در **حالت خودکار** است و هم
 
 **برنامه فارسی دارد؟** بله. رابط برنامه به فارسی، انگلیسی، عربی، چینی ساده‌شده، چینی سنتی، ژاپنی، کره‌ای، اسپانیایی، پرتغالی، روسی، اندونزیایی، ترکی و ویتنامی در دسترس است، از زبان سیستم پیروی می‌کند و می‌توانید آن را در تنظیمات › زبان و ظاهر عوض کنید. دانش داخلی دربارهٔ برنامه‌ها و وب‌سایت‌ها به چینی نوشته شده، اما این برای شما محدودیتی نیست: مدل آن را به‌خوبی می‌فهمد و می‌توانید به فارسی با Mika حرف بزنید.
 
-**به‌روزرسانی‌ها از کجا می‌آیند؟** فقط از [صفحهٔ انتشارها (Releases)](https://github.com/wangzan101/Mika/releases) همین مخزن؛ داخل برنامه هم می‌توانید از دربارهٔ میکا › بررسی به‌روزرسانی‌ها ارتقا دهید.
+**به‌روزرسانی‌ها از کجا می‌آیند؟** فقط از [صفحهٔ انتشارها (Releases)](https://github.com/Phoesai/mika_reference/releases) همین مخزن؛ داخل برنامه هم می‌توانید از دربارهٔ میکا › بررسی به‌روزرسانی‌ها ارتقا دهید.
 
 پاسخ‌های بیشتر در [پرسش‌های رایج](../faq.en.md).
 
@@ -224,18 +224,18 @@ flowchart LR
 
 - **مستندات**: همهٔ مستندات و ترتیب پیشنهادی خواندن در [فهرست مستندات](../README.en.md)
 - **جامعه**: به [گروه گفتگو در X](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL) بپیوندید؛ برای تماس با سازنده در WeChat، کد QR را داخل برنامه در دربارهٔ میکا › تماس با سازنده اسکن کنید (در درخواستتان به Mika اشاره کنید)
-- **دنبال کردن سازنده**: X [@wangzan101](https://x.com/wangzan101)
-- **گزارش مشکل**: [یک issue باز کنید](https://github.com/wangzan101/Mika/issues/new/choose)؛ گزینهٔ دربارهٔ میکا › ارسال بازخورد در برنامه می‌تواند اطلاعات عیب‌یابی پیوست کند
+- **دنبال کردن سازنده**: X [@phoesai](https://x.com/phoesai)
+- **گزارش مشکل**: [یک issue باز کنید](https://github.com/Phoesai/mika_reference/issues/new/choose)؛ گزینهٔ دربارهٔ میکا › ارسال بازخورد در برنامه می‌تواند اطلاعات عیب‌یابی پیوست کند
 - **مشارکت**: ساده‌ترین شروع، افزودن دانش استفاده برای یک برنامه یا وب‌سایت است (متن ساده، بدون نیاز به کد)؛ از مشارکت در کد هم استقبال می‌کنیم، [راهنمای مشارکت](../../.github/CONTRIBUTING.md) را ببینید
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.fa.dark.svg" /><img src="../media/readme/star-card.fa.light.svg" width="640" alt="اگر Mika در وقتتان صرفه‌جویی می‌کند، به آن ستاره بدهید — این کمک می‌کند افراد بیشتری پیدایش کنند." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.fa.dark.svg" /><img src="../media/readme/star-card.fa.light.svg" width="640" alt="اگر Mika در وقتتان صرفه‌جویی می‌کند، به آن ستاره بدهید — این کمک می‌کند افراد بیشتری پیدایش کنند." /></picture></a></p>
 
 ## تاریخچهٔ ستاره‌ها
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="نمودار تاریخچهٔ ستاره‌ها" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="نمودار تاریخچهٔ ستاره‌ها" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -243,8 +243,8 @@ flowchart LR
 
 از همهٔ کسانی که در ساختن Mika کمک کرده‌اند سپاسگزاریم:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="مشارکت‌کنندگان" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="مشارکت‌کنندگان" />
 </a>
 
 ## مجوز

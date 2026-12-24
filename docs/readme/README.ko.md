@@ -10,12 +10,12 @@
 
 앱 조작, 웹 검색, 코드 실행, 이미지와 동영상 생성, 전화 받기와 걸기, 휴대폰 데이터 읽고 쓰기까지 해냅니다. 보이지 않는 백그라운드 화면에서 일하기 때문에, 그동안에도 휴대폰은 평소처럼 쓰면 됩니다.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ko.dark.svg" /><img src="../media/readme/download.ko.light.svg" height="102" alt="APK 다운로드" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ko.dark.svg" /><img src="../media/readme/star.ko.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ko.dark.svg" /><img src="../media/readme/download.ko.light.svg" height="102" alt="APK 다운로드" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ko.dark.svg" /><img src="../media/readme/star.ko.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · 오픈 소스, 무료 · 서버 없음 · 루팅 불필요</sub><br/>
 <sub><a href="#3단계로-시작하기">시작하기 ↓</a> · <a href="../README.en.md">문서</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=2ea043" alt="다운로드" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=%EB%B2%84%EC%A0%84" alt="버전" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-Kotlin%20%EC%9D%BC%EA%B0%84%C2%B7%EC%A3%BC%EA%B0%84%201%EC%9C%84-555" alt="Trendshift" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=2ea043" alt="다운로드" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=%EB%B2%84%EC%A0%84" alt="버전" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-Kotlin%20%EC%9D%BC%EA%B0%84%C2%B7%EC%A3%BC%EA%B0%84%201%EC%9C%84-555" alt="Trendshift" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Mika 소개 애니메이션: 먼저 Mika 아이콘과 &quot;휴대폰 속 AI 비서&quot;가 나오고, 이어서 &quot;근처 밀크티 가게 세 곳 비교해서 표로 만들어 줘&quot;라고 말하면, 내가 휴대폰을 계속 보는 동안 Mika가 백그라운드 화면에서 배달 앱을 열어 가게를 하나씩 비교하고 표를 돌려줍니다. 이어서 실제 화면 녹화 세 편: 웹에서 휴대폰 두 대를 비교해 표로 만들기, 샤오훙수에서 본 카페 세 곳을 다중뎬핑에 저장하기, 청구서로 차트 그리기. 마지막으로 할 수 있는 여덟 가지 일" />
 
@@ -68,7 +68,7 @@
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="AI 전화의 받기 탭: 자동 응답이 대기 중이고, 받을 상대, 기다릴 시간, 항상 직접 받을 사람, 인사말, AI에게 줄 지시를 설정할 수 있습니다" /><br/><b>대신 전화를 받고, 볼일이 있으면 대신 걸어 줍니다</b><br/><sub>끊고 나면 요약과 할 일을 정리해 줍니다</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="최근 7일 동안 가장 많이 쓴 앱을 물으면, Mika가 휴대폰의 사용 통계를 직접 읽어 몇 초 만에 순위를 매깁니다" /><br/><b>"최근 7일 동안 내가 가장 많이 쓴 앱은?"</b><br/><sub>앱을 열지 않고 몇 초 만에 순위 정리</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="&quot;매일 아침 8시에 GitHub의 wangzan101/Mika에 새로 올라온 issue를 확인해서 버그만 골라 순위를 매겨 줘&quot;라고 말하면, Mika가 순위 기준을 정하고 매일 08:00에 실행되는 예약 작업을 확인합니다" /><br/><b>"매일 8시에 새 issue를 확인해서 버그 순위를 매겨 줘"</b><br/><sub>예약 작업을 만들어 제시간에 실행</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="&quot;매일 아침 8시에 GitHub의 Phoesai/mika_reference에 새로 올라온 issue를 확인해서 버그만 골라 순위를 매겨 줘&quot;라고 말하면, Mika가 순위 기준을 정하고 매일 08:00에 실행되는 예약 작업을 확인합니다" /><br/><b>"매일 8시에 새 issue를 확인해서 버그 순위를 매겨 줘"</b><br/><sub>예약 작업을 만들어 제시간에 실행</sub></td>
 </tr>
 </table>
 
@@ -87,7 +87,7 @@
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="WeChat에서 Mika에게 &quot;GitHub에서 wangzan101/Mika가 Star 몇 개인지 확인하고 스크린샷 보내 줘&quot;라고 보내면, Mika가 백그라운드에서 확인한 뒤 글과 스크린샷을 WeChat으로 돌려보냅니다" /><br/><b>밖에 있을 땐 WeChat으로 한마디</b><br/><sub>결과는 WeChat으로 돌아옵니다. Feishu도 됩니다</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="WeChat에서 Mika에게 &quot;GitHub에서 Phoesai/mika_reference가 Star 몇 개인지 확인하고 스크린샷 보내 줘&quot;라고 보내면, Mika가 백그라운드에서 확인한 뒤 글과 스크린샷을 WeChat으로 돌려보냅니다" /><br/><b>밖에 있을 땐 WeChat으로 한마디</b><br/><sub>결과는 WeChat으로 돌아옵니다. Feishu도 됩니다</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="왼쪽은 컴퓨터의 Claude가 한 문장으로 작업을 넘기는 모습, 오른쪽은 휴대폰의 Mika가 백그라운드 화면에서 SUV 판매 순위를 여는 모습이며, 결과는 컴퓨터로 돌아갑니다" /><br/><b>컴퓨터의 AI 에이전트도 일을 맡길 수 있습니다</b><br/><sub>Claude Code나 Codex에서 한 문장이면 휴대폰에서 처리됩니다(<a href="../computer.en.md">컴퓨터에서 Mika 쓰기</a>)</sub></td>
 </tr>
 </table>
@@ -114,14 +114,14 @@
 
 ## 3단계로 시작하기
 
-1. **설치**: [Releases](https://github.com/wangzan101/Mika/releases/latest)에서 APK를 내려받습니다.
+1. **설치**: [Releases](https://github.com/Phoesai/mika_reference/releases/latest)에서 APK를 내려받습니다.
 2. **모델 연결**: 설정 › 모델에서 API 키를 입력하거나, ChatGPT, xAI, OpenRouter 계정으로 바로 로그인합니다([모델과 로그인](../models.en.md)). 모델 요금은 제공업체 가격대로 청구되며, Mika 자체는 무료입니다.
 3. **휴대폰 앱을 조작하게 하려면**: 설정의 "Set up phone control" 마법사를 따라 휴대폰에서 무선 디버깅을 한 번 페어링합니다([설정 가이드](../setup-guide.en.md)). 채팅, 웹, 파일 작업만 할 거라면 이 단계는 건너뛰어도 됩니다.
 
 이제 말을 걸어 보세요: "내일 아침 9시 40분이랑 10시에 알람 맞춰 줘".
 
 > 💡 컴퓨터가 옆에 있나요? 이 문장을 컴퓨터의 AI 에이전트에게 보내면 대신 설치해 줍니다:<br/>
-> `https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md 의 단계에 따라, USB로 연결된 Android 휴대폰에 Mika를 설치해 줘.`
+> `https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.en.md 의 단계에 따라, USB로 연결된 Android 휴대폰에 Mika를 설치해 줘.`
 
 ## 그 밖에
 
@@ -160,7 +160,7 @@ API 키 없이 ChatGPT(Plus / Pro), xAI / Grok, OpenRouter 계정으로 로그�
 
 ## 지원하는 휴대폰
 
-채팅, 웹, 파일은 Android 10부터, 앱 조작은 Android 12부터 되며 **Android 14 이상을 권장**합니다. 내 휴대폰에서 될지 모르겠다면 설정 › 휴대전화 제어 › **호환성 자가 점검**을 실행해 보세요. 1분 정도 걸리고, 결과를 한 번에 [저희에게 보낼 수 있습니다](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml).
+채팅, 웹, 파일은 Android 10부터, 앱 조작은 Android 12부터 되며 **Android 14 이상을 권장**합니다. 내 휴대폰에서 될지 모르겠다면 설정 › 휴대전화 제어 › **호환성 자가 점검**을 실행해 보세요. 1분 정도 걸리고, 결과를 한 번에 [저희에게 보낼 수 있습니다](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml).
 
 <details>
 <summary>자세한 요구 사항</summary>
@@ -193,7 +193,7 @@ API 키 없이 ChatGPT(Plus / Pro), xAI / Grok, OpenRouter 계정으로 로그�
 
 **앱이 한국어를 지원하나요?** 네. 앱 화면은 한국어와 영어, 아랍어, 페르시아어, 중국어 간체, 중국어 번체, 일본어, 스페인어, 포르투갈어, 러시아어, 인도네시아어, 터키어, 베트남어로 제공되며 시스템 언어를 따라갑니다(설정 › 언어 및 화면에서도 바꿀 수 있습니다). 내장된 앱·사이트 지식은 중국어로 쓰여 있지만 문제 될 것은 없습니다. 모델이 잘 읽고, Mika에게는 한국어로 말하면 됩니다.
 
-**업데이트는 어디서 받나요?** 이 저장소의 [Releases](https://github.com/wangzan101/Mika/releases)에서만 배포합니다. 앱의 Mika 정보 › 업데이트 확인에서도 바로 업데이트할 수 있습니다.
+**업데이트는 어디서 받나요?** 이 저장소의 [Releases](https://github.com/Phoesai/mika_reference/releases)에서만 배포합니다. 앱의 Mika 정보 › 업데이트 확인에서도 바로 업데이트할 수 있습니다.
 
 더 많은 질문과 답은 [FAQ](../faq.en.md)에 있습니다.
 
@@ -223,18 +223,18 @@ flowchart LR
 
 - **문서**: 모든 문서와 추천 읽기 순서는 [문서 목록](../README.en.md)에 있습니다
 - **커뮤니티**: [X 그룹 채팅](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL)에 참여하세요. WeChat으로 작성자에게 연락하려면 앱의 Mika 정보 › 개발자에게 연락에 있는 QR 코드를 스캔하세요(친구 신청에 "Mika"라고 적어 주세요)
-- **작성자 팔로우**: X [@wangzan101](https://x.com/wangzan101)
-- **문제 신고**: [Issue 열기](https://github.com/wangzan101/Mika/issues/new/choose). 앱의 Mika 정보 › 의견 보내기에서 진단 정보를 첨부할 수 있습니다
+- **작성자 팔로우**: X [@phoesai](https://x.com/phoesai)
+- **문제 신고**: [Issue 열기](https://github.com/Phoesai/mika_reference/issues/new/choose). 앱의 Mika 정보 › 의견 보내기에서 진단 정보를 첨부할 수 있습니다
 - **기여하기**: 가장 쉬운 시작은 앱이나 사이트의 사용 지식을 보태는 것입니다(일반 텍스트라 코드를 몰라도 됩니다). 코드 기여도 환영합니다. [기여 가이드](../../.github/CONTRIBUTING.md)를 보세요
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ko.dark.svg" /><img src="../media/readme/star-card.ko.light.svg" width="640" alt="Mika가 시간을 아껴 줬다면 Star를 눌러 주세요. 더 많은 사람이 Mika를 찾는 데 도움이 됩니다." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ko.dark.svg" /><img src="../media/readme/star-card.ko.light.svg" width="640" alt="Mika가 시간을 아껴 줬다면 Star를 눌러 주세요. 더 많은 사람이 Mika를 찾는 데 도움이 됩니다." /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -242,8 +242,8 @@ flowchart LR
 
 Mika에 함께해 주신 모든 분께 감사드립니다:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## 라이선스

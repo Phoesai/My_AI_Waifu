@@ -148,7 +148,7 @@ home:{t:'让 AI 用 Mika',lv:'第 1 层 · 让 AI 用 Mika',now:'远程连接是
    <div class="btn" onclick="setState('funnel');toast('（浏览器里登录 Tailscale）')">登录 Tailscale</div></div></div>${other}`;
   if(S.state==='funnel') return `<div class="lab first">&nbsp;</div><div class="card"><div class="hero">
    <div class="h"><span class="dot off"></span>还差一步</div>
-   <div class="s" style="margin-bottom:16px">已登录 wangzan101@github。在打开的网页上点「Enable Funnel」，Mika 就有在网上的地址了。只要做一次。</div>
+   <div class="s" style="margin-bottom:16px">已登录 phoesai@github。在打开的网页上点「Enable Funnel」，Mika 就有在网上的地址了。只要做一次。</div>
    <div class="btn" onclick="setState('ready');toast('已就绪（演示）')">去开启</div></div></div>${other}`;
   // 顶上一行是远程连接的状态：就绪时一行带 ›，掉线时换成要处理的红点卡，只开了 USB 时给「打开」
   const alert={ready:`<div class="card" style="margin-bottom:14px">${row({t:'远程连接',v:'<span class="dot"></span>已就绪',go:'remote'})}</div>`,
@@ -162,7 +162,7 @@ home:{t:'让 AI 用 Mika',lv:'第 1 层 · 让 AI 用 Mika',now:'远程连接是
   ${other}`}},
 
 remote:{t:'远程连接',lv:'第 2 层 · 远程连接',now:'这条默认的路本身',what:'状态、地址、退出。三种样子：点了进下一页的整行带 ›；点了做事的是右边灰胶囊；会断开的用红字。',
- h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:S.state==='down'?'<span class="dot bad"></span>掉线了，正在重连':'<span class="dot"></span>任何地方都能连',s:'经 Tailscale · wangzan101@github'})}
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:S.state==='down'?'<span class="dot bad"></span>掉线了，正在重连':'<span class="dot"></span>任何地方都能连',s:'经 Tailscale · phoesai@github'})}
  ${row({t:'地址',s:'<span class="mv" style="display:block">'+REMOTE+'</span>'})}</div>
  <div class="card" style="margin-top:14px">${row({t:'<span class="red">退出 Tailscale</span>',on:"setState(S.usb||S.wifi?'local':'new');toast('已退出');stack=['settings','home'];render()"})}</div>
  <div class="foot">退出后远程关上，网页版 AI 的授权一起撤销。</div>`},

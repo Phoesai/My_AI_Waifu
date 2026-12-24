@@ -10,12 +10,12 @@
 
 操作 App、上網、跑程式、生成圖片和影片、接打電話、讀寫手機資料都行。它在一塊看不見的背景螢幕上做事，你照樣用你的手機。
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.zh-Hant.dark.svg" /><img src="../media/readme/download.zh-Hant.light.svg" height="102" alt="下載 APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.zh-Hant.dark.svg" /><img src="../media/readme/star.zh-Hant.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.zh-Hant.dark.svg" /><img src="../media/readme/download.zh-Hant.light.svg" height="102" alt="下載 APK" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.zh-Hant.dark.svg" /><img src="../media/readme/star.zh-Hant.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · 開源免費 · 沒有伺服器 · 不用 Root</sub><br/>
 <sub><a href="#三步開始">三步開始 ↓</a> · <a href="../README.md">文件</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=%E4%B8%8B%E8%BC%89&color=2ea043" alt="下載量" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="版本" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-Kotlin%20日榜%2F週榜第一-555" alt="Trendshift" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=%E4%B8%8B%E8%BC%89&color=2ea043" alt="下載量" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="版本" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-Kotlin%20日榜%2F週榜第一-555" alt="Trendshift" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Mika 介紹動畫：先是 Mika 圖示和「住在你手機裡的 AI 助手」；接著說一句「比比附近三家奶茶，做成表格」，你照常滑手機，Mika 在背景螢幕上打開外送 App 逐家比價，做成表格交回對話；接著是三段實機錄影：上網比較兩款手機做成表格、看著小紅書到大眾點評收藏三家店、幫帳單畫花費圖；最後是它能做的八類事" />
 
@@ -68,7 +68,7 @@
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="AI 接打電話的接聽頁：自動接聽來電待命中，可設定接聽範圍、接聽等待、始終由本人接聽、開場白和給 AI 的交代" /><br/><b>來電它幫你接，要辦的事它幫你打</b><br/><sub>掛斷後給你摘要和待辦</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="問「最近 7 天我滑最多的是哪幾個 App」，Mika 直接讀手機的使用時間，幾秒就排出名次" /><br/><b>「最近 7 天我滑最多的是哪幾個 App？」</b><br/><sub>不開 App，幾秒排出名次</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="說「每天早上 8 點看看 GitHub 上 wangzan101/Mika 新開的 issue，挑出 bug 排個序傳給我」，Mika 定好排序規則，確認排程任務每天 08:00 執行" /><br/><b>「每天 8 點看看新開的 issue，挑出 bug 排個序」</b><br/><sub>建好排程任務，時間到自己辦</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="說「每天早上 8 點看看 GitHub 上 Phoesai/mika_reference 新開的 issue，挑出 bug 排個序傳給我」，Mika 定好排序規則，確認排程任務每天 08:00 執行" /><br/><b>「每天 8 點看看新開的 issue，挑出 bug 排個序」</b><br/><sub>建好排程任務，時間到自己辦</sub></td>
 </tr>
 </table>
 
@@ -87,7 +87,7 @@
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="在微信裡傳給 Mika「看看 GitHub 上 wangzan101/Mika 這個倉庫現在多少 star，截圖傳給我」，Mika 在背景查完，文字和截圖傳回微信" /><br/><b>人在外面，微信裡傳一句</b><br/><sub>結果傳回微信；飛書也一樣</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="在微信裡傳給 Mika「看看 GitHub 上 Phoesai/mika_reference 這個倉庫現在多少 star，截圖傳給我」，Mika 在背景查完，文字和截圖傳回微信" /><br/><b>人在外面，微信裡傳一句</b><br/><sub>結果傳回微信；飛書也一樣</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="左邊電腦上的 Claude 一句話交辦任務，右邊手機上 Mika 在背景螢幕打開汽車之家查 SUV 銷量排行，結果回到電腦" /><br/><b>電腦上的 AI 助手也能交辦任務</b><br/><sub>在 Claude Code、Codex 說一句，手機上就辦起來（<a href="../computer.md">從電腦使用 Mika</a>）</sub></td>
 </tr>
 </table>
@@ -114,14 +114,14 @@
 
 ## 三步開始
 
-1. **下載安裝**：從 [Releases](https://github.com/wangzan101/Mika/releases/latest) 下載 APK。
+1. **下載安裝**：從 [Releases](https://github.com/Phoesai/mika_reference/releases/latest) 下載 APK。
 2. **連上模型**：設定 › 模型，填入一組 API Key，或直接用 ChatGPT、xAI、OpenRouter 帳號登入（[模型與登入](../models.md)）。模型依服務商的價格計費，Mika 本身不收錢。
 3. **要它操作 App**：照著設定裡「設定手機操作」的引導，在手機上配對一次無線偵錯（[設定指南](../setup-guide.md)）。只聊天、上網、處理檔案的話可以跳過這一步。
 
 然後說一句試試：「幫我設明天早上 9:40 和 10:00 的鬧鐘」。
 
 > 💡 手邊有電腦？把這句話傳給電腦上的 AI 助手，它會幫你裝好：<br/>
-> `請依照 https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.md 的步驟，幫我把 Mika 安裝到透過 USB 連著的 Android 手機上。`
+> `請依照 https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.md 的步驟，幫我把 Mika 安裝到透過 USB 連著的 Android 手機上。`
 
 ## 還有這些
 
@@ -160,7 +160,7 @@
 
 ## 能在哪些手機上用
 
-Android 10 起能聊天、上網、處理檔案；操作 App 需要 Android 12，**建議 Android 14+**。不確定自己的手機行不行？設定 › 手機操作 › **相容性自我檢查**，一分鐘左右跑完，結果可以一鍵[回報給我們](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml)。
+Android 10 起能聊天、上網、處理檔案；操作 App 需要 Android 12，**建議 Android 14+**。不確定自己的手機行不行？設定 › 手機操作 › **相容性自我檢查**，一分鐘左右跑完，結果可以一鍵[回報給我們](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml)。
 
 <details>
 <summary>詳細需求</summary>
@@ -193,7 +193,7 @@ Android 10 起能聊天、上網、處理檔案；操作 App 需要 Android 12�
 
 **App 有繁體中文介面嗎？** 有。介面有繁體中文、簡體中文、英文、阿拉伯語、波斯語、日文、韓文、西班牙文、葡萄牙文、俄文、印尼文、土耳其文和越南文，跟隨系統語言，也可以在 設定 › 語言與外觀 裡切換。
 
-**更新從哪裡來？** 只從本倉庫的 [Releases](https://github.com/wangzan101/Mika/releases) 發布；App 裡「關於 › 檢查更新」也能直接升級。
+**更新從哪裡來？** 只從本倉庫的 [Releases](https://github.com/Phoesai/mika_reference/releases) 發布；App 裡「關於 › 檢查更新」也能直接升級。
 
 更多問答見[常見問題](../faq.md)。
 
@@ -223,18 +223,18 @@ flowchart LR
 
 - **文件**：全部文件和閱讀順序見[文件目錄](../README.md)
 - **交流**：App 裡「關於 › 聯絡作者」掃碼加作者微信（請備註 Mika）；不用微信的話可以加入 [X 群聊](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL)
-- **關注作者**：X [@wangzan101](https://x.com/wangzan101)
-- **回報問題**：[開 Issue](https://github.com/wangzan101/Mika/issues/new/choose)，App 裡「關於 › 回報問題」可以附上診斷資訊
+- **關注作者**：X [@phoesai](https://x.com/phoesai)
+- **回報問題**：[開 Issue](https://github.com/Phoesai/mika_reference/issues/new/choose)，App 裡「關於 › 回報問題」可以附上診斷資訊
 - **參與貢獻**：門檻最低的是為某個 App 或網站補一份使用知識（純文字，不用寫程式）；也歡迎貢獻程式碼，見[貢獻指南](../../.github/CONTRIBUTING.zh-CN.md)
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.zh-Hant.dark.svg" /><img src="../media/readme/star-card.zh-Hant.light.svg" width="640" alt="如果 Mika 幫你省了時間，點個 Star，讓更多人找到它。" /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.zh-Hant.dark.svg" /><img src="../media/readme/star-card.zh-Hant.light.svg" width="640" alt="如果 Mika 幫你省了時間，點個 Star，讓更多人找到它。" /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -242,8 +242,8 @@ flowchart LR
 
 感謝每一位參與 Mika 的人：
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## 授權條款

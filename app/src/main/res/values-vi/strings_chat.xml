@@ -9,7 +9,7 @@
     <string name="chat_greeting_night">Thức khuya vậy</string>
     <string name="chat_empty_prompt">Mika nên làm gì?</string>
     <string name="chat_example_github_star">Mở https://github.com/phoesai/projectwaifu và tặng sao cho dự án.</string>
-    <string name="chat_example_follow">Mở X, tìm Wang Zan (@wangzan101), và theo dõi tài khoản đó.</string>
+    <string name="chat_example_follow">Mở X, tìm Wang Zan (@phoesai), và theo dõi tài khoản đó.</string>
     <string name="chat_example_group_summary">Mở WhatsApp và tóm tắt các tin nhắn chưa đọc hôm nay, làm nổi bật những gì cần tôi trả lời.</string>
     <string name="chat_example_alarms">Đặt báo thức lúc 9:40, 9:50 và 10:00 sáng mai.</string>
     <string name="chat_example_replace_title">Thay bản nháp hiện tại?</string>

@@ -1,9 +1,9 @@
 # ==============================================================================
-# Rename com.wangzan101.mika -> com.phoesai.projectwaifu
+# Rename com.phoesai.projectwaifu -> com.phoesai.projectwaifu
 # Run from the repository root (e.g. C:\path\to\mika_reference)
 # ==============================================================================
 param(
-    [string]$OldPkg = "com.wangzan101.mika",
+    [string]$OldPkg = "com.phoesai.projectwaifu",
     [string]$NewPkg = "com.phoesai.projectwaifu",
     [switch]$DryRun
 )
@@ -60,7 +60,7 @@ foreach ($file in $Files) {
     }
 }
 
-# 2. Move source directories matching com\wangzan101\mika -> com\phoesai\projectwaifu
+# 2. Move source directories matching com\phoesai\mika -> com\phoesai\projectwaifu
 $SrcRoots = Get-ChildItem -Recurse -Directory | Where-Object {
     $_.FullName -like "*$OldPath" -and $_.FullName -notlike "*\.git\*" -and $_.FullName -notlike "*\build\*"
 } | Sort-Object { $_.FullName.Length } -Descending
@@ -82,7 +82,7 @@ foreach ($dir in $SrcRoots) {
         }
         Move-Item -Path $dir.FullName -Destination $targetDir -Force
 
-        # Clean up empty old parent directories (e.g. wangzan101)
+        # Clean up empty old parent directories (e.g. phoesai)
         $oldParent = Split-Path -Parent $dir.FullName
         while ($oldParent -and (Test-Path $oldParent)) {
             $items = Get-ChildItem -Path $oldParent -Force

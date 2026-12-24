@@ -12,7 +12,7 @@
 
 ## 报告问题
 
-开 Issue 时请写上：**手机型号、安卓版本、Mika 版本**（设置里的「关于 Mika」），做了什么、期望什么、实际发生了什么。能附上「查看过程」里的截图更好（注意先遮掉隐私）。App 里「关于 › 反馈问题」可以复制诊断信息贴进 Issue；设置 › 手机操作 › 兼容性自检的结果可以用[设备报告](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml)提交。
+开 Issue 时请写上：**手机型号、安卓版本、Mika 版本**（设置里的「关于 Mika」），做了什么、期望什么、实际发生了什么。能附上「查看过程」里的截图更好（注意先遮掉隐私）。App 里「关于 › 反馈问题」可以复制诊断信息贴进 Issue；设置 › 手机操作 › 兼容性自检的结果可以用[设备报告](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml)提交。
 
 ## 贡献代码
 
@@ -69,5 +69,5 @@ PR 和合入 `main` 的提交会在 GitHub Actions 上跑（[`ci.yml`](workflows
 
 - 发布在 GitHub Releases，tag 用 `vX.Y.Z`，APK 作为附件挂在这个版本上。
 - 发布包用 `release` 构建类型打，用发布密钥签名（带换钥证明，见 [`docs/dev/release.md`](../docs/dev/release.md)）。发版用 `python3 tools/release/release.py`：`prepare` 改版本号、出包并核对，`publish` 推送、打标签、上传。每个版本挂两个 APK，版本号和签名相同：`Mika-vX.Y.Z.apk`（全架构）和 `Mika-vX.Y.Z-arm64.apk`（只带 arm64-v8a 原生库，更小），**全架构包先传**。旧版 App 取附件里第一个 `.apk`；新版 App 在支持 arm64-v8a 的设备上取 `-arm64.apk`，其他设备取全架构包。全架构包的名字不要改，用电脑装的说明和旧版 App 都按这个名字找。
-- 检查更新：每次打开 App 查一次 `https://api.github.com/repos/wangzan101/Mika/releases/latest`；开了更新镜像时，同一个接口也经镜像查。Mika 没有自己的服务器。
+- 检查更新：每次打开 App 查一次 `https://api.github.com/repos/Phoesai/mika_reference/releases/latest`；开了更新镜像时，同一个接口也经镜像查。Mika 没有自己的服务器。
 - 关于页点「下载更新」后在后台下载 APK（直连时走系统下载服务，开着更新镜像时由 Mika 自己逐个镜像换着下），可查看进度、删除下载或失败后重试，重开应用仍可继续查看。下载完成后点「安装更新」，首次按提示允许 Mika 安装未知应用，再在系统安装页确认。安装前检查 APK 大小、发布附件提供的 SHA-256、包名、版本号和签名证书，系统安装器还会再验一次签名；自行编译、签名不同的版本不能直接覆盖成官方版，要先卸载。发布未包含 APK 时仍打开发布页。

@@ -9,12 +9,12 @@
 
 Nó điều khiển ứng dụng, duyệt web, chạy code, tạo ảnh và video, nghe và gọi điện thoại, đọc và ghi dữ liệu trên điện thoại. Nó làm việc trên một màn hình nền ẩn, nên bạn vẫn dùng điện thoại như bình thường.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.vi.dark.svg" /><img src="../media/readme/download.vi.light.svg" height="102" alt="Tải APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.vi.dark.svg" /><img src="../media/readme/star.vi.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.vi.dark.svg" /><img src="../media/readme/download.vi.light.svg" height="102" alt="Tải APK" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.vi.dark.svg" /><img src="../media/readme/star.vi.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Mã nguồn mở và miễn phí · Không máy chủ · Không cần root</sub><br/>
 <sub><a href="#bắt-đầu-trong-ba-bước">Bắt đầu ↓</a> · <a href="../README.en.md">Tài liệu</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="lượt tải" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="phiên bản" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: #1 kho Kotlin của ngày và của tuần" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=downloads&color=2ea043" alt="lượt tải" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=version" alt="phiên bản" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: #1 kho Kotlin của ngày và của tuần" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Hoạt ảnh giới thiệu Mika: mở đầu bằng logo Mika và câu &quot;trợ lý AI sống trong điện thoại của bạn&quot;; sau đó nói &quot;so sánh ba quán trà sữa gần đây và lập bảng&quot;, bạn vẫn lướt điện thoại trong khi Mika mở một ứng dụng giao đồ ăn trên màn hình nền, so sánh từng quán và trả lại một bảng; tiếp theo là ba đoạn quay màn hình thật: so sánh hai điện thoại trên web thành bảng, lưu ba quán cà phê thấy trên Xiaohongshu vào Dianping, và vẽ biểu đồ một hóa đơn; cuối cùng là tám loại việc nó làm được" />
 
@@ -67,7 +67,7 @@ Cứ nói ra là được. Mọi thứ bên dưới đều là bản quay hoặc
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="Thẻ nghe máy của cuộc gọi AI: tự động nghe máy đang chờ, với các thiết lập nghe máy cho ai, chờ bao lâu, những ai bạn luôn tự nghe, lời chào và chỉ dẫn cho AI" /><br/><b>Nghe máy thay bạn và gọi điện để giải quyết việc</b><br/><sub>Gác máy xong bạn nhận được bản tóm tắt và việc cần làm</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="Khi được hỏi ứng dụng nào được dùng nhiều nhất trong 7 ngày qua, Mika đọc thẳng số liệu sử dụng của điện thoại và xếp hạng trong vài giây" /><br/><b>"7 ngày qua tôi dùng ứng dụng nào nhiều nhất?"</b><br/><sub>Không cần mở ứng dụng nào, xếp hạng trong vài giây</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Nói &quot;mỗi sáng lúc 8 giờ, kiểm tra issue mới của wangzan101/Mika trên GitHub, lọc ra các lỗi và xếp hạng chúng&quot;; Mika thống nhất quy tắc xếp hạng và xác nhận một tác vụ định kỳ chạy lúc 08:00 mỗi ngày" /><br/><b>"Mỗi ngày lúc 8 giờ, kiểm tra issue mới và xếp hạng các lỗi"</b><br/><sub>Tạo một tác vụ định kỳ chạy đúng giờ</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Nói &quot;mỗi sáng lúc 8 giờ, kiểm tra issue mới của Phoesai/mika_reference trên GitHub, lọc ra các lỗi và xếp hạng chúng&quot;; Mika thống nhất quy tắc xếp hạng và xác nhận một tác vụ định kỳ chạy lúc 08:00 mỗi ngày" /><br/><b>"Mỗi ngày lúc 8 giờ, kiểm tra issue mới và xếp hạng các lỗi"</b><br/><sub>Tạo một tác vụ định kỳ chạy đúng giờ</sub></td>
 </tr>
 </table>
 
@@ -86,7 +86,7 @@ Bạn cũng có thể nói:
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="Trong WeChat, nhắn cho Mika &quot;xem wangzan101/Mika trên GitHub có bao nhiêu sao và gửi tôi ảnh chụp màn hình&quot;; Mika kiểm tra trong nền rồi gửi chữ và ảnh chụp màn hình về WeChat" /><br/><b>Đang ở ngoài? Gửi một dòng qua WeChat</b><br/><sub>Kết quả gửi về WeChat; Feishu cũng được</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="Trong WeChat, nhắn cho Mika &quot;xem Phoesai/mika_reference trên GitHub có bao nhiêu sao và gửi tôi ảnh chụp màn hình&quot;; Mika kiểm tra trong nền rồi gửi chữ và ảnh chụp màn hình về WeChat" /><br/><b>Đang ở ngoài? Gửi một dòng qua WeChat</b><br/><sub>Kết quả gửi về WeChat; Feishu cũng được</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="Bên trái, Claude trên máy tính giao việc bằng một câu; bên phải, Mika trên điện thoại mở biểu đồ doanh số SUV trên màn hình nền, và kết quả quay về máy tính" /><br/><b>Các AI agent trên máy tính có thể giao việc cho nó</b><br/><sub>Một câu trong Claude Code hoặc Codex là việc được làm trên điện thoại (<a href="../computer.en.md">dùng Mika từ máy tính</a>)</sub></td>
 </tr>
 </table>
@@ -113,14 +113,14 @@ Bạn cũng có thể nói:
 
 ## Bắt đầu trong ba bước
 
-1. **Cài đặt**: tải APK từ [Releases](https://github.com/wangzan101/Mika/releases/latest).
+1. **Cài đặt**: tải APK từ [Releases](https://github.com/Phoesai/mika_reference/releases/latest).
 2. **Kết nối mô hình**: trong Settings › Model (Cài đặt › Mô hình), nhập khóa API, hoặc chỉ cần đăng nhập bằng tài khoản ChatGPT, xAI hoặc OpenRouter ([mô hình và đăng nhập](../models.en.md)). Mô hình được tính phí theo giá của nhà cung cấp; bản thân Mika miễn phí.
 3. **Để điều khiển ứng dụng trên điện thoại**: làm theo trình hướng dẫn "Set up phone control" (Thiết lập điều khiển điện thoại) trong Cài đặt và ghép nối gỡ lỗi không dây trên điện thoại một lần ([hướng dẫn thiết lập](../setup-guide.en.md)). Bỏ qua bước này nếu bạn chỉ muốn trò chuyện, web và tệp.
 
 Sau đó thử nói: "Đặt báo thức lúc 9:40 và 10:00 sáng mai".
 
 > 💡 Có máy tính bên cạnh? Gửi câu này cho AI agent trên máy tính của bạn và nó sẽ cài đặt mọi thứ giúp bạn:<br/>
-> `Làm theo https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md để cài Mika lên điện thoại Android đang kết nối qua USB.`
+> `Làm theo https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.en.md để cài Mika lên điện thoại Android đang kết nối qua USB.`
 
 ## Còn nữa
 
@@ -159,7 +159,7 @@ Bạn cũng có thể bỏ qua khóa và đăng nhập bằng tài khoản ChatG
 
 ## Dùng được trên những điện thoại nào
 
-Trò chuyện, web và tệp chạy được từ Android 10; điều khiển ứng dụng cần Android 12, và **khuyến nghị Android 14+**. Không chắc điện thoại của bạn có đáp ứng được không? Chạy Settings › Advanced › **Compatibility self-check** (Cài đặt › Điều khiển điện thoại › **Tự kiểm tra tương thích**): mất khoảng một phút, và bạn có thể [gửi kết quả cho chúng tôi](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) chỉ với một chạm.
+Trò chuyện, web và tệp chạy được từ Android 10; điều khiển ứng dụng cần Android 12, và **khuyến nghị Android 14+**. Không chắc điện thoại của bạn có đáp ứng được không? Chạy Settings › Advanced › **Compatibility self-check** (Cài đặt › Điều khiển điện thoại › **Tự kiểm tra tương thích**): mất khoảng một phút, và bạn có thể [gửi kết quả cho chúng tôi](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml) chỉ với một chạm.
 
 <details>
 <summary>Yêu cầu chi tiết</summary>
@@ -192,7 +192,7 @@ Trò chuyện, web và tệp chạy được từ Android 10; điều khiển �
 
 **Ứng dụng có tiếng Việt không?** Có. Giao diện ứng dụng có tiếng Việt, tiếng Anh, tiếng Ả Rập, tiếng Ba Tư, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Nhật, tiếng Hàn, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Nga, tiếng Indonesia và tiếng Thổ Nhĩ Kỳ, đi theo ngôn ngữ hệ thống và đổi được trong Settings › Language & appearance (Cài đặt › Ngôn ngữ & giao diện). Kiến thức tích hợp về ứng dụng và trang web được viết bằng tiếng Trung, nhưng điều đó không giới hạn bạn: mô hình đọc hiểu tốt, và bạn có thể nói chuyện với Mika bằng tiếng Việt.
 
-**Cập nhật đến từ đâu?** Chỉ từ [Releases](https://github.com/wangzan101/Mika/releases) của repo này; bạn cũng có thể nâng cấp trong ứng dụng từ About › Check for updates (Giới thiệu › Kiểm tra cập nhật).
+**Cập nhật đến từ đâu?** Chỉ từ [Releases](https://github.com/Phoesai/mika_reference/releases) của repo này; bạn cũng có thể nâng cấp trong ứng dụng từ About › Check for updates (Giới thiệu › Kiểm tra cập nhật).
 
 Thêm câu trả lời trong [FAQ](../faq.en.md).
 
@@ -221,18 +221,18 @@ flowchart LR
 
 - **Tài liệu**: toàn bộ tài liệu và thứ tự đọc gợi ý nằm trong [mục lục tài liệu](../README.en.md)
 - **Cộng đồng**: tham gia [nhóm trò chuyện trên X](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); để liên hệ tác giả qua WeChat, quét mã QR trong ứng dụng tại About › Contact the author (Giới thiệu › Liên hệ tác giả) (nhắc đến Mika trong lời nhắn)
-- **Theo dõi tác giả**: X [@wangzan101](https://x.com/wangzan101)
-- **Báo lỗi**: [mở một issue](https://github.com/wangzan101/Mika/issues/new/choose); trong ứng dụng, About › Send feedback (Giới thiệu › Gửi phản hồi) có thể đính kèm thông tin chẩn đoán
+- **Theo dõi tác giả**: X [@phoesai](https://x.com/phoesai)
+- **Báo lỗi**: [mở một issue](https://github.com/Phoesai/mika_reference/issues/new/choose); trong ứng dụng, About › Send feedback (Giới thiệu › Gửi phản hồi) có thể đính kèm thông tin chẩn đoán
 - **Đóng góp**: cách dễ nhất để bắt đầu là thêm kiến thức sử dụng cho một ứng dụng hoặc trang web (văn bản thuần, không cần code); đóng góp mã cũng rất được hoan nghênh, xem [hướng dẫn đóng góp](../../.github/CONTRIBUTING.md)
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.vi.dark.svg" /><img src="../media/readme/star-card.vi.light.svg" width="640" alt="Nếu Mika giúp bạn tiết kiệm thời gian, hãy cho nó một sao — để nhiều người biết đến nó hơn." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.vi.dark.svg" /><img src="../media/readme/star-card.vi.light.svg" width="640" alt="Nếu Mika giúp bạn tiết kiệm thời gian, hãy cho nó một sao — để nhiều người biết đến nó hơn." /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -240,8 +240,8 @@ flowchart LR
 
 Cảm ơn tất cả những người đã góp phần xây dựng Mika:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## Giấy phép

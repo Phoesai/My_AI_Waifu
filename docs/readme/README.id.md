@@ -9,12 +9,12 @@
 
 Mika mengoperasikan aplikasi, menjelajah web, menjalankan kode, membuat gambar dan video, menerima dan melakukan panggilan, serta membaca dan menulis data ponsel Anda. Mika bekerja di layar latar belakang yang tersembunyi, jadi Anda tetap bisa memakai ponsel seperti biasa.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.id.dark.svg" /><img src="../media/readme/download.id.light.svg" height="102" alt="Unduh APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.id.dark.svg" /><img src="../media/readme/star.id.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.id.dark.svg" /><img src="../media/readme/download.id.light.svg" height="102" alt="Unduh APK" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.id.dark.svg" /><img src="../media/readme/star.id.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Sumber terbuka dan gratis · Tanpa server · Tanpa root</sub><br/>
 <sub><a href="#mulai-dalam-tiga-langkah">Mulai ↓</a> · <a href="../README.en.md">Dokumentasi</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=unduhan&color=2ea043" alt="unduhan" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=versi" alt="versi" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: repositori Kotlin #1 harian dan mingguan" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=unduhan&color=2ea043" alt="unduhan" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=versi" alt="versi" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: repositori Kotlin #1 harian dan mingguan" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Animasi perkenalan Mika: dibuka dengan logo Mika dan kalimat &quot;Asisten AI yang tinggal di ponsel Anda&quot;; lalu ucapkan &quot;bandingkan tiga kedai milk tea di dekat sini dan buat tabelnya&quot;, Anda tetap menggulir ponsel sementara Mika membuka aplikasi pesan-antar di layar latar belakangnya, membandingkan kedai satu per satu dan mengembalikan sebuah tabel; lalu tiga rekaman layar asli: membandingkan dua ponsel di web dalam bentuk tabel, menyimpan tiga kafe yang dilihat di Xiaohongshu ke Dianping, dan membuat grafik dari sebuah tagihan; terakhir delapan jenis hal yang bisa dilakukannya" />
 
@@ -67,7 +67,7 @@ Cukup ucapkan. Semua di bawah ini adalah rekaman layar atau tangkapan layar asli
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="Tab menjawab pada panggilan AI: jawab otomatis dalam keadaan siaga, dengan pengaturan siapa yang dijawab, berapa lama menunggu, siapa yang selalu Anda jawab sendiri, salam pembuka, dan instruksi untuk AI" /><br/><b>Menjawab panggilan untuk Anda dan menelepon untuk menyelesaikan urusan</b><br/><sub>Setelah ditutup, Anda mendapat ringkasan dan daftar tindak lanjut</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="Ditanya aplikasi mana yang paling sering dipakai dalam 7 hari terakhir, Mika langsung membaca statistik penggunaan ponsel dan mengurutkannya dalam hitungan detik" /><br/><b>"Aplikasi apa yang paling sering saya pakai 7 hari terakhir?"</b><br/><sub>Tanpa membuka aplikasi apa pun, diurutkan dalam hitungan detik</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Ucapkan &quot;setiap pagi jam 8, periksa issue baru di wangzan101/Mika di GitHub, pilih yang berupa bug dan urutkan&quot;; Mika menyepakati aturan pengurutannya dan mengonfirmasi tugas terjadwal yang berjalan setiap hari pukul 08.00" /><br/><b>"Setiap hari jam 8, periksa issue baru dan urutkan bug-nya"</b><br/><sub>Membuat tugas terjadwal yang berjalan tepat waktu</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Ucapkan &quot;setiap pagi jam 8, periksa issue baru di Phoesai/mika_reference di GitHub, pilih yang berupa bug dan urutkan&quot;; Mika menyepakati aturan pengurutannya dan mengonfirmasi tugas terjadwal yang berjalan setiap hari pukul 08.00" /><br/><b>"Setiap hari jam 8, periksa issue baru dan urutkan bug-nya"</b><br/><sub>Membuat tugas terjadwal yang berjalan tepat waktu</sub></td>
 </tr>
 </table>
 
@@ -86,7 +86,7 @@ Anda juga bisa mengucapkan:
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="Di WeChat, kirim ke Mika &quot;cek berapa bintang wangzan101/Mika di GitHub dan kirimi saya tangkapan layarnya&quot;; Mika memeriksanya di latar belakang lalu mengirim teks dan tangkapan layar kembali ke WeChat" /><br/><b>Sedang di luar? Kirim satu baris lewat WeChat</b><br/><sub>Hasilnya kembali ke WeChat; Feishu juga bisa</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="Di WeChat, kirim ke Mika &quot;cek berapa bintang Phoesai/mika_reference di GitHub dan kirimi saya tangkapan layarnya&quot;; Mika memeriksanya di latar belakang lalu mengirim teks dan tangkapan layar kembali ke WeChat" /><br/><b>Sedang di luar? Kirim satu baris lewat WeChat</b><br/><sub>Hasilnya kembali ke WeChat; Feishu juga bisa</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="Di kiri, Claude di komputer menyerahkan tugas dalam satu kalimat; di kanan, Mika di ponsel membuka grafik penjualan SUV di layar latar belakangnya, dan hasilnya kembali ke komputer" /><br/><b>Agen AI di komputer Anda bisa menyerahkan tugas kepadanya</b><br/><sub>Satu kalimat di Claude Code atau Codex, dan tugasnya dikerjakan di ponsel (<a href="../computer.en.md">memakai Mika dari komputer</a>)</sub></td>
 </tr>
 </table>
@@ -113,14 +113,14 @@ Anda juga bisa mengucapkan:
 
 ## Mulai dalam tiga langkah
 
-1. **Pasang**: unduh APK dari [Releases](https://github.com/wangzan101/Mika/releases/latest).
+1. **Pasang**: unduh APK dari [Releases](https://github.com/Phoesai/mika_reference/releases/latest).
 2. **Hubungkan model**: di Pengaturan › Model, masukkan kunci API, atau cukup masuk dengan akun ChatGPT, xAI, atau OpenRouter ([model dan cara masuk](../models.en.md)). Model ditagih sesuai harga penyedianya; Mika sendiri gratis.
 3. **Untuk mengoperasikan aplikasi di ponsel**: ikuti panduan "Siapkan kontrol ponsel" di Pengaturan dan pasangkan debugging nirkabel di ponsel sekali saja ([panduan penyiapan](../setup-guide.en.md)). Lewati langkah ini jika Anda hanya butuh obrolan, web, dan file.
 
 Lalu coba ucapkan: "Pasang alarm jam 9.40 dan 10.00 besok pagi".
 
 > 💡 Ada komputer di dekat Anda? Kirim kalimat ini ke agen AI di komputer itu dan ia akan menyiapkan semuanya untuk Anda:<br/>
-> `Ikuti https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md untuk memasang Mika di ponsel Android yang tersambung lewat USB.`
+> `Ikuti https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.en.md untuk memasang Mika di ponsel Android yang tersambung lewat USB.`
 
 ## Dan lainnya
 
@@ -159,7 +159,7 @@ Anda juga bisa tidak memakai kunci dan masuk dengan akun ChatGPT (Plus / Pro), x
 
 ## Ponsel apa saja
 
-Obrolan, web, dan file berjalan mulai Android 10; mengoperasikan aplikasi butuh Android 12, dan **disarankan Android 14+**. Tidak yakin ponsel Anda mampu? Jalankan Pengaturan › Kontrol ponsel › **Pemeriksaan kompatibilitas**: butuh sekitar satu menit, dan Anda bisa [mengirimkan hasilnya kepada kami](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) dengan sekali ketuk.
+Obrolan, web, dan file berjalan mulai Android 10; mengoperasikan aplikasi butuh Android 12, dan **disarankan Android 14+**. Tidak yakin ponsel Anda mampu? Jalankan Pengaturan › Kontrol ponsel › **Pemeriksaan kompatibilitas**: butuh sekitar satu menit, dan Anda bisa [mengirimkan hasilnya kepada kami](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml) dengan sekali ketuk.
 
 <details>
 <summary>Persyaratan rinci</summary>
@@ -192,7 +192,7 @@ Obrolan, web, dan file berjalan mulai Android 10; mengoperasikan aplikasi butuh 
 
 **Apakah aplikasinya tersedia dalam bahasa Indonesia?** Ya. Antarmuka aplikasi tersedia dalam bahasa Indonesia, Inggris, Arab, Persia, Tionghoa Sederhana, Tionghoa Tradisional, Jepang, Korea, Spanyol, Portugis, Rusia, Turki, dan Vietnam, mengikuti bahasa sistem, dan bisa diganti di Pengaturan › Bahasa & tampilan. Pengetahuan bawaan tentang aplikasi dan situs web ditulis dalam bahasa Tionghoa, tetapi itu tidak membatasi Anda: model bisa membacanya dengan baik, dan Anda bisa berbicara dengan Mika dalam bahasa Indonesia.
 
-**Dari mana pembaruan berasal?** Hanya dari [Releases](https://github.com/wangzan101/Mika/releases) repositori ini; Anda juga bisa memperbarui di aplikasi lewat Tentang Mika › Periksa pembaruan.
+**Dari mana pembaruan berasal?** Hanya dari [Releases](https://github.com/Phoesai/mika_reference/releases) repositori ini; Anda juga bisa memperbarui di aplikasi lewat Tentang Mika › Periksa pembaruan.
 
 Jawaban lainnya ada di [FAQ](../faq.en.md).
 
@@ -221,18 +221,18 @@ flowchart LR
 
 - **Dokumentasi**: semua dokumen dan urutan baca yang disarankan ada di [indeks dokumentasi](../README.en.md)
 - **Komunitas**: gabung ke [obrolan grup di X](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); untuk menghubungi pembuatnya lewat WeChat, pindai kode QR di aplikasi pada Tentang Mika › Hubungi pembuat (sebutkan Mika dalam permintaan Anda)
-- **Ikuti pembuatnya**: X [@wangzan101](https://x.com/wangzan101)
-- **Laporkan masalah**: [buka issue](https://github.com/wangzan101/Mika/issues/new/choose); Tentang Mika › Kirim masukan di aplikasi bisa melampirkan data diagnostik
+- **Ikuti pembuatnya**: X [@phoesai](https://x.com/phoesai)
+- **Laporkan masalah**: [buka issue](https://github.com/Phoesai/mika_reference/issues/new/choose); Tentang Mika › Kirim masukan di aplikasi bisa melampirkan data diagnostik
 - **Berkontribusi**: cara termudah untuk mulai adalah menambahkan pengetahuan penggunaan untuk sebuah aplikasi atau situs web (teks biasa, tanpa kode); kontribusi kode juga disambut, lihat [panduan kontribusi](../../.github/CONTRIBUTING.md)
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.id.dark.svg" /><img src="../media/readme/star-card.id.light.svg" width="640" alt="Jika Mika menghemat waktu Anda, beri bintang — itu membantu lebih banyak orang menemukannya." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.id.dark.svg" /><img src="../media/readme/star-card.id.light.svg" width="640" alt="Jika Mika menghemat waktu Anda, beri bintang — itu membantu lebih banyak orang menemukannya." /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Grafik Star History" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Grafik Star History" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -240,8 +240,8 @@ flowchart LR
 
 Terima kasih kepada semua orang yang telah membantu membangun Mika:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Kontributor" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Kontributor" />
 </a>
 
 ## Lisensi

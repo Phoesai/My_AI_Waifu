@@ -1,4 +1,4 @@
-package com.wangzan101.mika.shell;
+package com.phoesai.projectwaifu.shell;
 
 import android.app.PendingIntent;
 import android.content.Intent;

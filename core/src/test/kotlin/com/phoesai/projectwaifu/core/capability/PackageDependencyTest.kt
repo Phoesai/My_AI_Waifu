@@ -14,7 +14,7 @@ import java.io.File
 class PackageDependencyTest {
     private val core = File("src/main/kotlin/com/phoesai/projectwaifu/core")
     private val app = File("../app/src/main/java/com/phoesai/projectwaifu")
-    private val ref = Regex("""com\.wangzan101\.mika\.(core\.)?(cap\.([a-z0-9_]+)|assembly|screen\.uistate)\b""")
+    private val ref = Regex("""com\.phoesai\.mika\.(core\.)?(cap\.([a-z0-9_]+)|assembly|screen\.uistate)\b""")
 
     private class Use(val file: File, val line: Int, val text: String, val target: String)
 
@@ -62,7 +62,7 @@ class PackageDependencyTest {
     }
 
     @Test fun remoteDoesNotKnowMcp() {
-        val mcp = Regex("""com\.wangzan101\.mika\.core\.mcp\b""")
+        val mcp = Regex("""com\.phoesai\.mika\.core\.mcp\b""")
         val bad = File(core, "remote").walkTopDown().filter { it.isFile && it.extension == "kt" }.flatMap { f ->
             f.readLines().mapIndexedNotNull { i, line ->
                 val t = line.trim()
@@ -88,7 +88,7 @@ class PackageDependencyTest {
         "cap", "core", "R", "BuildConfig", "MikaApp", "diag", "i18n", "media", "settings", "device", "shell",
         "a11y", "assist", "sandbox", "setup", "web", "ui.theme",
     )
-    private val appRef = Regex("""com\.wangzan101\.mika\.([A-Za-z_][A-Za-z0-9_]*(?:\.[a-z][a-z0-9_]*)*)""")
+    private val appRef = Regex("""com\.phoesai\.mika\.([A-Za-z_][A-Za-z0-9_]*(?:\.[a-z][a-z0-9_]*)*)""")
 
     /**
      * App 的能力层(cap/)不反向依赖界面和别的业务功能:不引用 ui/(共用的 ui.theme 除外)和任何功能的 ui 子包(如 settings.ui),

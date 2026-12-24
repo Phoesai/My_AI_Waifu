@@ -1,4 +1,4 @@
-module github.com/wangzan101/mika/companions/tailscale
+module github.com/phoesai/mika/companions/tailscale
 
 go 1.27.4
 
