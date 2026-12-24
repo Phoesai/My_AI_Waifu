@@ -4,8 +4,10 @@ import android.graphics.BitmapFactory
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -34,11 +36,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
+/**
+ * Primary floating overlay HUD for Project Waifu.
+ * Displays the active persona's uploaded profile photo inside counter-rotating Sci-Fi rings,
+ * honors [reduceMotion], and scales a subtle outer halo strictly from real [audioAmplitude] (`0f..1f`).
+ */
 @Composable
 fun FloatingWaifuAvatarHud(
     characterName: String,
@@ -48,31 +57,46 @@ fun FloatingWaifuAvatarHud(
     isActive: Boolean = false,
     size: Dp = 68.dp,
     modifier: Modifier = Modifier,
+    audioAmplitude: Float = 0f,
+    reduceMotion: Boolean = MikaTheme.reduceMotion,
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "sci_fi_hud")
-
-    val outerDuration = if (isActive) 3200 else 9000
-    val innerDuration = if (isActive) 2200 else 6500
-
-    val outerAngle by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = outerDuration, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "outer_ring",
+    val clampedAmplitude = audioAmplitude.coerceIn(0f, 1f)
+    val level by animateFloatAsState(
+        targetValue = clampedAmplitude,
+        animationSpec = if (reduceMotion) snap() else tween(durationMillis = 120),
+        label = "hud_audio_level",
     )
 
-    val innerAngle by infiniteTransition.animateFloat(
-        initialValue = 360f,
-        targetValue = 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = innerDuration, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "inner_ring",
-    )
+    val outerAngle: Float
+    val innerAngle: Float
+    if (reduceMotion) {
+        outerAngle = 0f
+        innerAngle = 0f
+    } else {
+        val infiniteTransition = rememberInfiniteTransition(label = "sci_fi_hud")
+        val outerDuration = if (isActive || level > 0.05f) 3200 else 9000
+        val innerDuration = if (isActive || level > 0.05f) 2200 else 6500
+
+        outerAngle = infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = outerDuration, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "outer_ring",
+        ).value
+
+        innerAngle = infiniteTransition.animateFloat(
+            initialValue = 360f,
+            targetValue = 0f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = innerDuration, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "inner_ring",
+        ).value
+    }
 
     val avatarBitmap = remember(avatarFilePath) {
         if (!avatarFilePath.isNullOrBlank()) {
@@ -91,18 +115,28 @@ fun FloatingWaifuAvatarHud(
             val strokeOuter = 2.dp.toPx()
             val strokeInner = 1.6.dp.toPx()
             val center = Offset(this.size.width / 2f, this.size.height / 2f)
-            val outerRadius = this.size.minDimension / 2f - strokeOuter
+            val outerRadius = this.size.minDimension / 2f - strokeOuter - (2.dp.toPx() * (1f - level)).coerceAtLeast(0f)
             val innerRadius = outerRadius - 5.dp.toPx()
 
+            // Real-amplitude outer halo (never simulated when idle/zero).
+            if (level > 0.01f) {
+                drawCircle(
+                    color = primaryColor.copy(alpha = 0.14f + (0.28f * level)),
+                    radius = outerRadius + (2.dp.toPx() * level),
+                    center = center,
+                    style = Stroke(width = (1.5.dp + 1.5.dp * level).toPx()),
+                )
+            }
+
             drawCircle(
-                color = Color(0xCC05070D),
+                color = WaifuThemeTokens.OledBackground.copy(alpha = 0.80f),
                 radius = outerRadius + 1.dp.toPx(),
                 center = center,
             )
 
             rotate(degrees = outerAngle, pivot = center) {
                 drawCircle(
-                    color = secondaryColor.copy(alpha = 0.55f),
+                    color = secondaryColor.copy(alpha = if (isActive || level > 0.05f) 0.78f else 0.55f),
                     radius = outerRadius,
                     center = center,
                     style = Stroke(
@@ -116,7 +150,11 @@ fun FloatingWaifuAvatarHud(
                     x = center.x + (outerRadius * cos(dotRad)).toFloat(),
                     y = center.y + (outerRadius * sin(dotRad)).toFloat(),
                 )
-                drawCircle(color = primaryColor, radius = 3.dp.toPx(), center = dotOffset)
+                drawCircle(
+                    color = primaryColor,
+                    radius = (3.dp.toPx()) + (1.2.dp.toPx() * level),
+                    center = dotOffset,
+                )
             }
 
             rotate(degrees = innerAngle, pivot = center) {
@@ -158,7 +196,7 @@ fun FloatingWaifuAvatarHud(
             modifier = Modifier
                 .size(size * 0.70f)
                 .clip(CircleShape)
-                .background(Color(0xFF0B1120)),
+                .background(WaifuThemeTokens.MidnightSurface),
             contentAlignment = Alignment.Center,
         ) {
             if (avatarBitmap != null) {

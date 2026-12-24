@@ -48,8 +48,8 @@ Focus: Complete the OLED True Black `#05070D` + Liquid Glass + **Alice / Zero Tw
 | **Task 0** | ✅ Merged (PR #26) | `PROJECT_WAIFU_FRONTEND_SPEC.md` and `PROJECT_WAIFU_UI_SKILLS.md` under `docs/dev/`. |
 | **Task 1** | ✅ Merged (PR #27, #29) | Unified OLED `#05070D` tokens & 3 persona palettes (**Alice** `#F59E0B`/`#06B6D4`, **Zero Two** `#F43F5E`/`#06B6D4`, **Mikasa** `#06B6D4`/`#94A3B8`). |
 | **Task 2** | ✅ Merged (PR #22, #23) | `WaifuProfileStore` + photo picker UI wired to `FloatingWaifuAvatarHud.kt`. |
-| **Task 3** | 🟡 Open (PR #30) | `Glass.kt` chamfered HUD shapes, optional persona `accentColor`, and `hudSchematicGrid` (`48.dp / 12.dp` OLED grid + top glow). |
-| **Task 4** | Pending | `FloatingWaifuAvatarHud.kt`: add `MikaTheme.reduceMotion` guard + real active/RMS amplitude state binding. |
+| **Task 3** | ✅ Merged (PR #30) | `Glass.kt` chamfered HUD shapes, optional persona `accentColor`, and `hudSchematicGrid` (`48.dp / 12.dp` OLED grid + top glow). |
+| **Task 4** | ✅ Done | `FloatingWaifuAvatarHud.kt`: add `MikaTheme.reduceMotion` guard + real active/RMS amplitude state binding. |
 | **Task 5** | Pending | `AI State Orbs`: `Thinking Orb`, `Listening Sphere`, `Speaking Particle Mesh`, real-state latency & tool-call pulse. |
 | **Task 6** | Pending | Reusable Button (`03 Neon Glow`, `07 Shimmer`, `06 Border Draw`, `08 Morphing Arrow`) and Text (`Scramble Decode` [Burmese-safe], `Typewriter`/`Word Stagger`, `Blur In`, `CountUp`) primitives. |
 | **Task 7** | Pending | Bento Grid status dashboard (4-arc gauges + 12-segment bars on real state), Floating Icon Rail / compact floating panel, Giant Type headers wired to `WaifuProfileStore`. |
