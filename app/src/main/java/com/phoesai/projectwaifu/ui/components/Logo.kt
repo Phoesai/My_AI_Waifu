@@ -14,48 +14,69 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.LayoutDirection
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.pow
-import kotlin.math.sign
-import kotlin.math.sin
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import com.phoesai.projectwaifu.R
 import com.phoesai.projectwaifu.settings.FeatureFlags
 import com.phoesai.projectwaifu.ui.theme.LogoImage
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sign
+import kotlin.math.sin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Mika 的标志:圆角方块里的图标画。圆角默认按边长的 0.28(36dp 约 10,76dp 约 22)。用户换过 logo 就画用户的图。 */
+/**
+ * Project Waifu brand logo. Uses the user's custom uploaded logo when configured,
+ * falling back to the Quantum Cube vector drawable (`R.drawable.mika_launcher_foreground`).
+ */
 @Composable
-fun MikaLogo(size: Dp, modifier: Modifier = Modifier, corner: Dp = size * 0.28f, shape: Shape = RoundedCornerShape(corner)) {
+fun WaifuLogo(
+    size: Dp,
+    modifier: Modifier = Modifier,
+    corner: Dp = size * 0.28f,
+    shape: Shape = RoundedCornerShape(corner),
+) {
     Image(
-        rememberMikaLogoPainter(), contentDescription = null,
+        rememberWaifuLogoPainter(),
+        contentDescription = "Project Waifu",
         modifier.size(size).clip(shape),
         contentScale = ContentScale.Crop,
     )
 }
 
-/** 此刻的 logo:用户在设置里换过就是那张图,否则是原 logo。换图或恢复默认时当场跟着变。关于页不用它,始终原 logo。 */
+/**
+ * Active Project Waifu logo painter: returns the custom uploaded logo if set,
+ * otherwise falls back to the Quantum Cube vector artwork.
+ */
 @Composable
-fun rememberMikaLogoPainter(): Painter {
+fun rememberWaifuLogoPainter(): Painter {
     val context = LocalContext.current
     val flags = remember(context) { FeatureFlags.get(context) }
     val version by remember(flags) { flags.logoVersionChanges() }.collectAsState(flags.logoVersion())
     val image by produceState(LogoImage.cachedFor(version), version) {
         value = withContext(Dispatchers.IO) { LogoImage.load(context, version) }
     }
-    val fallback = painterResource(R.drawable.mika_launcher_art)
+    val fallback = painterResource(R.drawable.mika_launcher_foreground)
     val custom = image ?: return fallback
     return remember(custom) { BitmapPainter(custom) }
 }
+
+/** Backward-compatible alias for [WaifuLogo]. */
+@Composable
+fun MikaLogo(size: Dp, modifier: Modifier = Modifier, corner: Dp = size * 0.28f, shape: Shape = RoundedCornerShape(corner)) =
+    WaifuLogo(size = size, modifier = modifier, corner = corner, shape = shape)
+
+/** Backward-compatible alias for [rememberWaifuLogoPainter]. */
+@Composable
+fun rememberMikaLogoPainter(): Painter = rememberWaifuLogoPainter()
 
 /**
  * 超椭圆(|x|^5 + |y|^5 = 1):曲率连续变化,角比普通圆角饱满、边更挺,和系统图标一个语言。
