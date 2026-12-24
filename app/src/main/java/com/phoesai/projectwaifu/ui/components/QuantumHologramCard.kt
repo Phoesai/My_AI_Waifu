@@ -3,8 +3,10 @@ package com.phoesai.projectwaifu.ui.components
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -29,9 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -39,8 +40,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -53,15 +56,14 @@ enum class HologramState(val label: String) {
 }
 
 /**
- * 3D Quantum Hologram Card for Project Waifu — Mika Edition (Task 2A).
+ * 3D Quantum Hologram Card for Project Waifu.
  *
- * Matches the Golden Integrity / Crimson Darling visual identity:
- * - Deep midnight navy blueprint grid background
- * - Rotating isometric 3D Quantum cube with glowing cyan & amber/gold edges
- * - Pulsing orbital core ring & dashed waveform bar
+ * Features:
+ * - Deep OLED midnight navy blueprint grid background
+ * - Rotating isometric 3D Quantum cube reactive to [audioLevel] (`0f..1f`)
+ * - Pulsing orbital core ring & dynamic frequency equalizer waveform bar
  * - Tap-to-talk trigger for Burmese (`my-MM`) voice input
- *
- * Intentionally excludes fake telemetry (`LAT/LNG`, `CORE_TEMP`, simulated `SYS ACTIVE`).
+ * - Respects [MikaTheme.reduceMotion] and omits fake telemetry
  */
 @Composable
 fun QuantumHologramCard(
@@ -70,34 +72,58 @@ fun QuantumHologramCard(
     accentColor: Color = WaifuThemeTokens.CyanPrimary,
     highlightColor: Color = WaifuThemeTokens.GoldHighlight,
     voicePrompt: String = "TAP CUBE FOR BURMESE VOICE",
+    audioLevel: Float = 0f,
     onTapCube: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val transition = rememberInfiniteTransition(label = "quantum_hologram")
-    val angle by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = (2 * PI).toFloat(),
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 12000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "cube_rotation",
-    )
-    val pulse by transition.animateFloat(
-        initialValue = 0.75f,
-        targetValue = 1.0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = if (state == HologramState.STANDBY) 1800 else 650,
-                easing = LinearEasing,
-            ),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "core_pulse",
+    val reduceMotion = MikaTheme.reduceMotion
+    val targetLevel = audioLevel.coerceIn(0f, 1f)
+    val smoothLevel by animateFloatAsState(
+        targetValue = if (state == HologramState.STANDBY) 0f else targetLevel,
+        animationSpec = if (reduceMotion) snap() else tween(durationMillis = 110),
+        label = "hologram_audio_level",
     )
 
+    val angle: Float
+    val pulse: Float
+    if (reduceMotion) {
+        angle = 0.55f
+        pulse = 0.88f
+    } else {
+        val transition = rememberInfiniteTransition(label = "quantum_hologram")
+        val rotDuration = when (state) {
+            HologramState.STANDBY -> 14000
+            HologramState.LISTENING -> 6500
+            HologramState.THINKING -> 4200
+            HologramState.SPEAKING -> 5200
+        }
+        val a by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = (2 * PI).toFloat(),
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = rotDuration, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "cube_rotation",
+        )
+        val p by transition.animateFloat(
+            initialValue = 0.78f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(
+                    durationMillis = if (state == HologramState.STANDBY) 1800 else 580,
+                    easing = LinearEasing,
+                ),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "core_pulse",
+        )
+        angle = a
+        pulse = p
+    }
+
     val cardShape = RoundedCornerShape(18.dp)
-    val borderColor = accentColor.copy(alpha = 0.45f)
+    val borderColor = accentColor.copy(alpha = 0.45f + 0.35f * smoothLevel)
 
     Box(
         modifier = modifier
@@ -134,7 +160,7 @@ fun QuantumHologramCard(
                 }
                 Text(
                     text = "3D QUANTUM HOLOGRAM",
-                    color = WaifuThemeTokens.MidnightGrid.copy(alpha = 0f).let { Color(0xFF94A3B8) },
+                    color = Color(0xFF94A3B8),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = FontFamily.Monospace,
@@ -143,18 +169,20 @@ fun QuantumHologramCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Interactive 3D Isometric Cube Canvas
+            // Interactive 3D Isometric Cube Canvas (reactive to audioLevel)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(190.dp)
+                    .height(186.dp)
                     .clickable(onClick = onTapCube),
                 contentAlignment = Alignment.Center,
             ) {
                 Canvas(modifier = Modifier.size(180.dp)) {
                     val cx = size.width / 2f
                     val cy = size.height / 2f
-                    val r = size.minDimension * 0.28f
+                    val center = Offset(cx, cy)
+                    val baseR = size.minDimension * 0.27f
+                    val r = baseR * (1f + 0.12f * smoothLevel)
 
                     // Subtle blueprint grid lines
                     val gridStep = 24.dp.toPx()
@@ -170,23 +198,42 @@ fun QuantumHologramCard(
                         gy += gridStep
                     }
 
+                    // Volumetric reactive halo behind the cube
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                accentColor.copy(alpha = 0.18f + 0.22f * smoothLevel),
+                                highlightColor.copy(alpha = 0.06f + 0.12f * smoothLevel),
+                                Color.Transparent,
+                            ),
+                            center = center,
+                            radius = r * 1.85f,
+                        ),
+                        radius = r * 1.85f,
+                        center = center,
+                    )
+
                     // Outer dashed orbital ring
                     drawCircle(
-                        color = accentColor.copy(alpha = 0.28f),
-                        radius = r * 1.48f,
-                        center = Offset(cx, cy),
+                        color = accentColor.copy(alpha = 0.30f + 0.35f * smoothLevel),
+                        radius = baseR * 1.50f,
+                        center = center,
                         style = Stroke(
-                            width = 1.5f,
-                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f),
+                            width = (1.5f + smoothLevel).dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), angle * 12f),
                         ),
                     )
 
                     // Orbiting amber dot
-                    val orbitX = cx + cos(angle) * (r * 1.48f)
-                    val orbitY = cy + sin(angle) * (r * 1.48f)
-                    drawCircle(color = highlightColor, radius = 4.dp.toPx(), center = Offset(orbitX, orbitY))
+                    val orbitX = cx + cos(angle) * (baseR * 1.50f)
+                    val orbitY = cy + sin(angle) * (baseR * 1.50f)
+                    drawCircle(
+                        color = highlightColor,
+                        radius = (3.5f + 2f * smoothLevel).dp.toPx(),
+                        center = Offset(orbitX, orbitY),
+                    )
 
-                    // Project simple rotating 3D cube vertices
+                    // Rotating 3D cube vertices
                     val vertices = arrayOf(
                         floatArrayOf(-1f, -1f, -1f),
                         floatArrayOf(1f, -1f, -1f),
@@ -212,30 +259,36 @@ fun QuantumHologramCard(
                         0 to 4, 1 to 5, 2 to 6, 3 to 7,
                     )
                     edges.forEachIndexed { idx, (a, b) ->
-                        val edgeColor = if (idx < 4) highlightColor.copy(alpha = 0.85f) else accentColor.copy(alpha = 0.9f)
+                        val edgeColor = if (idx < 4) highlightColor.copy(alpha = 0.85f) else accentColor.copy(alpha = 0.92f)
                         drawLine(
                             color = edgeColor,
                             start = projected[a],
                             end = projected[b],
-                            strokeWidth = 2.dp.toPx(),
+                            strokeWidth = (2.0f + 1.2f * smoothLevel).dp.toPx(),
                             cap = StrokeCap.Round,
                         )
                     }
 
-                    // Inner dashed core ring + pulsing dot
+                    // Inner dashed core ring + pulsing energy dot
+                    val coreScale = pulse + 0.25f * smoothLevel
                     drawCircle(
-                        color = accentColor.copy(alpha = 0.75f),
-                        radius = r * 0.42f * pulse,
-                        center = Offset(cx, cy),
+                        color = accentColor.copy(alpha = 0.78f),
+                        radius = baseR * 0.42f * coreScale,
+                        center = center,
                         style = Stroke(
                             width = 2.dp.toPx(),
                             pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 6f), angle * 10f),
                         ),
                     )
                     drawCircle(
-                        color = accentColor.copy(alpha = 0.9f),
-                        radius = r * 0.16f * pulse,
-                        center = Offset(cx, cy),
+                        color = accentColor.copy(alpha = 0.92f),
+                        radius = baseR * 0.16f * coreScale,
+                        center = center,
+                    )
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.85f),
+                        radius = baseR * 0.07f * coreScale,
+                        center = center,
                     )
                 }
             }
@@ -296,25 +349,34 @@ fun QuantumHologramCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Dashed waveform indicator bar
+            // Real-time audio-reactive waveform indicator bar
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(18.dp)
+                    .height(26.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .border(1.dp, accentColor.copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                    .border(1.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(8.dp))
                     .padding(horizontal = 12.dp, vertical = 4.dp),
             ) {
                 val count = 28
                 val step = size.width / count
                 val midY = size.height / 2f
+                val maxBar = size.height * 0.9f
                 for (i in 0 until count) {
-                    val amp = if (state == HologramState.STANDBY) 2f else (2f + 6f * ((sin(angle * 4f + i * 0.6f) + 1f) / 2f))
-                    val barColor = if (i % 3 == 0) highlightColor.copy(alpha = 0.8f) else accentColor.copy(alpha = 0.85f)
+                    val envelope = 0.45f + 0.55f * abs(sin(i * 0.55f + angle * 3.5f))
+                    val amp = when {
+                        state == HologramState.STANDBY -> 3.dp.toPx()
+                        reduceMotion -> 4.dp.toPx() + (maxBar - 4.dp.toPx()) * smoothLevel * envelope
+                        else -> {
+                            val activeBase = 0.28f + 0.72f * smoothLevel
+                            (3.dp.toPx() + (maxBar - 3.dp.toPx()) * activeBase * envelope).coerceAtMost(maxBar)
+                        }
+                    }
+                    val barColor = if (i % 3 == 0) highlightColor.copy(alpha = 0.88f) else accentColor.copy(alpha = 0.9f)
                     drawLine(
                         color = barColor,
-                        start = Offset(i * step, midY - amp / 2f),
-                        end = Offset(i * step, midY + amp / 2f),
+                        start = Offset(i * step + step * 0.5f, midY - amp / 2f),
+                        end = Offset(i * step + step * 0.5f, midY + amp / 2f),
                         strokeWidth = 3.dp.toPx(),
                         cap = StrokeCap.Round,
                     )
