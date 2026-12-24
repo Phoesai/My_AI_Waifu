@@ -501,17 +501,21 @@ fun ChatScreen(
 
         // 状态栏和顶栏后面从页面底色淡出到透明:往上滚的内容不和时间、电量叠在一起
         val topFade = MikaTheme.colors.bg.let { bg -> remember(bg) { Brush.verticalGradient(0f to bg, 0.4f to bg, 1f to bg.copy(alpha = 0f)) } }
+        val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+        val activePersona by profileStore.activePersona.collectAsState()
+        val personaAccent = when (activePersona) {
+            WaifuPersona.ALICE -> WaifuThemeTokens.GoldHighlight
+            WaifuPersona.ZERO_TWO -> WaifuThemeTokens.CrimsonPrimary
+            WaifuPersona.MIKASA -> WaifuThemeTokens.CyanPrimary
+        }
         Column(Modifier.behindMenu(menuOpen) { lift.value }.background(topFade).onSizeChanged { topHeight = it.height }) {
-            // 悬浮玻璃三块:左组(菜单、新对话) / 标题 / 右组(通话、更多),不铺一整条
+            // Project Waifu Sci-Fi Cockpit Top Bar: Left (Menu + New) / Center (Brand + Active Persona) / Right (Voice Call + More)
             Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
-                // 标题按整行居中,不跟着两边挤
                 Box(
                     Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
-                    // 左右各一块玻璃,组里几个图标共用这一块底:左边菜单 + 新对话,右边通话 + 更多
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.CenterStart), shape = TopBarShape) {
                         Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 别的对话里还有任务在跑(并行时):菜单右上角一个小圆点,侧栏「进行中」里能切过去
                             if (!adaptive.hasNavigation || screenDocked) {
                                 TopBarIcon(MikaIcons.Menu, stringResource(R.string.chat_menu), "chat-menu", badge = others.isNotEmpty(), onClick = onOpenDrawer)
                             }
@@ -519,15 +523,46 @@ fun ChatScreen(
                         }
                     }
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.Center), shape = TopBarShape) {
-                        Row(Modifier.clip(TopBarShape).clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_usage_title)) { showUsage = true }
-                            .testTag("chat-usage-title").height(MikaSize.IconButton + 4.dp).padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(ChatCopy.APP_TITLE, style = MikaType.Title.copy(fontWeight = WordmarkWeight), color = c.ink, maxLines = 1)
+                        Row(
+                            Modifier
+                                .clip(TopBarShape)
+                                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_usage_title)) { showUsage = true }
+                                .testTag("chat-usage-title")
+                                .height(MikaSize.IconButton + 4.dp)
+                                .padding(horizontal = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(personaAccent),
+                            )
+                            Text(
+                                text = ChatCopy.APP_TITLE,
+                                style = MikaType.Title.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.6.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                ).withProjectWaifuBurmeseTypography(ChatCopy.APP_TITLE),
+                                color = c.ink,
+                                maxLines = 1,
+                            )
+                            Text(
+                                text = activePersona.displayName.uppercase(),
+                                style = MikaType.Micro.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.Monospace,
+                                    letterSpacing = 0.8.sp,
+                                ),
+                                color = personaAccent,
+                                maxLines = 1,
+                            )
                         }
                     }
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.CenterEnd), shape = TopBarShape) {
                         Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 语音通话是整段对话的事,入口放顶栏,不挤在输入框里
                             if (onVoiceCall != null) {
                                 TopBarIcon(MikaIcons.Wave, stringResource(R.string.voicecall_menu), "chat-call", onClick = onVoiceCall)
                             }
