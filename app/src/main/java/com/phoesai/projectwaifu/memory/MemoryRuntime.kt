@@ -70,6 +70,11 @@ class MemoryRuntime(context: Context) {
     private val _open = MutableStateFlow<MemoryOpen?>(null)
     val openRequest: StateFlow<MemoryOpen?> = _open.asStateFlow()
 
+    val sync: MemorySyncCoordinator = MemorySyncCoordinator(System::currentTimeMillis)
+    val syncState: StateFlow<MemorySyncSnapshot> = sync.snapshot
+
+    fun attachTursoSync(bridge: TursoSyncBridge?) = sync.attachBridge(bridge)
+
     fun requestOpen(o: MemoryOpen?) { _open.value = o }
 
     fun publish(n: RunNotes) = _notes.update { it + (n.runId to n) }
@@ -96,7 +101,14 @@ class MemoryRuntime(context: Context) {
         skills ?: PersonalSkillFiles(app.filesDir).also { skills = it }
 
     @Synchronized fun profile(): ProfileStore =
-        profile ?: ProfileStore(FileProfileBackend(File(app.filesDir, "memory/profile.bin"), PlainData.codec(KEY_ALIAS)), ids = { UUID.randomUUID().toString() }).also { profile = it }
+        profile ?: ProfileStore(
+            FileProfileBackend(
+                File(app.filesDir, "memory/profile.bin"),
+                PlainData.codec(KEY_ALIAS),
+                onWrite = { sync.markLocalChange() },
+            ),
+            ids = { UUID.randomUUID().toString() },
+        ).also { profile = it }
 
     @Synchronized fun appKnowledge(): AppKnowledgeFiles =
         appKnowledge ?: AppKnowledgeFiles(app.filesDir).also { appKnowledge = it }
@@ -130,6 +142,7 @@ class MemoryRuntime(context: Context) {
         File(app.filesDir, "knowledge/app-drafts").deleteRecursively()
         File(app.filesDir, "knowledge/apps").deleteRecursively()
         stripMemory(null)
+        sync.resetOffline()
         _notes.update { m -> m.mapValues { (_, n) -> n.copy(skillNotes = emptyList()) } }
     }
 

@@ -9,7 +9,11 @@ import kotlinx.serialization.json.Json
 import java.io.File
 
 /** 与普通记忆分开的用户画像文件；全量原子替换，保留被替代条目。 */
-class FileProfileBackend(private val file: File, private val cipher: KeyCipher) : ProfileBackend {
+class FileProfileBackend(
+    private val file: File,
+    private val cipher: KeyCipher,
+    private val onWrite: (() -> Unit)? = null,
+) : ProfileBackend {
     private val codec = ListSerializer(ProfileEntry.serializer())
 
     @Synchronized override fun read(): List<ProfileEntry> =
@@ -18,5 +22,6 @@ class FileProfileBackend(private val file: File, private val cipher: KeyCipher) 
     @Synchronized override fun write(entries: List<ProfileEntry>) {
         file.parentFile.mkdirs()
         AtomicFiles.write(file, cipher.encrypt(Json.encodeToString(codec, entries).toByteArray(Charsets.UTF_8)), durable = false)
+        onWrite?.invoke()
     }
 }
