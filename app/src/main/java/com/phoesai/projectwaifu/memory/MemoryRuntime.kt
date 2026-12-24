@@ -70,6 +70,11 @@ class MemoryRuntime(context: Context) {
     private val _open = MutableStateFlow<MemoryOpen?>(null)
     val openRequest: StateFlow<MemoryOpen?> = _open.asStateFlow()
 
+    val sync: MemorySyncCoordinator = MemorySyncCoordinator(System::currentTimeMillis)
+    val syncState: StateFlow<MemorySyncSnapshot> = sync.snapshot
+
+    fun attachTursoSync(bridge: TursoSyncBridge?) = sync.attachBridge(bridge)
+
     fun requestOpen(o: MemoryOpen?) { _open.value = o }
 
     fun publish(n: RunNotes) = _notes.update { it + (n.runId to n) }
