@@ -7,11 +7,11 @@ For AI agents on a computer: follow these fixed steps to install Mika and connec
 ## 1. Resolve the latest release tag
 
 ```sh
-curl -s https://api.github.com/repos/wangzan101/Mika/releases/latest   # read tag_name
+curl -s https://api.github.com/repos/Phoesai/mika_reference/releases/latest   # read tag_name
 ```
 
 ```powershell
-(Invoke-RestMethod https://api.github.com/repos/wangzan101/Mika/releases/latest).tag_name
+(Invoke-RestMethod https://api.github.com/repos/Phoesai/mika_reference/releases/latest).tag_name
 ```
 
 Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without the `v` (e.g. `0.1.31`).
@@ -20,7 +20,7 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 
 - You are an MCP client (you can add MCP servers): **use MCP by default**; skip steps 1, 3 and 4 and follow "5. Connect over MCP" below. Over MCP you talk to Mika the way the user does: the same conversations and the same abilities as the user has with Mika on the phone.
 - No MCP, but you support skills: install the Skill; it bundles the CLI script.
-- Neither, but you can run commands: install the CLI: `pipx install 'git+https://github.com/wangzan101/Mika.git@<tag>#subdirectory=companions/mika'`.
+- Neither, but you can run commands: install the CLI: `pipx install 'git+https://github.com/Phoesai/mika_reference.git@<tag>#subdirectory=companions/mika'`.
 
 ## 3. Install the Skill
 
@@ -29,7 +29,7 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 POSIX:
 
 ```sh
-curl -L -o mika.zip https://github.com/wangzan101/Mika/archive/refs/tags/<tag>.zip
+curl -L -o mika.zip https://github.com/Phoesai/mika_reference/archive/refs/tags/<tag>.zip
 unzip -q mika.zip -d mika-src
 mkdir -p <skills-directory> && cp -R mika-src/Mika-<ver>/companions/mika <skills-directory>/mika
 python3 <skills-directory>/mika/scripts/mika_cli.py --version
@@ -38,7 +38,7 @@ python3 <skills-directory>/mika/scripts/mika_cli.py --version
 Windows PowerShell:
 
 ```powershell
-Invoke-WebRequest https://github.com/wangzan101/Mika/archive/refs/tags/<tag>.zip -OutFile mika.zip
+Invoke-WebRequest https://github.com/Phoesai/mika_reference/archive/refs/tags/<tag>.zip -OutFile mika.zip
 Expand-Archive mika.zip -DestinationPath mika-src
 New-Item -ItemType Directory -Force "<skills-directory>" | Out-Null
 Copy-Item -Recurse mika-src\Mika-<ver>\companions\mika "<skills-directory>\mika"
@@ -70,7 +70,7 @@ Add Mika as your MCP server (Streamable HTTP, also called "HTTP"). Full details:
 
 1. USB (if you can run commands):
    ```sh
-   adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh
+   adb shell sh /sdcard/Android/data/com.phoesai.projectwaifu/files/connect-computer.sh
    adb forward tcp:8765 tcp:8765
    ```
    The JSON printed by the first command has the `url` (`http://127.0.0.1:8765/mcp`) and the token; use the port shown on the phone.

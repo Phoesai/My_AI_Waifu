@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">المنفذ</string>
     <string name="mcp_port_invalid">أدخل رقمًا صحيحًا من 1024 إلى 65535.</string>
     <string name="mcp_port_apply">تطبيق</string>
-    <string name="mcp_cli_install_prompt">اتبع https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md لتوصيل هذا الكمبيوتر بـ Mika على هاتفي: إن كان بإمكانك إضافة خوادم MCP فأضف Mika كخادم MCP وفق قسم MCP، وإلا فثبّت Skill إن كنت تدعم Skills، أو Mika CLI إن كان بإمكانك تشغيل الأوامر. إذا كان الهاتف موصولاً بكابل فاستخدم ADB المصرّح به، وإلا فاستخدم عنوان HTTP لشبكة Wi-Fi/VPN الخاصة وملف رمز خاص. تحقّق بعرض أدوات MCP (أو بالأمر connect). بعد ذلك، حين أطلب من Mika شيئاً، مرّر كلماتي كما هي عبر mika_send وأرِني ردود Mika كما هي. لا ترسل أي شيء إلى Mika أثناء الاتصال ولا تعرض الرموز في المحادثة.</string>
+    <string name="mcp_cli_install_prompt">اتبع https://github.com/Phoesai/mika_reference/blob/main/docs/agent-quickstart.en.md لتوصيل هذا الكمبيوتر بـ Mika على هاتفي: إن كان بإمكانك إضافة خوادم MCP فأضف Mika كخادم MCP وفق قسم MCP، وإلا فثبّت Skill إن كنت تدعم Skills، أو Mika CLI إن كان بإمكانك تشغيل الأوامر. إذا كان الهاتف موصولاً بكابل فاستخدم ADB المصرّح به، وإلا فاستخدم عنوان HTTP لشبكة Wi-Fi/VPN الخاصة وملف رمز خاص. تحقّق بعرض أدوات MCP (أو بالأمر connect). بعد ذلك، حين أطلب من Mika شيئاً، مرّر كلماتي كما هي عبر mika_send وأرِني ردود Mika كما هي. لا ترسل أي شيء إلى Mika أثناء الاتصال ولا تعرض الرموز في المحادثة.</string>
     <string name="progress_calling_mcp">جارٍ استدعاء %1$s عبر MCP…</string>
     <string name="progress_called_mcp">تم استدعاء %1$s عبر MCP</string>
     <string name="mcp_change_port">تغيير المنفذ</string>

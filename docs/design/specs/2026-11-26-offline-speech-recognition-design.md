@@ -49,7 +49,7 @@
   - 在 `licenses/THIRD_PARTY_NOTICES.md` 和 App 内的开源许可页登记。
   - 识别库 sherpa-onnx 是 Apache-2.0。
 - **发布渠道**：
-  - 语音包放在 `wangzan101/Mika` 仓库的一个专门 Release 里。
+  - 语音包放在 `Phoesai/mika_reference` 仓库的一个专门 Release 里。
   - 这个 Release **不能成为「最新发布」**：应用内更新读的是 `/releases/latest`（`MikaLinks.LATEST_RELEASE_API`、`UpdateProbe`）。要标成 pre-release，或者发布时设 `make_latest=false`。
 - **存储**：
   - 放在应用内部目录，不进备份。现在 `BackupEngine.excludedDirs` 只有 `sandbox`、`library-attachments`，要加上语音包目录。
@@ -85,7 +85,7 @@
 ```json
 {
   "schema": 1,                       // 清单结构版本，对不上算打包错误
-  "release": "https://github.com/wangzan101/Mika/releases/download/voice-models-v1/",  // Release 下载前缀，所有包共用
+  "release": "https://github.com/Phoesai/mika_reference/releases/download/voice-models-v1/",  // Release 下载前缀，所有包共用
   "packs": [
     {
       "id": "sensevoice-small-int8",

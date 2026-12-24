@@ -24,8 +24,8 @@
 
 ### 路径缩写
 
-- `A/` = `app/src/main/java/com/wangzan101/mika/`
-- `C/` = `core/src/main/kotlin/com/wangzan101/mika/core/`
+- `A/` = `app/src/main/java/com/phoesai/projectwaifu/`
+- `C/` = `core/src/main/kotlin/com/phoesai/projectwaifu/core/`
 
 行号以 `6d5885c9a` 为准，之后会漂，按符号名找。
 
@@ -351,7 +351,7 @@ ARCH-1、2、3 和 PATCH-4 是同一件事，建议合成一个任务：服务�
 ### ARCH-24 一个通知监听，两条各自实现的摄入路径
 
 - **位置**：`A/proactive/NoticeListenerService.kt:46-50`、`A/proactive/NoticeMapper.kt:66-106`、`A/miniapp/NoticeFeedDispatcher.kt:100-108,258-279`。
-- **证据**：小应用数据来源自己从 extras 取标题和正文、自己去重（`SEEN_MAX`）、自己截断，认「自己的包」用 `== packageName`；主动能力用 `NoticeMapper` + `NoticeFilter.sanitize`，认自己用 `startsWith("com.wangzan101.mika")`（.dev 等变体两边结论不同）。绑定 / 解绑的协调散在 `ProactiveRuntime.kt:440-461`、`NoticeFeedListener`、`ListenerReconnect` 三处。
+- **证据**：小应用数据来源自己从 extras 取标题和正文、自己去重（`SEEN_MAX`）、自己截断，认「自己的包」用 `== packageName`；主动能力用 `NoticeMapper` + `NoticeFilter.sanitize`，认自己用 `startsWith("com.phoesai.projectwaifu")`（.dev 等变体两边结论不同）。绑定 / 解绑的协调散在 `ProactiveRuntime.kt:440-461`、`NoticeFeedListener`、`ListenerReconnect` 三处。
 - **改法**：监听服务只做一次「sbn → 清洗好的 NoticeRecord」，两个消费方订阅同一份；「要不要连着」收成一个判断。
 - **风险**：中。小应用拿到的正文会经过清洗，**略碰对外行为**。**把握**：中。
 
@@ -641,7 +641,7 @@ ARCH-1、2、3 和 PATCH-4 是同一件事，建议合成一个任务：服务�
 | 同上 `:561` | 测试机 adb 序列号（出现两次） |
 | `docs/design/plans/2026-11-23-front-desk-handoff.md:7,36,77,79` | 个人主目录、`.claude` 插件缓存路径、记忆目录路径；整份是给代理的交接单 |
 | `docs/design/plans/2026-11-25-*.md` 共 6 份 | `Co-authored-by` 行里有 4 个外部贡献者的邮箱（约 13 行） |
-| `app/src/test/java/com/wangzan101/mika/settings/ui/models/ModelSetupViewModelTest.kt:320,418` | `192.168.2.231:8091`，像真实局域网机器，换成示例地址 |
+| `app/src/test/java/com/phoesai/projectwaifu/settings/ui/models/ModelSetupViewModelTest.kt:320,418` | `192.168.2.231:8091`，像真实局域网机器，换成示例地址 |
 | `app/lint-baseline.xml:1189` 起 | 见 CLEAN-15 |
 
 不算问题：`C/model/oauth/XaiAuth.kt:173` 的 xAI OAuth client id 是公开客户端 id；`res/drawable-nodpi/wechat_qr.jpg` 是关于页的二维码；`app/signing/mika.lineage` 是有意跟踪的签名沿袭证明，不含私钥。

@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">端口</string>
     <string name="mcp_port_invalid">请输入 1024 到 65535 的整数。</string>
     <string name="mcp_port_apply">应用</string>
-    <string name="mcp_cli_install_prompt">请按 https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.md 把这台电脑连到我手机上的 Mika：你能加 MCP 服务器就按文中「MCP」一节把 Mika 加成 MCP 服务器，不能就在支持 Skill 时装 Skill、能执行命令时装 Mika CLI。手机用数据线连着时用已授权的 ADB；没插线时用 Wi-Fi/私有 VPN 的 HTTP 地址和私有令牌文件。连好后列出 MCP 工具（或执行 connect）验证。之后我要 Mika 做什么，就用 mika_send 把我的原话交给它，把 Mika 的回话原样给我看。连接时不要给 Mika 发消息，也不要将令牌贴回对话。</string>
+    <string name="mcp_cli_install_prompt">请按 https://github.com/Phoesai/mika_reference/blob/main/docs/agent-quickstart.md 把这台电脑连到我手机上的 Mika：你能加 MCP 服务器就按文中「MCP」一节把 Mika 加成 MCP 服务器，不能就在支持 Skill 时装 Skill、能执行命令时装 Mika CLI。手机用数据线连着时用已授权的 ADB；没插线时用 Wi-Fi/私有 VPN 的 HTTP 地址和私有令牌文件。连好后列出 MCP 工具（或执行 connect）验证。之后我要 Mika 做什么，就用 mika_send 把我的原话交给它，把 Mika 的回话原样给我看。连接时不要给 Mika 发消息，也不要将令牌贴回对话。</string>
     <string name="progress_calling_mcp">正在调用 %1$s MCP…</string>
     <string name="progress_called_mcp">已调用 %1$s MCP</string>
     <string name="mcp_change_port">换个端口</string>

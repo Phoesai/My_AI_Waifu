@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ 682eed9a5ea9 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -9,12 +9,12 @@
 
 Ele usa apps, navega na web, executa código, cria imagens e vídeos, atende e faz ligações, e lê e grava os dados do seu celular. Ele trabalha numa tela oculta em segundo plano, então você continua usando o celular normalmente.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.pt.dark.svg" /><img src="../media/readme/download.pt.light.svg" height="102" alt="Baixar APK" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.pt.dark.svg" /><img src="../media/readme/star.pt.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.pt.dark.svg" /><img src="../media/readme/download.pt.light.svg" height="102" alt="Baixar APK" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.pt.dark.svg" /><img src="../media/readme/star.pt.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · Código aberto e gratuito · Sem servidor · Sem root</sub><br/>
 <sub><a href="#comece-em-três-passos">Começar ↓</a> · <a href="../README.en.md">Documentação</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="downloads" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="versão" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: nº 1 em Kotlin do dia e da semana" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=downloads&color=2ea043" alt="downloads" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=version" alt="versão" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift: nº 1 em Kotlin do dia e da semana" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="Animação de apresentação do Mika: começa com o logo do Mika e a frase &quot;O assistente de IA que mora no seu celular&quot;; depois você diz &quot;compare três casas de chá com leite aqui perto e monte uma tabela&quot; e continua rolando o celular enquanto o Mika abre um app de delivery na tela em segundo plano, compara as lojas uma por uma e entrega uma tabela; em seguida, três gravações de tela reais: comparar dois celulares na web em uma tabela, salvar no Dianping três cafés vistos no Xiaohongshu e fazer um gráfico de uma fatura; por fim, os oito tipos de coisas que ele sabe fazer" />
 
@@ -67,7 +67,7 @@ Ele usa apps, navega na web, executa código, cria imagens e vídeos, atende e f
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="A aba de atendimento das chamadas com IA: o atendimento automático está em espera, com configurações de quem atender, quanto tempo esperar, quem você sempre atende pessoalmente, a saudação e as instruções para a IA" /><br/><b>Atende ligações por você e liga para resolver coisas</b><br/><sub>Ao desligar, você recebe um resumo e as pendências</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="Perguntado quais apps foram mais usados nos últimos 7 dias, o Mika lê direto as estatísticas de uso do celular e monta o ranking em segundos" /><br/><b>"Quais apps eu mais usei nos últimos 7 dias?"</b><br/><sub>Sem abrir nenhum app, ranking em segundos</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Diga &quot;todo dia às 8 da manhã, veja as issues novas de wangzan101/Mika no GitHub, separe os bugs e ordene por prioridade&quot;; o Mika combina as regras de ordenação e confirma uma tarefa agendada que roda todo dia às 08:00" /><br/><b>"Todo dia às 8, veja as issues novas e ordene os bugs"</b><br/><sub>Cria uma tarefa agendada que roda no horário</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="Diga &quot;todo dia às 8 da manhã, veja as issues novas de Phoesai/mika_reference no GitHub, separe os bugs e ordene por prioridade&quot;; o Mika combina as regras de ordenação e confirma uma tarefa agendada que roda todo dia às 08:00" /><br/><b>"Todo dia às 8, veja as issues novas e ordene os bugs"</b><br/><sub>Cria uma tarefa agendada que roda no horário</sub></td>
 </tr>
 </table>
 
@@ -86,7 +86,7 @@ Você também pode dizer:
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="No WeChat, mande para o Mika &quot;veja quantas estrelas wangzan101/Mika tem no GitHub e me mande uma captura de tela&quot;; o Mika verifica em segundo plano e devolve o texto e a captura no WeChat" /><br/><b>Na rua? Mande uma frase pelo WeChat</b><br/><sub>Os resultados voltam no WeChat; o Feishu também funciona</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="No WeChat, mande para o Mika &quot;veja quantas estrelas Phoesai/mika_reference tem no GitHub e me mande uma captura de tela&quot;; o Mika verifica em segundo plano e devolve o texto e a captura no WeChat" /><br/><b>Na rua? Mande uma frase pelo WeChat</b><br/><sub>Os resultados voltam no WeChat; o Feishu também funciona</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="À esquerda, o Claude no computador passa uma tarefa em uma frase; à direita, o Mika no celular abre um gráfico de vendas de SUVs na tela em segundo plano, e o resultado volta para o computador" /><br/><b>Agentes de IA no seu computador podem passar tarefas para ele</b><br/><sub>Uma frase no Claude Code ou no Codex e a tarefa é feita no celular (<a href="../computer.en.md">usar o Mika a partir do computador</a>)</sub></td>
 </tr>
 </table>
@@ -113,14 +113,14 @@ Você também pode dizer:
 
 ## Comece em três passos
 
-1. **Instale**: baixe o APK em [Releases](https://github.com/wangzan101/Mika/releases/latest).
+1. **Instale**: baixe o APK em [Releases](https://github.com/Phoesai/mika_reference/releases/latest).
 2. **Conecte um modelo**: em Configurações › Modelo, informe uma chave de API, ou simplesmente entre com uma conta do ChatGPT, xAI ou OpenRouter ([modelos e login](../models.en.md)). Os modelos são cobrados pelos preços do provedor; o Mika em si é gratuito.
 3. **Para usar os apps do celular**: siga o assistente "Configurar o controle do celular" em Configurações e pareie a depuração sem fio no celular uma única vez ([guia de configuração](../setup-guide.en.md)). Pule esta etapa se você só quer chat, web e arquivos.
 
 Depois, experimente dizer: "Coloque alarmes para 9:40 e 10:00 amanhã de manhã".
 
 > 💡 Tem um computador por perto? Mande isto para o agente de IA dele, e ele configura tudo para você:<br/>
-> `Siga https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.en.md para instalar o Mika no celular Android conectado por USB.`
+> `Siga https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.en.md para instalar o Mika no celular Android conectado por USB.`
 
 ## E tem mais
 
@@ -159,7 +159,7 @@ Você também pode dispensar a chave e entrar com uma conta do ChatGPT (Plus / P
 
 ## Quais celulares
 
-Chat, web e arquivos funcionam a partir do Android 10; usar apps exige Android 12, e o **Android 14+ é recomendado**. Não sabe se o seu celular dá conta? Rode Configurações › Controle do celular › **Autoverificação de compatibilidade**: leva cerca de um minuto, e você pode [nos enviar os resultados](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) com um toque.
+Chat, web e arquivos funcionam a partir do Android 10; usar apps exige Android 12, e o **Android 14+ é recomendado**. Não sabe se o seu celular dá conta? Rode Configurações › Controle do celular › **Autoverificação de compatibilidade**: leva cerca de um minuto, e você pode [nos enviar os resultados](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml) com um toque.
 
 <details>
 <summary>Requisitos detalhados</summary>
@@ -192,7 +192,7 @@ Chat, web e arquivos funcionam a partir do Android 10; usar apps exige Android 1
 
 **O app está em português?** Sim. A interface vem em português, inglês, árabe, persa, chinês simplificado, chinês tradicional, japonês, coreano, espanhol, russo, indonésio, turco e vietnamita, acompanha o idioma do sistema e pode ser trocada em Configurações › Idioma e aparência. O conhecimento embutido sobre apps e sites está escrito em chinês, mas isso não limita você: o modelo entende tudo, e você pode falar com o Mika em português.
 
-**De onde vêm as atualizações?** Apenas das [Releases](https://github.com/wangzan101/Mika/releases) deste repositório; você também pode atualizar pelo app em Sobre o Mika › Verificar atualizações.
+**De onde vêm as atualizações?** Apenas das [Releases](https://github.com/Phoesai/mika_reference/releases) deste repositório; você também pode atualizar pelo app em Sobre o Mika › Verificar atualizações.
 
 Mais respostas no [FAQ](../faq.en.md).
 
@@ -221,18 +221,18 @@ flowchart LR
 
 - **Documentação**: todos os documentos e uma ordem de leitura sugerida estão no [índice da documentação](../README.en.md)
 - **Comunidade**: entre no [chat em grupo no X](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); para falar com o autor pelo WeChat, escaneie o QR code no app em Sobre o Mika › Falar com o autor (mencione o Mika no pedido)
-- **Siga o autor**: X [@wangzan101](https://x.com/wangzan101)
-- **Relate um problema**: [abra uma issue](https://github.com/wangzan101/Mika/issues/new/choose); no app, Sobre o Mika › Enviar feedback pode anexar diagnósticos
+- **Siga o autor**: X [@phoesai](https://x.com/phoesai)
+- **Relate um problema**: [abra uma issue](https://github.com/Phoesai/mika_reference/issues/new/choose); no app, Sobre o Mika › Enviar feedback pode anexar diagnósticos
 - **Contribua**: o jeito mais fácil de começar é adicionar conhecimento de uso para um app ou site (texto simples, sem código); contribuições de código também são bem-vindas, veja o [guia de contribuição](../../.github/CONTRIBUTING.md)
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.pt.dark.svg" /><img src="../media/readme/star-card.pt.light.svg" width="640" alt="Se o Mika economiza seu tempo, dê uma estrela — isso ajuda mais gente a encontrá-lo." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.pt.dark.svg" /><img src="../media/readme/star-card.pt.light.svg" width="640" alt="Se o Mika economiza seu tempo, dê uma estrela — isso ajuda mais gente a encontrá-lo." /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -240,8 +240,8 @@ flowchart LR
 
 Obrigado a todos que ajudaram a construir o Mika:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Colaboradores" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Colaboradores" />
 </a>
 
 ## Licença

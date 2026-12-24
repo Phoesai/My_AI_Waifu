@@ -20,7 +20,7 @@
 ### 两把钥匙
 
 - **旧证书**：0.1.54 及以前的版本都是用一台开发机的调试证书签的（`CN=Android Debug`，SHA-256 `11d82266…3fa8`）。
-- **发布密钥**：从 0.1.55 起，新包都用发布密钥签（`CN=Mika, O=wangzan101`，SHA-256 `83a8dbc6…27d2`）。
+- **发布密钥**：从 0.1.55 起，新包都用发布密钥签（`CN=Mika, O=phoesai`，SHA-256 `83a8dbc6…27d2`）。
 
 签名用的是 APK 签名 v3 的密钥轮换。仓库里的 `app/signing/mika.lineage` 是换钥证明：用旧证书签名，声明它的继任者是发布密钥。这个文件只包含证书和签名，没有私钥，可以公开。
 
@@ -58,7 +58,7 @@ mikaOldStoreFile=/Users/<you>/.mika-signing/mika-old-debug.keystore
 ### 验证
 
 - **签名**：`apksigner verify -v --print-certs <包>`，应看到用 v3 校验通过、证书是发布密钥。
-- **覆盖升级**：在装着旧版的模拟器上 `adb install -r <包>`，应安装成功，`firstInstallTime` 不变。`dumpsys package com.wangzan101.mika` 的 `past signatures` 里应同时有新旧两个证书。
+- **覆盖升级**：在装着旧版的模拟器上 `adb install -r <包>`，应安装成功，`firstInstallTime` 不变。`dumpsys package com.phoesai.projectwaifu` 的 `past signatures` 里应同时有新旧两个证书。
 
 ### 换钥后的一次性影响
 

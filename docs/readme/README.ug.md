@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ 682eed9a5ea9 -->
 
 <div dir="rtl">
 
@@ -12,12 +12,12 @@
 
 ئەپلەرنى مەشغۇلات قىلىش، تور كۆرۈش، كود ئىجرا قىلىش، رەسىم ۋە سىن ھاسىل قىلىش، تېلېفون قوبۇل قىلىش ۋە تېلېفون قىلىش، تېلېفون سانلىق مەلۇماتلىرىنى ئوقۇش ۋە يېزىش قاتارلىقلارنىڭ ھەممىسىنى قىلالايدۇ. ئۇ كۆرۈنمەيدىغان ئارقا سۇپا ئېكرانىدا ئىشلەيدۇ، سىز تېلېفونىڭىزنى ئادەتتىكىدەك ئىشلىتىۋېرىسىز.
 
-<a href="https://github.com/wangzan101/Mika/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ug.dark.svg" /><img src="../media/readme/download.ug.light.svg" height="102" alt="APK چۈشۈرۈش" /></picture></a>&nbsp;<a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ug.dark.svg" /><img src="../media/readme/star.ug.light.svg" height="102" alt="Star" /></picture></a>
+<a href="https://github.com/Phoesai/mika_reference/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/download.ug.dark.svg" /><img src="../media/readme/download.ug.light.svg" height="102" alt="APK چۈشۈرۈش" /></picture></a>&nbsp;<a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star.ug.dark.svg" /><img src="../media/readme/star.ug.light.svg" height="102" alt="Star" /></picture></a>
 
 <sub>Android 10+ · ئوچۇق كودلۇق ۋە ھەقسىز · مۇلازىمېتىر يوق · Root كېرەك ئەمەس</sub><br/>
 <sub><a href="#ئۈچ-قەدەمدە-باشلاش">ئۈچ قەدەمدە باشلاش ↓</a> · <a href="../README.md">ھۆججەتلەر</a></sub>
 
-<a href="https://github.com/wangzan101/Mika"><img src="https://img.shields.io/github/stars/wangzan101/Mika?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/wangzan101/Mika/releases"><img src="https://img.shields.io/github/downloads/wangzan101/Mika/total?label=downloads&color=2ea043" alt="چۈشۈرۈلۈش سانى" /></a> <a href="https://github.com/wangzan101/Mika/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/Mika?include_prereleases&label=version" alt="نەشر" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift" /></a>
+<a href="https://github.com/Phoesai/mika_reference"><img src="https://img.shields.io/github/stars/Phoesai/mika_reference?style=flat&logo=github&label=Star&color=FFD700" alt="Star" /></a> <a href="https://github.com/Phoesai/mika_reference/releases"><img src="https://img.shields.io/github/downloads/Phoesai/mika_reference/total?label=downloads&color=2ea043" alt="چۈشۈرۈلۈش سانى" /></a> <a href="https://github.com/Phoesai/mika_reference/releases/latest"><img src="https://img.shields.io/github/v/release/Phoesai/mika_reference?include_prereleases&label=version" alt="نەشر" /></a> <a href="https://trendshift.io/repositories/326940#achievements"><img src="https://img.shields.io/badge/Trendshift-%231%20Kotlin%20daily%20%26%20weekly-555" alt="Trendshift" /></a>
 
 <img src="../media/readme/hero.webp" width="100%" alt="مۇكانى تونۇشتۇرۇش كارتونى: ئاۋۋال مۇكا بەلگىسى ۋە «تېلېفونىڭىزدا ياشايدىغان AI ياردەمچى» دېگەن خەت چىقىدۇ؛ ئاندىن «ئەتراپتىكى ئۈچ سۈتلۈك چاي دۇكىنىنى سېلىشتۇرۇپ جەدۋەل قىلىپ بەر» دەپ بىر ئېغىز دېيىلىدۇ، سىز تېلېفونىڭىزنى ئادەتتىكىدەك كۆرۈۋېرىسىز، مۇكا ئارقا سۇپا ئېكرانىدا تاماق يەتكۈزۈش ئەپىنى ئېچىپ دۇكانلارنىڭ باھاسىنى بىر-بىرلەپ سېلىشتۇرۇپ، جەدۋەل قىلىپ سۆھبەتكە قايتۇرىدۇ؛ ئۇنىڭدىن كېيىن ھەقىقىي تېلېفوندا ئېلىنغان ئۈچ ئېكران سىنى: توردا ئىككى تېلېفوننى سېلىشتۇرۇپ جەدۋەل قىلىش، 小红书 تىكى تىزىملىككە قاراپ 大众点评 تە ئۈچ دۇكاننى ساقلىۋېلىش، ھېسابات تالونىغا قاراپ چىقىم دىئاگراممىسى سىزىش؛ ئاخىرىدا ئۇ قىلالايدىغان سەككىز تۈرلۈك ئىش" />
 
@@ -66,7 +66,7 @@
 <tr>
 <td align="center" valign="top"><img src="../media/readme/phone-auto-answer.webp" width="220" alt="AI تېلېفونىنىڭ قوبۇل قىلىش بېتى: كەلگەن چاقىرىقنى ئاپتوماتىك قوبۇل قىلىش تەييار تۇرۇۋاتىدۇ، قوبۇل قىلىش دائىرىسى، قوبۇل قىلىشتىن بۇرۇنقى كۈتۈش ۋاقتى، ھەمىشە ئۆزىڭىز قوبۇل قىلىدىغانلار، باشلىنىش سۆزى ۋە AI غا تاپىلايدىغان گەپلەرنى تەڭشىگىلى بولىدۇ" /><br/><b>كەلگەن چاقىرىقنى ئۇ سىزنىڭ ئورنىڭىزدا قوبۇل قىلىدۇ، ئىش بېجىرىش تېلېفونىنى ئۇ سىزنىڭ ئورنىڭىزدا قىلىدۇ</b><br/><sub>تېلېفون ئۈزۈلگەندىن كېيىن سىزگە قىسقىچە مەزمۇن ۋە قىلىدىغان ئىشلارنى بېرىدۇ</sub></td>
 <td align="center" valign="top"><img src="../media/readme/data-app-usage.webp" width="220" alt="«يېقىنقى 7 كۈندە مەن ئەڭ كۆپ ئىشلەتكەن ئەپلەر قايسىلار» دەپ سورايسىز، مۇكا تېلېفوننىڭ ئىشلىتىش ۋاقتىنى بىۋاسىتە ئوقۇپ، بىر قانچە سېكۇنتتا رەت تەرتىپىنى چىقىرىدۇ" /><br/><b>«يېقىنقى 7 كۈندە مەن ئەڭ كۆپ ئىشلەتكەن ئەپلەر قايسىلار؟»</b><br/><sub>ئەپنى ئاچمايلا، بىر قانچە سېكۇنتتا رەت تەرتىپىنى چىقىرىدۇ</sub></td>
-<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="«ھەر كۈنى ئەتىگەن سائەت 8 دە GitHub تىكى wangzan101/Mika دا يېڭى ئېچىلغان issue لارغا قاراپ، bug لارنى تاللاپ تەرتىپكە تىزىپ ماڭا ئەۋەت» دەيسىز، مۇكا تەرتىپكە تىزىش قائىدىسىنى بېكىتىپ، قەرەللىك ۋەزىپىنىڭ ھەر كۈنى 08:00 دە ئىجرا بولىدىغانلىقىنى جەزملەيدۇ" /><br/><b>«ھەر كۈنى سائەت 8 دە يېڭى ئېچىلغان issue لارغا قاراپ، bug لارنى تاللاپ تەرتىپكە تىز»</b><br/><sub>قەرەللىك ۋەزىپە قۇرۇپ، ۋاقتى كەلگەندە ئۆزى ئىجرا قىلىدۇ</sub></td>
+<td align="center" valign="top"><img src="../media/readme/auto-daily-issues.webp" width="220" alt="«ھەر كۈنى ئەتىگەن سائەت 8 دە GitHub تىكى Phoesai/mika_reference دا يېڭى ئېچىلغان issue لارغا قاراپ، bug لارنى تاللاپ تەرتىپكە تىزىپ ماڭا ئەۋەت» دەيسىز، مۇكا تەرتىپكە تىزىش قائىدىسىنى بېكىتىپ، قەرەللىك ۋەزىپىنىڭ ھەر كۈنى 08:00 دە ئىجرا بولىدىغانلىقىنى جەزملەيدۇ" /><br/><b>«ھەر كۈنى سائەت 8 دە يېڭى ئېچىلغان issue لارغا قاراپ، bug لارنى تاللاپ تەرتىپكە تىز»</b><br/><sub>قەرەللىك ۋەزىپە قۇرۇپ، ۋاقتى كەلگەندە ئۆزى ئىجرا قىلىدۇ</sub></td>
 </tr>
 </table>
 
@@ -85,7 +85,7 @@
 
 <table>
 <tr>
-<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="ئۈندىداردا مۇكاغا «GitHub تىكى wangzan101/Mika ئامبىرىنىڭ ھازىر قانچە star بارلىقىغا قاراپ، ئېكران كەسمىسىنى ماڭا ئەۋەت» دەپ يازىسىز، مۇكا ئارقا سۇپىدا تەكشۈرۈپ بولۇپ، تېكىست ۋە ئېكران كەسمىسىنى ئۈندىدارغا قايتۇرىدۇ" /><br/><b>سىرتتا بولسىڭىز، ئۈندىداردا بىر ئېغىز يېزىپ قويۇڭ</b><br/><sub>نەتىجە ئۈندىدارغا قايتۇرۇلىدۇ؛ Feishu دىمۇ ئوخشاش</sub></td>
+<td align="center" width="26%"><img src="../media/readme/remote-wechat.webp" width="180" alt="ئۈندىداردا مۇكاغا «GitHub تىكى Phoesai/mika_reference ئامبىرىنىڭ ھازىر قانچە star بارلىقىغا قاراپ، ئېكران كەسمىسىنى ماڭا ئەۋەت» دەپ يازىسىز، مۇكا ئارقا سۇپىدا تەكشۈرۈپ بولۇپ، تېكىست ۋە ئېكران كەسمىسىنى ئۈندىدارغا قايتۇرىدۇ" /><br/><b>سىرتتا بولسىڭىز، ئۈندىداردا بىر ئېغىز يېزىپ قويۇڭ</b><br/><sub>نەتىجە ئۈندىدارغا قايتۇرۇلىدۇ؛ Feishu دىمۇ ئوخشاش</sub></td>
 <td align="center" width="74%"><img src="../media/readme/remote-computer.webp" width="700" alt="سول تەرەپتە كومپيۇتېردىكى Claude بىر ئېغىز گەپ بىلەن ئىش تاپشۇرىدۇ، ئوڭ تەرەپتە تېلېفوندىكى مۇكا ئارقا سۇپا ئېكرانىدا 汽车之家 نى ئېچىپ SUV سېتىلىش رەت تەرتىپىنى تەكشۈرىدۇ، نەتىجە كومپيۇتېرغا قايتىدۇ" /><br/><b>كومپيۇتېردىكى AI ياردەمچىمۇ ئىش تاپشۇرالايدۇ</b><br/><sub>Claude Code ياكى Codex قا بىر ئېغىز دېسىڭىزلا، ئىش تېلېفوندا باشلىنىدۇ (<a href="../computer.md">مۇكانى كومپيۇتېردىن ئىشلىتىش</a>)</sub></td>
 </tr>
 </table>
@@ -112,14 +112,14 @@
 
 ## ئۈچ قەدەمدە باشلاش
 
-1. **ئورنىتىش**: [Releases](https://github.com/wangzan101/Mika/releases/latest) تىن APK نى چۈشۈرۈڭ.
+1. **ئورنىتىش**: [Releases](https://github.com/Phoesai/mika_reference/releases/latest) تىن APK نى چۈشۈرۈڭ.
 2. **مودېل ئۇلاش**: تەڭشەك › مودېل دېگەن يەرگە بىر API Key تولدۇرۇڭ، ياكى ChatGPT، xAI، OpenRouter ھېساباتى بىلەن بىۋاسىتە كىرىڭ ([مودېل ۋە كىرىش](../models.md)). مودېل ھەققى مۇلازىمەت تەمىنلىگۈچىنىڭ باھاسى بويىچە ھېسابلىنىدۇ، مۇكا ئۆزى پۇل ئالمايدۇ.
 3. **ئەپلەرنى مەشغۇلات قىلدۇرۇش**: تەڭشەكتىكى «تېلېفون مەشغۇلاتىنى تەڭشەش» يېتەكچىسى بويىچە، تېلېفوندا سىمسىز سازلاشنى بىر قېتىم جۈپلەڭ ([تەڭشەش قوللانمىسى](../setup-guide.md)). پەقەت سۆھبەتلىشىش، تور كۆرۈش ۋە ھۆججەت بىر تەرەپ قىلىش ئۈچۈنلا ئىشلەتسىڭىز، بۇ قەدەمنى ئاتلاپ ئۆتسىڭىز بولىدۇ.
 
 ئاندىن مۇنداق دەپ بېقىڭ: «ئەتە ئەتىگەن 9:40 ۋە 10:00 گە قوڭغۇراقلىق سائەت توغرىلاپ بەر».
 
 > 💡 يېنىڭىزدا كومپيۇتېر بارمۇ؟ تۆۋەندىكى جۈملىنى كومپيۇتېردىكى AI ياردەمچىگە ئەۋەتسىڭىز، ئۇ سىزگە ئورنىتىپ بېرىدۇ:<br/>
-> `请按 https://github.com/wangzan101/Mika/blob/main/docs/install-with-agent.md 的步骤，帮我把 Mika 安装到通过 USB 连着的安卓手机上。`
+> `请按 https://github.com/Phoesai/mika_reference/blob/main/docs/install-with-agent.md 的步骤，帮我把 Mika 安装到通过 USB 连着的安卓手机上。`
 
 ## يەنە بۇلارمۇ بار
 
@@ -156,7 +156,7 @@
 
 ## قايسى تېلېفونلاردا ئىشلەتكىلى بولىدۇ
 
-Android 10 دىن باشلاپ سۆھبەتلىشىش، تور كۆرۈش ۋە ھۆججەت بىر تەرەپ قىلىشقا بولىدۇ؛ ئەپلەرنى مەشغۇلات قىلىش ئۈچۈن Android 12 كېرەك، **Android 14+ تەۋسىيە قىلىنىدۇ**. تېلېفونىڭىزنىڭ ماس كېلىدىغان-كەلمەيدىغانلىقىنى بىلمەمسىز؟ تەڭشەك › تېلېفون مەشغۇلاتى › **ماسلىشىشچانلىقنى ئۆزىنى تەكشۈرۈش** نى ئىجرا قىلىڭ، بىر مىنۇتتەك ۋاقىتتا تۈگەيدۇ، نەتىجىنى بىر چېكىپلا [بىزگە ئىنكاس قىلسىڭىز](https://github.com/wangzan101/Mika/issues/new?template=device-report.yml) بولىدۇ.
+Android 10 دىن باشلاپ سۆھبەتلىشىش، تور كۆرۈش ۋە ھۆججەت بىر تەرەپ قىلىشقا بولىدۇ؛ ئەپلەرنى مەشغۇلات قىلىش ئۈچۈن Android 12 كېرەك، **Android 14+ تەۋسىيە قىلىنىدۇ**. تېلېفونىڭىزنىڭ ماس كېلىدىغان-كەلمەيدىغانلىقىنى بىلمەمسىز؟ تەڭشەك › تېلېفون مەشغۇلاتى › **ماسلىشىشچانلىقنى ئۆزىنى تەكشۈرۈش** نى ئىجرا قىلىڭ، بىر مىنۇتتەك ۋاقىتتا تۈگەيدۇ، نەتىجىنى بىر چېكىپلا [بىزگە ئىنكاس قىلسىڭىز](https://github.com/Phoesai/mika_reference/issues/new?template=device-report.yml) بولىدۇ.
 
 <details>
 <summary>تەپسىلىي تەلەپلەر</summary>
@@ -213,18 +213,18 @@ flowchart LR
 
 - **ھۆججەتلەر**: بارلىق ھۆججەتلەر ۋە ئوقۇش تەرتىپىنى [ھۆججەتلەر مۇندەرىجىسى](../README.md) دىن كۆرۈڭ
 - **پىكىر ئالماشتۇرۇش**: ئەپتىكى «ھەققىدە › ئاپتور بىلەن ئالاقىلىشىش» تىن كودنى سىكانىرلاپ ئاپتورنىڭ ئۈندىدارىنى قوشۇڭ (ئىزاھاتقا Mika دەپ يېزىڭ)؛ ئۈندىدار ئىشلەتمىسىڭىز [X گۇرۇپپا سۆھبىتى](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL) گە قوشۇلسىڭىز بولىدۇ
-- **ئاپتورغا ئەگىشىش**: X [@wangzan101](https://x.com/wangzan101)
-- **مەسىلە ئىنكاس قىلىش**: [Issue يوللاڭ](https://github.com/wangzan101/Mika/issues/new/choose)، ئەپتىكى «ھەققىدە › مەسىلە ئىنكاس قىلىش» تە دىئاگنوز ئۇچۇرىنى قوشۇپ ئەۋەتكىلى بولىدۇ
+- **ئاپتورغا ئەگىشىش**: X [@phoesai](https://x.com/phoesai)
+- **مەسىلە ئىنكاس قىلىش**: [Issue يوللاڭ](https://github.com/Phoesai/mika_reference/issues/new/choose)، ئەپتىكى «ھەققىدە › مەسىلە ئىنكاس قىلىش» تە دىئاگنوز ئۇچۇرىنى قوشۇپ ئەۋەتكىلى بولىدۇ
 - **تۆھپە قوشۇش**: ئەڭ ئاسىنى مەلۇم بىر ئەپ ياكى تور بېكەتكە ئىشلىتىش بىلىمى تولۇقلاپ بېرىش (ساپ تېكىست، كود يېزىش كېرەك ئەمەس)؛ كود تۆھپىسىمۇ قارشى ئېلىنىدۇ، [تۆھپە قوشۇش قوللانمىسى](../../.github/CONTRIBUTING.zh-CN.md) غا قاراڭ
 
-<p align="center"><a href="https://github.com/wangzan101/Mika"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ug.dark.svg" /><img src="../media/readme/star-card.ug.light.svg" width="640" alt="ئەگەر مۇكا ۋاقتىڭىزنى تېجەپ بەرگەن بولسا، بىر Star بېسىپ قويۇڭ، تېخىمۇ كۆپ كىشى ئۇنى تاپالىسۇن." /></picture></a></p>
+<p align="center"><a href="https://github.com/Phoesai/mika_reference"><picture><source media="(prefers-color-scheme: dark)" srcset="../media/readme/star-card.ug.dark.svg" /><img src="../media/readme/star-card.ug.light.svg" width="640" alt="ئەگەر مۇكا ۋاقتىڭىزنى تېجەپ بەرگەن بولسا، بىر Star بېسىپ قويۇڭ، تېخىمۇ كۆپ كىشى ئۇنى تاپالىسۇن." /></picture></a></p>
 
 ## Star History
 
-<a href="https://star-history.com/#wangzan101/Mika&Date">
+<a href="https://star-history.com/#Phoesai/mika_reference&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&theme=dark&v=20261125-2135" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/Mika&type=Date&v=20261125-2135" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&theme=dark&v=20261125-2135" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Phoesai/mika_reference&type=Date&v=20261125-2135" width="600" />
   </picture>
 </a>
 
@@ -232,8 +232,8 @@ flowchart LR
 
 مۇكاغا قاتناشقان ھەر بىر كىشىگە رەھمەت:
 
-<a href="https://github.com/wangzan101/Mika/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=wangzan101/Mika&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/Phoesai/mika_reference/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Phoesai/mika_reference&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## ئىجازەتنامە
