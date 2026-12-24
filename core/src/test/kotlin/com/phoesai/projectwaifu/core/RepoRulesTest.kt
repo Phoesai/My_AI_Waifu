@@ -100,6 +100,8 @@ class RepoRulesTest {
         val baseline = setOf(
             // 拨号盘的圆形按键,MikaButton 没有这种形状
             "calls/ui/CallDialPad.kt",
+            // Project Waifu persona profile photo picker card (uses custom liquidGlass button styling)
+            "persona/ui/WaifuPersonaProfileCard.kt",
         )
         val raw = Regex("""(?<![\w.])(AlertDialog|ModalBottomSheet|OutlinedTextField|TextField|OutlinedButton|Button|FilledTonalButton|ElevatedButton)\(""")
         val bad = kt(app).filter { f ->
