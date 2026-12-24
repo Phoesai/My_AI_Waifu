@@ -80,6 +80,18 @@ import com.phoesai.projectwaifu.ui.theme.MikaSize
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.MikaType
 import com.phoesai.projectwaifu.ui.theme.WordmarkWeight
+import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
+import com.phoesai.projectwaifu.ui.theme.withProjectWaifuBurmeseTypography
+import com.phoesai.projectwaifu.ui.components.cockpit.FloatingIconRail
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuBentoDashboard
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuRailDestination
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuTelemetrySnapshot
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.phoesai.projectwaifu.voice.HoldToTalk
 import com.phoesai.projectwaifu.voice.VoiceSource
 import kotlinx.coroutines.Job
@@ -491,17 +503,21 @@ fun ChatScreen(
 
         // 状态栏和顶栏后面从页面底色淡出到透明:往上滚的内容不和时间、电量叠在一起
         val topFade = MikaTheme.colors.bg.let { bg -> remember(bg) { Brush.verticalGradient(0f to bg, 0.4f to bg, 1f to bg.copy(alpha = 0f)) } }
+        val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+        val activePersona by profileStore.activePersona.collectAsState()
+        val personaAccent = when (activePersona) {
+            WaifuPersona.ALICE -> WaifuThemeTokens.GoldHighlight
+            WaifuPersona.ZERO_TWO -> WaifuThemeTokens.CrimsonPrimary
+            WaifuPersona.MIKASA -> WaifuThemeTokens.CyanPrimary
+        }
         Column(Modifier.behindMenu(menuOpen) { lift.value }.background(topFade).onSizeChanged { topHeight = it.height }) {
-            // 悬浮玻璃三块:左组(菜单、新对话) / 标题 / 右组(通话、更多),不铺一整条
+            // Project Waifu Sci-Fi Cockpit Top Bar: Left (Menu + New) / Center (Brand + Active Persona) / Right (Voice Call + More)
             Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
-                // 标题按整行居中,不跟着两边挤
                 Box(
                     Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
-                    // 左右各一块玻璃,组里几个图标共用这一块底:左边菜单 + 新对话,右边通话 + 更多
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.CenterStart), shape = TopBarShape) {
                         Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 别的对话里还有任务在跑(并行时):菜单右上角一个小圆点,侧栏「进行中」里能切过去
                             if (!adaptive.hasNavigation || screenDocked) {
                                 TopBarIcon(MikaIcons.Menu, stringResource(R.string.chat_menu), "chat-menu", badge = others.isNotEmpty(), onClick = onOpenDrawer)
                             }
@@ -509,15 +525,46 @@ fun ChatScreen(
                         }
                     }
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.Center), shape = TopBarShape) {
-                        Row(Modifier.clip(TopBarShape).clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_usage_title)) { showUsage = true }
-                            .testTag("chat-usage-title").height(MikaSize.IconButton + 4.dp).padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(ChatCopy.APP_TITLE, style = MikaType.Title.copy(fontWeight = WordmarkWeight), color = c.ink, maxLines = 1)
+                        Row(
+                            Modifier
+                                .clip(TopBarShape)
+                                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_usage_title)) { showUsage = true }
+                                .testTag("chat-usage-title")
+                                .height(MikaSize.IconButton + 4.dp)
+                                .padding(horizontal = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(personaAccent),
+                            )
+                            Text(
+                                text = ChatCopy.APP_TITLE,
+                                style = MikaType.Title.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.6.sp,
+                                    fontFamily = FontFamily.Monospace,
+                                ).withProjectWaifuBurmeseTypography(ChatCopy.APP_TITLE),
+                                color = c.ink,
+                                maxLines = 1,
+                            )
+                            Text(
+                                text = activePersona.displayName.uppercase(),
+                                style = MikaType.Micro.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.Monospace,
+                                    letterSpacing = 0.8.sp,
+                                ),
+                                color = personaAccent,
+                                maxLines = 1,
+                            )
                         }
                     }
                     GlassSurface(haze = haze, modifier = Modifier.align(Alignment.CenterEnd), shape = TopBarShape) {
                         Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 语音通话是整段对话的事,入口放顶栏,不挤在输入框里
                             if (onVoiceCall != null) {
                                 TopBarIcon(MikaIcons.Wave, stringResource(R.string.voicecall_menu), "chat-call", onClick = onVoiceCall)
                             }
@@ -622,8 +669,15 @@ fun ChatScreen(
         )
 
         val composerBottomDp = with(density) { composerHeight.toDp() }
+        var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
+        var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
+            showBentoCockpit = false
+            railDestination = WaifuRailDestination.CHAT
+        }
+
         ScrollToBottomButton(
-            visible = showScrollToBottom,
+            visible = showScrollToBottom && !showBentoCockpit,
             onClick = {
                 if (rowCount <= 0) return@ScrollToBottomButton
                 scrollToBottomJob?.cancel()
@@ -642,10 +696,89 @@ fun ChatScreen(
                 .align(Alignment.BottomCenter)
                 .behindMenu(menuOpen) { lift.value }
                 .voiceDim(voiceHolding, reduceMotion)
-                .padding(bottom = composerBottomDp + 8.dp),
+                .padding(bottom = composerBottomDp + if (composerFocused) 8.dp else 56.dp),
             haze = haze,
             reduceMotion = reduceMotion,
         )
+
+        val avatarPaths by profileStore.avatarPaths.collectAsState()
+        val rt = remember { Runtime.getRuntime() }
+        val heapUsedMb = remember(showBentoCockpit) { ((rt.totalMemory() - rt.freeMemory()) / (1024 * 1024)).toInt() }
+        val heapTotalMb = remember(showBentoCockpit) { (rt.maxMemory() / (1024 * 1024)).toInt() }
+
+        if (showBentoCockpit) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(WaifuThemeTokens.OledBackground.copy(alpha = 0.45f))
+                    .clickable(
+                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        showBentoCockpit = false
+                        railDestination = WaifuRailDestination.CHAT
+                    },
+            )
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(start = 12.dp, end = 12.dp, bottom = composerBottomDp + 64.dp),
+            ) {
+                WaifuBentoDashboard(
+                    characterName = activePersona.displayName,
+                    avatarFilePath = avatarPaths[activePersona],
+                    primaryColor = personaAccent,
+                    secondaryColor = WaifuThemeTokens.CyanPrimary,
+                    telemetry = WaifuTelemetrySnapshot(
+                        statusHeadline = if (ui.deskTasks.any { it.inProgress }) "ACTIVE" else "READY",
+                        voiceStateLabel = if (reading) "SPEAKING" else if (voiceHolding) "LISTENING" else "STANDBY",
+                        activeModelLabel = ui.mainModel.label ?: ui.mainModel.globalLabel,
+                        heapUsedMb = heapUsedMb,
+                        heapTotalMb = heapTotalMb,
+                        isActive = reading || voiceHolding || ui.deskTasks.any { it.inProgress },
+                    ),
+                    reduceMotion = reduceMotion,
+                )
+            }
+        }
+
+        if (!composerFocused) {
+            FloatingIconRail(
+                selected = railDestination,
+                onSelect = { dest ->
+                    railDestination = dest
+                    when (dest) {
+                        WaifuRailDestination.CHAT -> showBentoCockpit = false
+                        WaifuRailDestination.ASSISTANT -> showBentoCockpit = !showBentoCockpit
+                        WaifuRailDestination.WORKSPACE -> {
+                            showBentoCockpit = false
+                            deviceBrowserConversation = vm.libraryTargetConversation()
+                        }
+                        WaifuRailDestination.BRAIN -> {
+                            showBentoCockpit = false
+                            onOpenDrawer()
+                        }
+                        WaifuRailDestination.CONTROL -> {
+                            showBentoCockpit = false
+                            openSettings()
+                        }
+                    }
+                },
+                activePersonaName = activePersona.displayName,
+                onSelectPersona = { name ->
+                    WaifuPersona.entries.firstOrNull { it.displayName.equals(name, ignoreCase = true) }?.let {
+                        profileStore.setActivePersona(it)
+                    }
+                },
+                accentColor = personaAccent,
+                reduceMotion = reduceMotion,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .behindMenu(menuOpen) { lift.value }
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .padding(bottom = (composerBottomDp - 4.dp).coerceAtLeast(0.dp)),
+            )
+        }
 
         if (showMainModel) {
             MainModelSheet(
