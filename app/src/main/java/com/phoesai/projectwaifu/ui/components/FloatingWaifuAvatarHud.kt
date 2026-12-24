@@ -12,6 +12,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -59,6 +60,7 @@ fun FloatingWaifuAvatarHud(
     modifier: Modifier = Modifier,
     audioAmplitude: Float = 0f,
     reduceMotion: Boolean = MikaTheme.reduceMotion,
+    onTapAsk: (() -> Unit)? = null,
 ) {
     val clampedAmplitude = audioAmplitude.coerceIn(0f, 1f)
     val level by animateFloatAsState(
@@ -108,7 +110,9 @@ fun FloatingWaifuAvatarHud(
     }
 
     Box(
-        modifier = modifier.size(size),
+        modifier = modifier
+            .size(size)
+            .then(if (onTapAsk != null) Modifier.clickable(onClick = onTapAsk) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
