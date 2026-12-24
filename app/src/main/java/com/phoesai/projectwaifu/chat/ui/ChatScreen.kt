@@ -80,6 +80,16 @@ import com.phoesai.projectwaifu.ui.theme.MikaSize
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.MikaType
 import com.phoesai.projectwaifu.ui.theme.WordmarkWeight
+import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
+import com.phoesai.projectwaifu.ui.theme.withProjectWaifuBurmeseTypography
+import com.phoesai.projectwaifu.ui.components.cockpit.FloatingIconRail
+import com.phoesai.projectwaifu.ui.components.cockpit.WaifuRailDestination
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.phoesai.projectwaifu.voice.HoldToTalk
 import com.phoesai.projectwaifu.voice.VoiceSource
 import kotlinx.coroutines.Job
