@@ -18,7 +18,7 @@
    - `settings/KeyCipher.kt` (local encrypted secret storage)
    - `ui/components/FloatingWaifuAvatarHud.kt` (primary floating overlay; `FloatingCubeHud.kt` remains legacy fallback only)
    - `ui/components/Glass.kt` (`MikaGlass` + Haze blur + Android 13+ AGSL refraction)
-   - `ui/theme/BurmeseTypography.kt` (`withBurmeseLineHeight`)
+   - `ui/theme/BurmeseTypography.kt` (`withBurmeseLineHeight` + `withProjectWaifuBurmeseTypography`)
 
 2. **No Web Bugs & No Fake Telemetry:**  
    Never copy known bugs or placeholder readouts from `Phoesai/Project_Waifu` Web:
@@ -50,10 +50,10 @@ Focus: Complete the OLED True Black `#05070D` + Liquid Glass + **Alice / Zero Tw
 | **Task 2** | ✅ Merged (PR #22, #23) | `WaifuProfileStore` + photo picker UI wired to `FloatingWaifuAvatarHud.kt`. |
 | **Task 3** | ✅ Merged (PR #30) | `Glass.kt` chamfered HUD shapes, optional persona `accentColor`, and `hudSchematicGrid` (`48.dp / 12.dp` OLED grid + top glow). |
 | **Task 4** | ✅ Merged (PR #32) | `FloatingWaifuAvatarHud.kt`: add `MikaTheme.reduceMotion` guard + real active/RMS amplitude state binding. |
-| **Task 5** | ✅ Done | `AI State Orbs`: `Thinking Orb`, `Listening Sphere`, `Speaking Particle Mesh`, real-state latency & tool-call pulse. |
-| **Task 6** | Pending | Reusable Button (`03 Neon Glow`, `07 Shimmer`, `06 Border Draw`, `08 Morphing Arrow`) and Text (`Scramble Decode` [Burmese-safe], `Typewriter`/`Word Stagger`, `Blur In`, `CountUp`) primitives. |
-| **Task 7** | Pending | Bento Grid status dashboard (4-arc gauges + 12-segment bars on real state), Floating Icon Rail / compact floating panel, Giant Type headers wired to `WaifuProfileStore`. |
-| **Task 8** | Pending | Burmese typography audit (`Pyidaungsu` / `Noto Sans Myanmar` + `withBurmeseLineHeight`) across all redesigned surfaces. |
+| **Task 5** | ✅ Merged (PR #33) | `AI State Orbs`: `Thinking Orb`, `Listening Sphere`, `Speaking Particle Mesh`, real-state latency & tool-call pulse. |
+| **Task 6** | ✅ Merged (PR #34) | Reusable Button (`03 Neon Glow`, `07 Shimmer`, `06 Border Draw`, `08 Morphing Arrow`) and Text (`Scramble Decode` [Burmese-safe], `Typewriter`/`Word Stagger`, `Blur In`, `CountUp`) primitives. |
+| **Task 7** | ✅ Done | Bento Grid status dashboard (`WaifuBentoDashboard.kt`, 4-arc gauges + 12-segment bars on real state), `FloatingIconRail.kt`, and Giant Type headers wired to `FloatingWaifuAvatarHud`. |
+| **Task 8** | ✅ Done | Burmese typography helper (`withProjectWaifuBurmeseTypography` + `preferredMyanmarFontFamily` hook) and line-height coverage across new HUD/cockpit surfaces. |
 | **Task 9** | Pending | Visual QA, `MikaTheme.reduceMotion` pass, and green CI (`RepoRulesTest`, `ReadmeTranslationsTest`, unit tests). |
 
 ---
