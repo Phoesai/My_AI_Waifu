@@ -1,11 +1,11 @@
 name: ProjectWaifu Dev APK
 
-# Build a dev APK from any branch on demand (Actions › ProjectWaifu Dev APK › Run workflow).
+# Build a fast, smaller arm64-v8a dev APK from any branch on demand (Actions › ProjectWaifu Dev APK › Run workflow).
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -30,29 +30,55 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
-      - name: Unit tests and independent test APK
-        run: chmod +x gradlew && ./gradlew :app:testDebugUnitTest :app:assembleDebug -PdevInstall --stacktrace
+      - name: Unit tests and fast arm64-v8a dev APK
+        run: chmod +x gradlew && ./gradlew :app:testDebugUnitTest :app:assembleDebug -PdevInstall -Parm64Only --stacktrace
       - name: Prepare download
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist/test-apk
-          task_apk_name="ProjectWaifu-Dev-${GITHUB_SHA::7}.apk"
-          cp app/build/outputs/apk/debug/app-debug.apk "dist/test-apk/${task_apk_name}"
+          src_apk="app/build/outputs/apk/debug/app-arm64-v8a-debug.apk"
+          if [[ ! -f "$src_apk" ]]; then
+            src_apk="$(ls app/build/outputs/apk/debug/*arm64-v8a*.apk | head -n 1)"
+          fi
+          task_apk_name="ProjectWaifu-Dev-arm64-${GITHUB_SHA::7}.apk"
+          cp "$src_apk" "dist/test-apk/${task_apk_name}"
           (cd dist/test-apk && sha256sum *.apk > SHA256SUMS.txt)
+          ls -lh dist/test-apk/
           {
-            printf '%s\n' '## ProjectWaifu Dev test APK'
-            printf '%s\n' 'Download the ProjectWaifu-Dev artifact below, unzip it, and install the APK.'
-            printf '%s\n' 'Package: com.phoesai.projectwaifu.dev. It installs alongside the release app; configure its model and phone permissions separately.'
+            printf '%s\n' '## ProjectWaifu Dev arm64-v8a APK'
+            printf '%s\n' "File: \`${task_apk_name}\` (package: \`com.phoesai.projectwaifu.dev\`, \`arm64-v8a\`-only debug build)."
+            printf '%s\n' 'Direct resumable download is also published under Releases (`dev-latest`).'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload test APK
+      - name: Upload arm64-v8a APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ProjectWaifu-Dev-${{ github.sha }}
+          name: ProjectWaifu-Dev-arm64-${{ github.sha }}
           path: dist/test-apk/
           if-no-files-found: error
           retention-days: 14
-          compression-level: 0
+          compression-level: 6
+      - name: Publish direct resumable pre-release (dev-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_file="$(ls dist/test-apk/ProjectWaifu-Dev-arm64-*.apk | head -n 1)"
+          stable_apk="dist/test-apk/ProjectWaifu-Dev-arm64-latest.apk"
+          cp "$apk_file" "$stable_apk"
+          if gh release view dev-latest >/dev/null 2>&1; then
+            gh release upload dev-latest "$apk_file" "$stable_apk" dist/test-apk/SHA256SUMS.txt --clobber
+            gh release edit dev-latest \
+              --title "ProjectWaifu Dev Latest (${GITHUB_SHA::7})" \
+              --notes "Latest arm64-v8a dev build (\`com.phoesai.projectwaifu.dev\`) from \`${GITHUB_REF_NAME}\` @ \`${GITHUB_SHA::7}\`. Supports pause/resume downloads."
+          else
+            gh release create dev-latest "$apk_file" "$stable_apk" dist/test-apk/SHA256SUMS.txt \
+              --prerelease \
+              --target "$GITHUB_SHA" \
+              --title "ProjectWaifu Dev Latest (${GITHUB_SHA::7})" \
+              --notes "Latest arm64-v8a dev build (\`com.phoesai.projectwaifu.dev\`) from \`${GITHUB_REF_NAME}\` @ \`${GITHUB_SHA::7}\`. Supports pause/resume downloads."
+          fi
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
