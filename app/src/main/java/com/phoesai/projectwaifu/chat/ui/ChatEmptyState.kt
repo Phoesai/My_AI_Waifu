@@ -83,6 +83,13 @@ internal fun EmptyState(
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
+    val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+    val activePersona by profileStore.activePersona.collectAsState()
+    val (personaPrimary, personaSecondary) = when (activePersona) {
+        WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
+        WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
+        WaifuPersona.MIKASA -> WaifuColors.MikasaPrimary to WaifuColors.MikasaSecondary
+    }
     val hour = remember(conversation) { LocalTime.now().hour }
     // 每次打开一个空对话换一组
     val seed = remember(conversation) { System.nanoTime() }
@@ -97,6 +104,20 @@ internal fun EmptyState(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        AnimatedVisibility(
+            visible = !typing,
+            enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(240, easing = MikaMotion.Decelerate)) + expandVertically(tween(320, easing = MikaMotion.Decelerate)),
+            exit = if (reduceMotion) ExitTransition.None else fadeOut(tween(160)) + shrinkVertically(tween(320, easing = MikaMotion.Decelerate)),
+        ) {
+            QuantumHologramCard(
+                personaName = activePersona.displayName,
+                state = HologramState.STANDBY,
+                accentColor = personaSecondary,
+                highlightColor = personaPrimary,
+                onTapCube = {},
+                modifier = Modifier.padding(bottom = 18.dp).widthIn(max = 360.dp),
+            )
+        }
         Text(ChatCopy.greeting(hour), style = EmptyGreeting, color = c.ink, textAlign = TextAlign.Center)
         Text(ChatCopy.EMPTY_PROMPT, style = EmptyGreeting, color = c.ink, textAlign = TextAlign.Center)
         AnimatedVisibility(
