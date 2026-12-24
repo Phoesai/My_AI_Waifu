@@ -1,5 +1,11 @@
 package com.phoesai.projectwaifu.ui.components
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,10 +37,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontFamily
@@ -42,9 +51,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.phoesai.projectwaifu.ui.theme.MikaTheme
 import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -72,18 +83,19 @@ data class MemoryGraphEdge(
 )
 
 /**
- * Interactive Memory Tree / Graph View for Project Waifu — Mika Edition (Task 2B).
+ * Interactive Sci-Fi Holographic Neural Node Graph for Project Waifu.
+ *
+ * Visual Language (inspired by Plexus constellation nodes & geometric wireframe orbs):
+ * - Deep OLED midnight navy space with subtle volumetric cyan/gold ambient glow
+ * - Dynamic triangular plexus mesh connecting nearby real nodes
+ * - Animated data-pulse orbs travelling along active neural links (respects [MikaTheme.reduceMotion])
+ * - Multi-layered glowing node spheres (radial core bloom + crisp specular center + orbiting ring)
+ * - Outer holographic wireframe orbital rings rotating gently behind the cluster
  *
  * Honesty & Zero-Fake-Data Guarantees:
  * - Renders ONLY the real [nodes] and [edges] passed in by the caller.
  * - If [nodes] is empty, renders a clean empty state (never draws fake/demo nodes).
- * - If 2 nodes exist with 1 edge, draws exactly those 2 nodes and 1 connection.
  * - Edges whose source or target node is not in the currently visible filtered set are omitted.
- *
- * Controls:
- * - Category filter chips (`ALL`, `PROJECTS`, `NOTES`, `DOCS`, `IDEAS`, `DECISIONS`)
- * - Pinch-to-zoom, pan gestures, and explicit `+` / `-` / `Reset` zoom controls (`0.5x` – `3.0x`)
- * - `+ NOTE` and `+ DECISION` quick-action buttons
  */
 @Composable
 fun MemoryGraphView(
@@ -97,6 +109,7 @@ fun MemoryGraphView(
     var selectedFilter by remember { mutableStateOf<MemoryNodeType?>(null) }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
+    val reduceMotion = MikaTheme.reduceMotion
 
     val visibleNodes = remember(nodes, selectedFilter) {
         if (selectedFilter == null) nodes else nodes.filter { it.type == selectedFilter }
@@ -104,6 +117,36 @@ fun MemoryGraphView(
     val visibleNodeIds = remember(visibleNodes) { visibleNodes.map { it.id }.toSet() }
     val visibleEdges = remember(edges, visibleNodeIds) {
         edges.filter { it.fromId in visibleNodeIds && it.toId in visibleNodeIds }
+    }
+
+    // Gentle orbital rotation & pulse progression (disabled when reduceMotion is active)
+    val pulseProgress: Float
+    val ringAngle: Float
+    if (reduceMotion) {
+        pulseProgress = 0.5f
+        ringAngle = 0f
+    } else {
+        val infiniteTransition = rememberInfiniteTransition(label = "scifi_memory_graph")
+        val p by infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 3600, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "data_pulse",
+        )
+        val r by infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 28000, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart,
+            ),
+            label = "orbital_ring",
+        )
+        pulseProgress = p
+        ringAngle = r
     }
 
     val cardShape = RoundedCornerShape(16.dp)
@@ -142,14 +185,21 @@ fun MemoryGraphView(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Interactive Graph Viewport
+        // Interactive Sci-Fi Graph Viewport
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(340.dp)
+                .height(360.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(WaifuThemeTokens.MidnightSurface)
-                .border(1.dp, WaifuThemeTokens.MidnightGrid.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            Color(0xFF0A1A2F),
+                            WaifuThemeTokens.MidnightBg,
+                        ),
+                    )
+                )
+                .border(1.dp, WaifuThemeTokens.CyanBorder.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
                 .pointerInput(Unit) {
                     detectTransformGestures { _, pan, zoom, _ ->
                         scale = (scale * zoom).coerceIn(0.5f, 3.0f)
@@ -172,13 +222,13 @@ fun MemoryGraphView(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Real nodes and links will appear here once added.",
+                        text = "Real nodes and neural links will appear here once added.",
                         color = Color(0xFF64748B),
                         fontSize = 11.sp,
                     )
                 }
             } else {
-                // Graph Canvas (Zoom + Pan applied via graphicsLayer)
+                // Sci-Fi Holographic Canvas (Zoom + Pan applied via graphicsLayer)
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
@@ -191,11 +241,27 @@ fun MemoryGraphView(
                 ) {
                     val cx = size.width / 2f
                     val cy = size.height / 2f
-                    val radius = (size.minDimension * 0.34f).coerceAtLeast(60f)
+                    val center = Offset(cx, cy)
+                    val radius = (size.minDimension * 0.34f).coerceAtLeast(64f)
 
-                    // Subtle grid
-                    val step = 28.dp.toPx()
-                    val gridColor = WaifuThemeTokens.CyanPrimary.copy(alpha = 0.06f)
+                    // 1. Volumetric center glow bloom (Cyan / Gold subtle nebula)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                WaifuThemeTokens.CyanPrimary.copy(alpha = 0.14f),
+                                WaifuThemeTokens.GoldHighlight.copy(alpha = 0.04f),
+                                Color.Transparent,
+                            ),
+                            center = center,
+                            radius = radius * 1.45f,
+                        ),
+                        radius = radius * 1.45f,
+                        center = center,
+                    )
+
+                    // 2. Subtle deep-space coordinate grid
+                    val step = 30.dp.toPx()
+                    val gridColor = WaifuThemeTokens.CyanPrimary.copy(alpha = 0.045f)
                     var gx = 0f
                     while (gx <= size.width) {
                         drawLine(gridColor, Offset(gx, 0f), Offset(gx, size.height), strokeWidth = 1f)
@@ -207,59 +273,195 @@ fun MemoryGraphView(
                         gy += step
                     }
 
-                    // Compute deterministic node positions (1 = center, 2 = horizontal pair, 3+ = circle)
+                    // 3. Rotating holographic orbital wireframe rings
+                    rotate(degrees = ringAngle, pivot = center) {
+                        drawCircle(
+                            color = WaifuThemeTokens.CyanPrimary.copy(alpha = 0.22f),
+                            radius = radius * 1.12f,
+                            center = center,
+                            style = Stroke(
+                                width = 1.2.dp.toPx(),
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(22f, 14f), 0f),
+                            ),
+                        )
+                    }
+                    rotate(degrees = -ringAngle * 0.7f, pivot = center) {
+                        drawCircle(
+                            color = WaifuThemeTokens.GoldHighlight.copy(alpha = 0.18f),
+                            radius = radius * 0.72f,
+                            center = center,
+                            style = Stroke(
+                                width = 1.dp.toPx(),
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 18f), 0f),
+                            ),
+                        )
+                    }
+
+                    // 4. Deterministic real node positions (layered orbital distribution)
                     val positions = mutableMapOf<String, Offset>()
                     when (visibleNodes.size) {
-                        1 -> positions[visibleNodes[0].id] = Offset(cx, cy)
+                        1 -> positions[visibleNodes[0].id] = center
                         2 -> {
                             positions[visibleNodes[0].id] = Offset(cx - radius * 0.65f, cy)
                             positions[visibleNodes[1].id] = Offset(cx + radius * 0.65f, cy)
                         }
                         else -> {
                             visibleNodes.forEachIndexed { index, node ->
+                                val ringFactor = if (visibleNodes.size > 6 && index % 2 == 1) 0.68f else 1.0f
                                 val angle = (2 * PI * index / visibleNodes.size) - (PI / 2)
                                 positions[node.id] = Offset(
-                                    x = cx + (cos(angle) * radius).toFloat(),
-                                    y = cy + (sin(angle) * radius).toFloat(),
+                                    x = cx + (cos(angle) * radius * ringFactor).toFloat(),
+                                    y = cy + (sin(angle) * radius * ringFactor).toFloat(),
                                 )
                             }
                         }
                     }
 
-                    // Draw ONLY real existing edges
-                    visibleEdges.forEach { edge ->
+                    // 5. Subtle translucent plexus triangles connecting nearby real nodes
+                    if (visibleNodes.size >= 3) {
+                        val posList = visibleNodes.mapNotNull { positions[it.id] }
+                        val maxDist = radius * 1.25f
+                        for (i in posList.indices) {
+                            for (j in i + 1 until posList.size) {
+                                val d12 = hypot(posList[i].x - posList[j].x, posList[i].y - posList[j].y)
+                                if (d12 > maxDist) continue
+                                // Soft constellation filament
+                                drawLine(
+                                    color = WaifuThemeTokens.CyanPrimary.copy(alpha = 0.12f),
+                                    start = posList[i],
+                                    end = posList[j],
+                                    strokeWidth = 0.8.dp.toPx(),
+                                )
+                                for (k in j + 1 until posList.size) {
+                                    val d23 = hypot(posList[j].x - posList[k].x, posList[j].y - posList[k].y)
+                                    val d13 = hypot(posList[i].x - posList[k].x, posList[i].y - posList[k].y)
+                                    if (d23 <= maxDist && d13 <= maxDist) {
+                                        val triangle = Path().apply {
+                                            moveTo(posList[i].x, posList[i].y)
+                                            lineTo(posList[j].x, posList[j].y)
+                                            lineTo(posList[k].x, posList[k].y)
+                                            close()
+                                        }
+                                        drawPath(
+                                            path = triangle,
+                                            color = WaifuThemeTokens.CyanPrimary.copy(alpha = 0.035f),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 6. Real persisted edges + animated glowing data-pulse orb
+                    visibleEdges.forEachIndexed { idx, edge ->
                         val start = positions[edge.fromId]
                         val end = positions[edge.toId]
                         if (start != null && end != null) {
+                            // Outer glow beam
                             drawLine(
-                                color = WaifuThemeTokens.GoldHighlight.copy(alpha = 0.65f),
+                                color = WaifuThemeTokens.GoldHighlight.copy(alpha = 0.25f),
                                 start = start,
                                 end = end,
-                                strokeWidth = 2.dp.toPx(),
+                                strokeWidth = 4.dp.toPx(),
                                 cap = StrokeCap.Round,
-                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 6f), 0f),
+                            )
+                            // Crisp core beam
+                            drawLine(
+                                brush = Brush.linearGradient(
+                                    colors = listOf(
+                                        WaifuThemeTokens.CyanPrimary.copy(alpha = 0.85f),
+                                        WaifuThemeTokens.GoldHighlight.copy(alpha = 0.9f),
+                                    ),
+                                    start = start,
+                                    end = end,
+                                ),
+                                start = start,
+                                end = end,
+                                strokeWidth = 1.6.dp.toPx(),
+                                cap = StrokeCap.Round,
+                            )
+                            // Travelling energy pulse particle along the edge
+                            val t = (pulseProgress + idx * 0.27f) % 1f
+                            val pulsePos = Offset(
+                                x = start.x + (end.x - start.x) * t,
+                                y = start.y + (end.y - start.y) * t,
+                            )
+                            drawCircle(
+                                color = Color.White.copy(alpha = 0.9f),
+                                radius = 2.6.dp.toPx(),
+                                center = pulsePos,
+                            )
+                            drawCircle(
+                                color = WaifuThemeTokens.GoldHighlight.copy(alpha = 0.45f),
+                                radius = 6.dp.toPx(),
+                                center = pulsePos,
                             )
                         }
                     }
 
-                    // Draw real nodes
-                    visibleNodes.forEach { node ->
-                        val pos = positions[node.id] ?: return@forEach
+                    // 7. Multi-layered glowing Sci-Fi nodes
+                    visibleNodes.forEachIndexed { index, node ->
+                        val pos = positions[node.id] ?: return@forEachIndexed
                         val nodeColor = node.type.color
+                        val outerBloomRadius = 28.dp.toPx()
+                        val ringRadius = 17.dp.toPx()
+
+                        // Outer radial bloom
                         drawCircle(
-                            color = nodeColor.copy(alpha = 0.18f),
-                            radius = 18.dp.toPx(),
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    nodeColor.copy(alpha = 0.42f),
+                                    nodeColor.copy(alpha = 0.08f),
+                                    Color.Transparent,
+                                ),
+                                center = pos,
+                                radius = outerBloomRadius,
+                            ),
+                            radius = outerBloomRadius,
+                            center = pos,
+                        )
+
+                        // Dark core backing
+                        drawCircle(
+                            color = WaifuThemeTokens.MidnightBg.copy(alpha = 0.85f),
+                            radius = ringRadius,
+                            center = pos,
+                        )
+
+                        // Segmented rotating HUD ring around each node
+                        rotate(
+                            degrees = ringAngle * (if (index % 2 == 0) 2.5f else -2.5f),
+                            pivot = pos,
+                        ) {
+                            drawCircle(
+                                color = nodeColor.copy(alpha = 0.85f),
+                                radius = ringRadius,
+                                center = pos,
+                                style = Stroke(
+                                    width = 1.6.dp.toPx(),
+                                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 8f), 0f),
+                                    cap = StrokeCap.Round,
+                                ),
+                            )
+                        }
+
+                        // Glowing inner ring
+                        drawCircle(
+                            color = nodeColor.copy(alpha = 0.45f),
+                            radius = 10.dp.toPx(),
+                            center = pos,
+                            style = Stroke(width = 1.dp.toPx()),
+                        )
+
+                        // Specular white-hot energy core
+                        drawCircle(
+                            color = nodeColor,
+                            radius = 5.5.dp.toPx(),
                             center = pos,
                         )
                         drawCircle(
-                            color = nodeColor,
-                            radius = 18.dp.toPx(),
-                            center = pos,
-                            style = Stroke(width = 2.dp.toPx()),
-                        )
-                        drawCircle(
-                            color = nodeColor,
-                            radius = 5.dp.toPx(),
+                            color = Color.White.copy(alpha = 0.92f),
+                            radius = 2.4.dp.toPx(),
                             center = pos,
                         )
                     }
