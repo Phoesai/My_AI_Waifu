@@ -50,9 +50,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import com.phoesai.projectwaifu.settings.RecommendedTask
+import com.phoesai.projectwaifu.ui.components.HologramState
+import com.phoesai.projectwaifu.ui.components.QuantumHologramCard
 import com.phoesai.projectwaifu.ui.theme.MikaMotion
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuColors
+import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalTime
@@ -77,6 +83,13 @@ internal fun EmptyState(
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
+    val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+    val activePersona by profileStore.activePersona.collectAsState()
+    val (personaPrimary, personaSecondary) = when (activePersona) {
+        WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
+        WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
+        WaifuPersona.MIKASA -> WaifuColors.MikasaPrimary to WaifuColors.MikasaSecondary
+    }
     val hour = remember(conversation) { LocalTime.now().hour }
     // 每次打开一个空对话换一组
     val seed = remember(conversation) { System.nanoTime() }
@@ -91,6 +104,20 @@ internal fun EmptyState(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        AnimatedVisibility(
+            visible = !typing,
+            enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(240, easing = MikaMotion.Decelerate)) + expandVertically(tween(320, easing = MikaMotion.Decelerate)),
+            exit = if (reduceMotion) ExitTransition.None else fadeOut(tween(160)) + shrinkVertically(tween(320, easing = MikaMotion.Decelerate)),
+        ) {
+            QuantumHologramCard(
+                personaName = activePersona.displayName,
+                state = HologramState.STANDBY,
+                accentColor = personaSecondary,
+                highlightColor = personaPrimary,
+                onTapCube = {},
+                modifier = Modifier.padding(bottom = 18.dp).widthIn(max = 360.dp),
+            )
+        }
         Text(ChatCopy.greeting(hour), style = EmptyGreeting, color = c.ink, textAlign = TextAlign.Center)
         Text(ChatCopy.EMPTY_PROMPT, style = EmptyGreeting, color = c.ink, textAlign = TextAlign.Center)
         AnimatedVisibility(
