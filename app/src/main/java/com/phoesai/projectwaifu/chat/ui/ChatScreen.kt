@@ -732,7 +732,7 @@ fun ChatScreen(
                     telemetry = WaifuTelemetrySnapshot(
                         statusHeadline = if (ui.deskTasks.any { it.inProgress }) "ACTIVE" else "READY",
                         voiceStateLabel = if (reading) "SPEAKING" else if (voiceHolding) "LISTENING" else "STANDBY",
-                        activeModelLabel = ui.mainModel.override ?: ui.mainModel.defaultLabel,
+                        activeModelLabel = ui.mainModel.label ?: ui.mainModel.globalLabel,
                         heapUsedMb = heapUsedMb,
                         heapTotalMb = heapTotalMb,
                         isActive = reading || voiceHolding || ui.deskTasks.any { it.inProgress },
