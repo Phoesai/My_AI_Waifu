@@ -3,6 +3,7 @@ package com.phoesai.projectwaifu.core.docs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 import java.io.File
 import java.security.MessageDigest
