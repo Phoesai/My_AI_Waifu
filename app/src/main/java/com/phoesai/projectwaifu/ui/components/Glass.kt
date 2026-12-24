@@ -25,8 +25,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asComposeRenderEffect
@@ -35,9 +38,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.phoesai.projectwaifu.ui.theme.MikaColors
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuThemeTokens
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -93,11 +100,116 @@ val LocalGlassHaze = staticCompositionLocalOf<HazeState?> { null }
 val LocalGlassBackdrop = staticCompositionLocalOf<GlassBackdrop?> { null }
 
 /**
+ * Project Waifu chamfered Sci-Fi corner shape (diagonal cuts on top-left and bottom-right).
+ * Mirrors the signature `.clip-chamfer-tl-br` HUD geometry natively in Jetpack Compose.
+ */
+@Stable
+fun chamferedCornerShape(cut: Dp = 14.dp): Shape = ChamferedShape(cut = cut, allCorners = false)
+
+/**
+ * Project Waifu chamfered octagonal HUD panel shape (diagonal cuts on all four corners).
+ * Mirrors `.clip-tech-box` natively in Jetpack Compose for Bento tiles and hero status panels.
+ */
+@Stable
+fun chamferedPanelShape(cut: Dp = 14.dp): Shape = ChamferedShape(cut = cut, allCorners = true)
+
+private class ChamferedShape(
+    private val cut: Dp,
+    private val allCorners: Boolean,
+) : Shape {
+    override fun createOutline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density,
+    ): Outline {
+        val c = with(density) { cut.toPx() }.coerceIn(0f, minOf(size.width, size.height) / 2f)
+        val w = size.width
+        val h = size.height
+        val path = Path().apply {
+            if (allCorners) {
+                moveTo(c, 0f)
+                lineTo(w - c, 0f)
+                lineTo(w, c)
+                lineTo(w, h - c)
+                lineTo(w - c, h)
+                lineTo(c, h)
+                lineTo(0f, h - c)
+                lineTo(0f, c)
+            } else {
+                moveTo(c, 0f)
+                lineTo(w, 0f)
+                lineTo(w, h - c)
+                lineTo(w - c, h)
+                lineTo(0f, h)
+                lineTo(0f, c)
+            }
+            close()
+        }
+        return Outline.Generic(path)
+    }
+}
+
+/**
+ * Project Waifu dual-scale OLED schematic backdrop (`48.dp` primary grid over `12.dp` fine grid
+ * with an optional top radial glow). Lightweight static draw phase with zero runtime allocations.
+ */
+fun Modifier.hudSchematicGrid(
+    accentColor: Color = WaifuThemeTokens.CyanPrimary,
+    backgroundColor: Color = WaifuThemeTokens.OledBackground,
+    primaryStep: Dp = 48.dp,
+    fineStep: Dp = 12.dp,
+    showGlow: Boolean = true,
+): Modifier = drawBehind {
+    drawRect(color = backgroundColor)
+
+    if (showGlow) {
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(accentColor.copy(alpha = 0.16f), Color.Transparent),
+                center = Offset(size.width * 0.5f, -size.height * 0.1f),
+                radius = maxOf(size.width, size.height) * 0.72f,
+            ),
+        )
+    }
+
+    val finePx = fineStep.toPx()
+    if (finePx >= 4f) {
+        val fineColor = accentColor.copy(alpha = 0.03f)
+        var x = 0f
+        while (x <= size.width) {
+            drawLine(fineColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
+            x += finePx
+        }
+        var y = 0f
+        while (y <= size.height) {
+            drawLine(fineColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
+            y += finePx
+        }
+    }
+
+    val primaryPx = primaryStep.toPx()
+    if (primaryPx >= 8f) {
+        val primaryColor = accentColor.copy(alpha = 0.08f)
+        var x = 0f
+        while (x <= size.width) {
+            drawLine(primaryColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
+            x += primaryPx
+        }
+        var y = 0f
+        while (y <= size.height) {
+            drawLine(primaryColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
+            y += primaryPx
+        }
+    }
+}
+
+/**
  * 统一的玻璃面：Haze 背景模糊 + 罩层 + 镜面高光边 + 顶部辉光 + 悬浮阴影 + 按压回弹。
  * [haze] 显式传哪块玻璃源；不传就用 [LocalGlassHaze]（主题根提供、PageBackground 记源）。
  * 两者都没有（或系统 < Android 12，Haze 自动退回）时退回实色底，永不出白盒。
  * [backdrop] 显式传折射背景；不传就用 [LocalGlassBackdrop]。[material.refraction] > 0 且
  * 有背景、系统 ≥ Android 13 时用真折射 + 色散，否则退回模糊。
+ * [accentColor] optionally tints the dark-mode specular border for the active persona.
  */
 @Composable
 fun MikaGlass(
@@ -107,6 +219,7 @@ fun MikaGlass(
     haze: HazeState? = null,
     backdrop: GlassBackdrop? = null,
     interaction: InteractionSource? = null,
+    accentColor: Color? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val effectiveHaze = haze ?: LocalGlassHaze.current
@@ -130,9 +243,9 @@ fun MikaGlass(
             ),
     ) {
         if (material.refraction > 0f && effectiveBackdrop != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            RefractionSurface(effectiveBackdrop, material, shape, c, content)
+            RefractionSurface(effectiveBackdrop, material, shape, c, accentColor, content)
         } else {
-            Box(Modifier.glassSurface(effectiveHaze, c, material, shape), content = content)
+            Box(Modifier.glassSurface(effectiveHaze, c, material, shape, accentColor), content = content)
         }
     }
 }
@@ -141,7 +254,13 @@ fun MikaGlass(
  * 玻璃的视觉层：裁剪 + 模糊（或实色底）+ 顶部辉光 + 镜面高光边。
  * [MikaGlass] 和 [cardSurface] 共用，保证整 app 玻璃出自同一台引擎。
  */
-internal fun Modifier.glassSurface(haze: HazeState?, c: MikaColors, material: GlassMaterial, shape: Shape): Modifier = composed {
+internal fun Modifier.glassSurface(
+    haze: HazeState?,
+    c: MikaColors,
+    material: GlassMaterial,
+    shape: Shape,
+    accentColor: Color? = null,
+): Modifier = composed {
     val dark = c.isDark
     val style = remember(c.bg, c.surface, dark, material) {
         HazeStyle(
@@ -156,7 +275,7 @@ internal fun Modifier.glassSurface(haze: HazeState?, c: MikaColors, material: Gl
         .clip(shape)
         .then(if (haze != null) Modifier.hazeEffect(haze, style) else Modifier.background(if (dark) c.surface else c.glass))
         .drawBehind {
-            val glow = Color.White.copy(alpha = if (dark) 0.10f else material.specular)
+            val glow = (accentColor ?: Color.White).copy(alpha = if (dark) 0.10f else material.specular)
             drawRect(
                 Brush.radialGradient(
                     listOf(glow, Color.Transparent),
@@ -165,7 +284,7 @@ internal fun Modifier.glassSurface(haze: HazeState?, c: MikaColors, material: Gl
                 ),
             )
         }
-        .then(if (dark) Modifier.border(1.dp, darkEdgeBrush(), shape) else Modifier.border(0.5.dp, lightEdgeBrush(), shape))
+        .then(if (dark) Modifier.border(1.dp, darkEdgeBrush(accentColor), shape) else Modifier.border(0.5.dp, lightEdgeBrush(), shape))
 }
 
 /**
@@ -178,6 +297,7 @@ private fun RefractionSurface(
     material: GlassMaterial,
     shape: Shape,
     c: MikaColors,
+    accentColor: Color? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val dark = c.isDark
@@ -188,7 +308,7 @@ private fun RefractionSurface(
         Modifier
             .clip(shape)
             .onGloballyPositioned { origin = it.positionInRoot() }
-            .border(if (dark) 1.dp else 0.5.dp, if (dark) darkEdgeBrush() else lightEdgeBrush(), shape),
+            .border(if (dark) 1.dp else 0.5.dp, if (dark) darkEdgeBrush(accentColor) else lightEdgeBrush(), shape),
     ) {
         Box(
             Modifier.matchParentSize()
@@ -208,7 +328,7 @@ private fun RefractionSurface(
             Modifier.matchParentSize().drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        listOf(Color.White.copy(alpha = 0.23f), Color.Transparent),
+                        listOf((accentColor ?: Color.White).copy(alpha = 0.23f), Color.Transparent),
                         center = Offset.Zero,
                         radius = size.width * 0.82f,
                     ),
@@ -245,9 +365,18 @@ private fun refractedEffect(
 /** 浅色玻璃的描边:一圈均匀的浅灰细线,在白底上给玻璃分界;本体保持白。 */
 private fun lightEdgeBrush(): Brush = SolidColor(Color.Black.copy(alpha = 0.12f))
 
-private fun darkEdgeBrush(): Brush = Brush.linearGradient(
-    0f to Color.White.copy(alpha = 0.32f),
-    0.4f to Color.White.copy(alpha = 0.06f),
-    0.65f to Color.White.copy(alpha = 0.02f),
-    1f to Color.White.copy(alpha = 0.22f),
-)
+private fun darkEdgeBrush(accentColor: Color? = null): Brush = if (accentColor != null) {
+    Brush.linearGradient(
+        0f to accentColor.copy(alpha = 0.65f),
+        0.4f to Color.White.copy(alpha = 0.18f),
+        0.65f to Color.White.copy(alpha = 0.04f),
+        1f to accentColor.copy(alpha = 0.25f),
+    )
+} else {
+    Brush.linearGradient(
+        0f to Color.White.copy(alpha = 0.32f),
+        0.4f to Color.White.copy(alpha = 0.06f),
+        0.65f to Color.White.copy(alpha = 0.02f),
+        1f to Color.White.copy(alpha = 0.22f),
+    )
+}

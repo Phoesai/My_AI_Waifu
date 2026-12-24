@@ -1,6 +1,6 @@
 # Project Waifu — Frontend-Only Redesign Specification
 
-> **Status:** Task 0 & Task 1 Completed (PR #22, #23, #26 merged on `main`)  
+> **Status:** Tasks 0–3 Completed (PR #22, #23, #26, #27, #28, #29 merged on `main`)  
 > **Scope:** Frontend UI/UX only (`app/src/main/java/com/phoesai/projectwaifu/ui/**` and presentation bindings). **Zero backend changes** to prompt assembly, tools, MCP, memory storage, voice pipelines, or `PersonaStore` JSON format.
 
 ---
@@ -20,15 +20,15 @@
 
 | Area | Path | Current State |
 | :--- | :--- | :--- |
-| Primary Floating HUD | `app/src/main/java/com/phoesai/projectwaifu/ui/components/FloatingWaifuAvatarHud.kt` | Exists. Renders `avatarFilePath` in a circular frame (`size * 0.70f`) with counter-rotating dashed outer ring (`outer_ring`) and tri-arc inner ring (`inner_ring`), `isActive` speed switch (`3200/2200ms` vs `9000/6500ms`), and initial-letter fallback. **Gap:** does not yet check `MikaTheme.reduceMotion`. |
+| Primary Floating HUD | `app/src/main/java/com/phoesai/projectwaifu/ui/components/FloatingWaifuAvatarHud.kt` | Exists and wired to `WaifuProfileStore` in capsule overlay (PR #23). Renders `avatarFilePath` in a circular frame (`size * 0.70f`) with counter-rotating dashed outer ring (`outer_ring`) and tri-arc inner ring (`inner_ring`), `isActive` speed switch (`3200/2200ms` vs `9000/6500ms`), and initial-letter fallback. **Gap:** does not yet check `MikaTheme.reduceMotion`. |
 | Legacy Floating HUD | `app/src/main/java/com/phoesai/projectwaifu/ui/components/FloatingCubeHud.kt` | Exists. Deprioritize in favor of `FloatingWaifuAvatarHud.kt`. |
-| Liquid Glass Engine | `app/src/main/java/com/phoesai/projectwaifu/ui/components/Glass.kt` | Exists. Provides `MikaGlass`, `GlassMaterial` (`GlassBarMaterial`, `GlassSurfaceMaterial`, `GlassPanelMaterial`, `GlassHeroMaterial`), `LocalGlassHaze`, `LocalGlassBackdrop`, and Android 13+ `RefractionSurface` (`GLASS_SHADER` in `RefractionShader.kt`). |
-| Theme Tokens | `app/src/main/java/com/phoesai/projectwaifu/ui/theme/WaifuThemeTokens.kt` | **Unified (Task 1).** Single source of truth for OLED True Black `#05070D` (`OledBackground` / `MidnightBg`), `MikasaSlate = #94A3B8`, `GoldenIntegrityDarkColors`, `CrimsonDarlingDarkColors`, and `MikasaCyanSteelDarkColors`. |
-| Theme Modifiers | `app/src/main/java/com/phoesai/projectwaifu/ui/theme/WaifuThemeModifiers.kt` | **Unified (Task 1).** `WaifuColors` and `Modifier.liquidGlass(...)` now delegate directly to `WaifuThemeTokens` with zero duplicated hex values. |
+| Liquid Glass Engine | `app/src/main/java/com/phoesai/projectwaifu/ui/components/Glass.kt` | **Extended (Task 3).** Provides `MikaGlass` (optional `accentColor` border/glow), `chamferedCornerShape`, `chamferedPanelShape`, `Modifier.hudSchematicGrid` (`48.dp / 12.dp` OLED grid + top glow), `GlassMaterial`, `LocalGlassHaze`, `LocalGlassBackdrop`, and Android 13+ `RefractionSurface` (`GLASS_SHADER` in `RefractionShader.kt`). |
+| Theme Tokens | `app/src/main/java/com/phoesai/projectwaifu/ui/theme/WaifuThemeTokens.kt` | **Unified (Task 1, PR #27 & #29).** Single source of truth for OLED True Black `#05070D` (`OledBackground` / `MidnightBg`), `MikasaSlate = #94A3B8`, `GoldenIntegrityDarkColors`, `CrimsonDarlingDarkColors`, and `MikasaCyanSteelDarkColors` (constructed directly for `MikaColors`). |
+| Theme Modifiers | `app/src/main/java/com/phoesai/projectwaifu/ui/theme/WaifuThemeModifiers.kt` | **Unified (Task 1, PR #27).** `WaifuColors` and `Modifier.liquidGlass(...)` delegate directly to `WaifuThemeTokens` with zero duplicated hex values. |
 | Burmese Typography | `app/src/main/java/com/phoesai/projectwaifu/ui/theme/BurmeseTypography.kt` | Exists. Provides `BurmeseTypography.containsBurmese()` and `TextStyle.withBurmeseLineHeight()` (`1.65f` minimum multiplier). |
 | Navigation Transitions | `app/src/main/java/com/phoesai/projectwaifu/ui/Navigation.kt` | Exists. `NavSlide` already respects `MikaTheme.reduceMotion`. |
-| Persona Persistence | `app/src/main/java/com/phoesai/projectwaifu/settings/PersonaStore.kt` | Exists (`files/settings/personas.json`). Stores prompt text, style options, and nickname — **does not store uploaded avatar photo paths or theme persona keys**. |
-| `WaifuProfileStore` | *Pending wiring (PR #22 & #23 merged on `main`)* | Verify/implement frontend profile binding in Task 2 without modifying `PersonaStore.kt` or `personas.json`. |
+| Persona Persistence | `app/src/main/java/com/phoesai/projectwaifu/settings/PersonaStore.kt` | Exists (`files/settings/personas.json`). Stores prompt text, style options, and nickname. |
+| `WaifuProfileStore` | Merged in PR #22 & #23 | **Already exists on `main`** (PR #22 added `WaifuProfileStore` + `WaifuPersonaProfileCard` photo picker UI, allowlisted in `RepoRulesTest` via PR #29; PR #23 wired it to `FloatingWaifuAvatarHud`). |
 
 ---
 
@@ -54,29 +54,17 @@ Standardize the dark cockpit background on **OLED True Black `#05070D`** (`Waifu
 
 Extend `ui/components/Glass.kt` rather than duplicating blur logic:
 
-- **Cards / Bento Tiles:** Use `MikaGlass` with `GlassPanelMaterial` and persona-tinted edge gradients (delegating to `Modifier.liquidGlass(accentColor, cornerRadius)` where blur source is unavailable).
+- **Cards / Bento Tiles:** Use `MikaGlass` with `GlassPanelMaterial`, `chamferedCornerShape` / `chamferedPanelShape`, and `accentColor` border/glow (delegating to `Modifier.liquidGlass(accentColor, cornerRadius)` where blur source is unavailable).
 - **Bars / Floating Icon Rail:** Use `GlassBarMaterial` with `0.5.dp` top specular highlight.
 - **Hero Status / Modals:** Use `GlassHeroMaterial` (Android 13+ AGSL `RuntimeShader` refraction via `RefractionShader.kt`, graceful Haze/solid fallback below API 33).
+- **Backdrop:** Apply `Modifier.hudSchematicGrid(accentColor)` for the signature `48.dp / 12.dp` OLED vector grid and top radial glow.
 
 ---
 
 ## 4. `WaifuProfileStore` Design (Frontend State Only)
 
-Wire `WaifuProfileStore` as a lightweight frontend store (backed by local `SharedPreferences` / DataStore + app-private image file paths) exposing a `StateFlow<WaifuProfileState>`:
+`WaifuProfileStore` (merged via PR #22 & #23) manages the active persona's display name and uploaded avatar photo across UI surfaces:
 
-```kotlin
-enum class WaifuPersonaKey { ALICE, ZERO_TWO, MIKASA }
-
-data class WaifuProfile(
-    val key: WaifuPersonaKey,
-    val displayName: String,     // e.g., "Alice", "Zero Two", "Mikasa" (user-editable)
-    val avatarFilePath: String?, // app-private absolute path to uploaded photo
-    val primaryColor: Color,
-    val secondaryColor: Color,
-)
-```
-
-**Wiring rules:**
 - Switching the active persona updates `MikaTheme` accents, `FloatingWaifuAvatarHud`, Bento status header, AI State Orbs, chat header, and Settings profile preview immediately.
 - When `avatarFilePath` is `null` or missing on disk, components fall back cleanly to the first character monogram (matching `FloatingWaifuAvatarHud.kt`'s existing fallback).
 - Keep `PersonaStore.kt` untouched; optionally map `activePersona` name/display label into the UI without changing backend prompt construction.
@@ -156,10 +144,10 @@ All patterns live in reusable modifiers/composables and short-circuit immediatel
 | Task | Status | Scope | Backend Touched? |
 | :--- | :--- | :--- | :--- |
 | **Task 0** | ✅ Done (PR #26) | Author `PROJECT_WAIFU_FRONTEND_SPEC.md` and `PROJECT_WAIFU_UI_SKILLS.md` under `docs/dev/`. | No |
-| **Task 1** | ✅ Done | Unify OLED True Black `#05070D` and persona palettes (**Alice / Zero Two / Mikasa**) in `WaifuThemeTokens.kt` and `WaifuThemeModifiers.kt`. | No |
-| **Task 2** | Pending | Introduce/wire `WaifuProfileStore` (frontend-only persona name + avatar photo path storage) and persona picker UI. | No |
-| **Task 3** | Pending | Extend `Glass.kt` with persona-tinted Liquid Glass helpers and verify API 33+ AGSL fallback + Haze blur. | No |
-| **Task 4** | Pending | Upgrade `FloatingWaifuAvatarHud.kt` to consume `WaifuProfileStore`, bind real active states, and honor `MikaTheme.reduceMotion`. Deprioritize `FloatingCubeHud.kt`. | No |
+| **Task 1** | ✅ Done (PR #27, #29) | Unify OLED True Black `#05070D` and persona palettes (**Alice / Zero Two / Mikasa**) in `WaifuThemeTokens.kt` and `WaifuThemeModifiers.kt`. | No |
+| **Task 2** | ✅ Done (PR #22, #23) | `WaifuProfileStore` (frontend-only persona name + avatar photo path storage) and photo picker UI wired to `FloatingWaifuAvatarHud`. | No |
+| **Task 3** | ✅ Done | Extend `Glass.kt` with persona-tinted Liquid Glass `accentColor`, chamfered shapes, and `hudSchematicGrid` (`48.dp / 12.dp` OLED grid + glow). | No |
+| **Task 4** | Pending | Upgrade `FloatingWaifuAvatarHud.kt` to honor `MikaTheme.reduceMotion` and bind real assistant active/RMS states. Deprioritize `FloatingCubeHud.kt`. | No |
 | **Task 5** | Pending | Build `AI State Orbs` (`Thinking Orb`, `Listening Sphere`, `Speaking Particle Mesh`) and real-state-only latency/tool-call pulse. | No |
 | **Task 6** | Pending | Implement reusable Button (`03 Neon Glow`, `07 Shimmer`, `06 Border Draw`, `08 Morphing Arrow`) and Text (`Scramble Decode`, `Typewriter`/`Word Stagger`, `Blur In`, `CountUp`) primitives with `reduceMotion` guards. | No |
 | **Task 7** | Pending | Build Bento Grid status dashboard, Floating Icon Rail / compact floating panel, and Giant Type headers wired to `WaifuProfileStore`. | No |
