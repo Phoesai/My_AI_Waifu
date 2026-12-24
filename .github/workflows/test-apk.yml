@@ -1,6 +1,6 @@
 name: ProjectWaifu Dev APK
 
-# Build a smaller arm64-v8a dev APK from any branch on demand (Actions › ProjectWaifu Dev APK › Run workflow).
+# Build a fast, smaller arm64-v8a dev APK from any branch on demand (Actions › ProjectWaifu Dev APK › Run workflow).
 on:
   workflow_dispatch:
 
@@ -30,16 +30,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
-      - name: Unit tests and smaller arm64-v8a dev APK
-        run: chmod +x gradlew && ./gradlew :app:testDebugUnitTest :app:assemblePerf -PdevInstall --stacktrace
+      - name: Unit tests and fast arm64-v8a dev APK
+        run: chmod +x gradlew && ./gradlew :app:testDebugUnitTest :app:assembleDebug -PdevInstall -Parm64Only --stacktrace
       - name: Prepare download
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist/test-apk
-          src_apk="app/build/outputs/apk/perf/app-arm64-v8a-perf.apk"
+          src_apk="app/build/outputs/apk/debug/app-arm64-v8a-debug.apk"
           if [[ ! -f "$src_apk" ]]; then
-            src_apk="$(ls app/build/outputs/apk/perf/*arm64-v8a*.apk | head -n 1)"
+            src_apk="$(ls app/build/outputs/apk/debug/*arm64-v8a*.apk | head -n 1)"
           fi
           task_apk_name="ProjectWaifu-Dev-arm64-${GITHUB_SHA::7}.apk"
           cp "$src_apk" "dist/test-apk/${task_apk_name}"
@@ -47,7 +47,7 @@ jobs:
           ls -lh dist/test-apk/
           {
             printf '%s\n' '## ProjectWaifu Dev arm64-v8a APK'
-            printf '%s\n' "File: \`${task_apk_name}\` (package: \`com.phoesai.projectwaifu.dev\`, debug-signed \`perf\` build)."
+            printf '%s\n' "File: \`${task_apk_name}\` (package: \`com.phoesai.projectwaifu.dev\`, \`arm64-v8a\`-only debug build)."
             printf '%s\n' 'Direct resumable download is also published under Releases (`dev-latest`).'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload arm64-v8a APK artifact
