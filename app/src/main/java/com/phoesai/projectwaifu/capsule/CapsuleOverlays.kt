@@ -1,5 +1,7 @@
 package com.phoesai.projectwaifu.capsule
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -7,6 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,9 +23,9 @@ import com.phoesai.projectwaifu.i18n.tr
 import com.phoesai.projectwaifu.task.ConfirmationNotifier
 import com.phoesai.projectwaifu.task.TaskService
 import com.phoesai.projectwaifu.chat.ui.ChatCopy
-import com.phoesai.projectwaifu.ui.components.FloatingCubeHud
-import com.phoesai.projectwaifu.ui.components.HologramState
+import com.phoesai.projectwaifu.ui.components.FloatingWaifuAvatarHud
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuColors
 import com.phoesai.projectwaifu.ui.theme.animationsOff
 import kotlinx.coroutines.delay
 
