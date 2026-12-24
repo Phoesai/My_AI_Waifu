@@ -52,9 +52,14 @@ Focus: Complete the OLED True Black `#05070D` + Liquid Glass + **Alice / Zero Tw
 | **Task 4** | ✅ Merged (PR #32) | `FloatingWaifuAvatarHud.kt`: add `MikaTheme.reduceMotion` guard + real active/RMS amplitude state binding. |
 | **Task 5** | ✅ Merged (PR #33) | `AI State Orbs`: `Thinking Orb`, `Listening Sphere`, `Speaking Particle Mesh`, real-state latency & tool-call pulse. |
 | **Task 6** | ✅ Merged (PR #34) | Reusable Button (`03 Neon Glow`, `07 Shimmer`, `06 Border Draw`, `08 Morphing Arrow`) and Text (`Scramble Decode` [Burmese-safe], `Typewriter`/`Word Stagger`, `Blur In`, `CountUp`) primitives. |
-| **Task 7** | ✅ Done | Bento Grid status dashboard (`WaifuBentoDashboard.kt`, 4-arc gauges + 12-segment bars on real state), `FloatingIconRail.kt`, and Giant Type headers wired to `FloatingWaifuAvatarHud`. |
-| **Task 8** | ✅ Done | Burmese typography helper (`withProjectWaifuBurmeseTypography` + `preferredMyanmarFontFamily` hook) and line-height coverage across new HUD/cockpit surfaces. |
-| **Task 9** | Pending | Visual QA, `MikaTheme.reduceMotion` pass, and green CI (`RepoRulesTest`, `ReadmeTranslationsTest`, unit tests). |
+| **Task 7** | ✅ Merged (PR #35) | Bento Grid status dashboard (`WaifuBentoDashboard.kt`, 4-arc gauges + 12-segment bars on real state), `FloatingIconRail.kt`, and Giant Type headers wired to `FloatingWaifuAvatarHud`. |
+| **Task 8** | ✅ Merged (PR #35) | Burmese typography helper (`withProjectWaifuBurmeseTypography` + `preferredMyanmarFontFamily` hook) and line-height coverage across new HUD/cockpit surfaces. |
+| **Task 9** | ✅ Done | Stage 1 QA & CI closeout: `MikaTheme.reduceMotion` guard verified across Tasks 4–7, zero legacy brand references found, and PR #35 CI passed (`run 51601006387`). |
+
+### Task 9 Closeout Notes
+- **PR Chain Merged on `main`:** #22, #23, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35.
+- **CI Verification:** PR #35 CI (`51601006387`) completed with `success` (push run `51605965470` on `main` triggered at `2026-12-24T14:35:30Z`).
+- **Safety & Brand Audit:** Zero matches for legacy third-party assistant names via repo code search; `README.md` and repo root untouched (`RepoRulesTest` & `ReadmeTranslationsTest` invariants preserved).
 
 ---
 
