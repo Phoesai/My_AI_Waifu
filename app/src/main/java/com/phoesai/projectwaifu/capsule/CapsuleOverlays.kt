@@ -1,5 +1,7 @@
 package com.phoesai.projectwaifu.capsule
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -7,6 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,12 +20,14 @@ import androidx.compose.ui.graphics.TransformOrigin
 import com.phoesai.projectwaifu.MikaApp
 import com.phoesai.projectwaifu.R
 import com.phoesai.projectwaifu.i18n.tr
+import com.phoesai.projectwaifu.persona.WaifuPersona
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import com.phoesai.projectwaifu.task.ConfirmationNotifier
 import com.phoesai.projectwaifu.task.TaskService
 import com.phoesai.projectwaifu.chat.ui.ChatCopy
-import com.phoesai.projectwaifu.ui.components.FloatingCubeHud
-import com.phoesai.projectwaifu.ui.components.HologramState
+import com.phoesai.projectwaifu.ui.components.FloatingWaifuAvatarHud
 import com.phoesai.projectwaifu.ui.theme.MikaTheme
+import com.phoesai.projectwaifu.ui.theme.WaifuColors
 import com.phoesai.projectwaifu.ui.theme.animationsOff
 import kotlinx.coroutines.delay
 
@@ -123,16 +128,28 @@ internal fun CapsuleController.CapsuleOverlay() {
         OverlayMotion(open = !tucking && !tuckPending, origin = { TransformOrigin(if (dock.side == DockSide.Right) 1f else 0f, 0.5f) },
             onClosed = { finishTuck() }, instant = revealInstant) {
             if (!v.pill && v.kind != CapsuleKind.HandedOver) {
-                val cubeState = when {
-                    talking -> HologramState.LISTENING
-                    v.needCount > 0 -> HologramState.SPEAKING
-                    v.count > 0 -> HologramState.THINKING
-                    else -> HologramState.STANDBY
+                val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+                val activePersona by profileStore.activePersona.collectAsState()
+                val avatarPaths by profileStore.avatarPaths.collectAsState()
+                val (primaryColor, secondaryColor) = when (activePersona) {
+                    WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
+                    WaifuPersona.ZERO_TWO -> WaifuColors.ZeroTwoPrimary to WaifuColors.ZeroTwoSecondary
+                    WaifuPersona.MIKASA -> WaifuColors.MikasaPrimary to WaifuColors.MikasaSecondary
                 }
-                FloatingCubeHud(
-                    state = cubeState,
-                    size = 60.dp,
-                    onTap = ::tapCapsule,
+                val isActive = talking || v.needCount > 0 || v.count > 0
+                val interactionSource = remember { MutableInteractionSource() }
+                FloatingWaifuAvatarHud(
+                    characterName = activePersona.displayName,
+                    primaryColor = primaryColor,
+                    secondaryColor = secondaryColor,
+                    avatarFilePath = avatarPaths[activePersona],
+                    isActive = isActive,
+                    size = 64.dp,
+                    modifier = Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        onClick = ::tapCapsule,
+                    ),
                 )
             } else {
                 CapsuleContent(
