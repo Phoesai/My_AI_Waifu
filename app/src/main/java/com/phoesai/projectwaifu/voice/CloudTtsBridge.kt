@@ -177,6 +177,43 @@ class FishAudioHttpBridge(
         }
 }
 
+/**
+ * HTTP bridge for a custom local / LAN / self-hosted Burmese voice-cloning app endpoint.
+ * Expects POST JSON `{ "text": "...", "voice_id": "...", "lang": "my-MM" }` returning audio bytes.
+ */
+class CustomCloneHttpBridge(
+    private val config: VoiceCloneConfig,
+    private val languageTag: String = "my-MM",
+    private val connectTimeoutMs: Int = 5_000,
+    private val readTimeoutMs: Int = 30_000,
+) : CloudTtsBridge {
+    override val provider: VoiceProviderKind = VoiceProviderKind.CUSTOM_CLONE_ENDPOINT
+
+    override fun isConfigured(): Boolean =
+        config.enabled && config.endpointUrl.isNotBlank()
+
+    override suspend fun synthesize(text: String, voiceId: String): VoiceSynthesisResult =
+        withContext(Dispatchers.IO) {
+            if (!isConfigured()) {
+                return@withContext VoiceSynthesisResult.Unavailable(
+                    provider = provider,
+                    reason = "Custom voice clone endpoint URL is not configured.",
+                )
+            }
+            val effectiveVoice = voiceId.ifBlank { config.voiceId }
+            val payload =
+                """{"text":${jsonEscape(text)},"voice_id":${jsonEscape(effectiveVoice)},"lang":${jsonEscape(languageTag)}}"""
+            postAudioRequest(
+                urlStr = config.endpointUrl.trim(),
+                jsonBody = payload,
+                apiKey = config.apiKey,
+                provider = provider,
+                connectTimeoutMs = connectTimeoutMs,
+                readTimeoutMs = readTimeoutMs,
+            )
+        }
+}
+
 private fun postAudioRequest(
     urlStr: String,
     jsonBody: String,
