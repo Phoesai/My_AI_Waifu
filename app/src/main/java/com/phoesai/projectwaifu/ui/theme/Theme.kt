@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
 import com.phoesai.projectwaifu.settings.FeatureFlags
 import com.phoesai.projectwaifu.settings.ThemeAccent
 import com.phoesai.projectwaifu.settings.ThemeMode
@@ -102,6 +103,7 @@ fun ComponentActivity.systemBarsFor(dark: Boolean) {
 
 /**
  * 深浅色按设置里的外观([appearanceDark]),强调色按设置里的强调色([appearanceAccent],背景图片要求跟随图片时用图上的主色);
+ * 深色模式下同时跟随 [WaifuProfileStore] 中选中的角色主题(Golden Integrity / Crimson Darling / Cyan Steel);
  * 同时把 Material 组件(弹窗、输入框、底部面板)的颜色对上。
  */
 @Composable
@@ -111,14 +113,23 @@ fun MikaTheme(
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
+    val context = LocalContext.current
+    val activePersona by remember(context) { WaifuProfileStore.observeActivePersona(context) }
+        .collectAsState(initial = remember(context) { WaifuProfileStore.readActivePersona(context) })
     // 背景图片设了「强调色跟随图片」时,用图上的主色代替设置里选的强调色
     val imageHue = appearanceSkin().accentHue
-    val colors = remember(dark, accent, imageHue) {
-        val base = palette(dark, accent)
+    val colors = remember(dark, accent, imageHue, activePersona) {
+        val base = if (dark) {
+            val personaBase = WaifuThemeTokens.forPersona(activePersona)
+            if (accent == ThemeAccent.Blue) personaBase
+            else accentTone(accent, dark = true).let { (color, on) -> personaBase.withAccent(color, on) }
+        } else {
+            palette(dark = false, accent = accent)
+        }
         if (imageHue == null) base else SkinAccent.tone(imageHue, dark).let { (color, on) -> base.withAccent(color, on) }
     }
     val materialColors = remember(colors) { scheme(colors) }
-    val layoutDirection = if (LocalContext.current.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+    val layoutDirection = if (context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
         LayoutDirection.Rtl
     } else {
         LayoutDirection.Ltr
@@ -163,7 +174,7 @@ private fun scheme(c: MikaColors): ColorScheme {
     val base = if (c.isDark) darkColorScheme() else lightColorScheme()
     if (c.isDark) {
         return base.copy(
-            // Project Waifu OLED (#05070D) + Cyan / Gold / Crimson app-wide Material scheme
+            // Project Waifu OLED (#05070D) + active persona accent app-wide Material scheme
             primary = c.accent, onPrimary = c.onAccent,
             primaryContainer = WaifuThemeTokens.MidnightAnswer, onPrimaryContainer = c.ink,
             secondary = WaifuThemeTokens.CyanPrimary, onSecondary = WaifuThemeTokens.OledBackground,
@@ -177,8 +188,8 @@ private fun scheme(c: MikaColors): ColorScheme {
             surfaceContainer = WaifuThemeTokens.MidnightSurface,
             surfaceContainerHigh = WaifuThemeTokens.MidnightAnswer,
             surfaceContainerHighest = WaifuThemeTokens.MidnightAnswer,
-            surfaceTint = WaifuThemeTokens.CyanPrimary,
-            outline = WaifuThemeTokens.CyanBorder, outlineVariant = c.hair,
+            surfaceTint = c.accent,
+            outline = c.edge, outlineVariant = c.hair,
             error = WaifuThemeTokens.CrimsonPrimary, onError = Color.White,
         )
     }

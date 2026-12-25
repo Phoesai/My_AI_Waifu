@@ -5,7 +5,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.phoesai.projectwaifu.ui.components.SegmentedControl
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
@@ -27,6 +29,9 @@ import androidx.compose.ui.unit.dp
 import com.phoesai.projectwaifu.R
 import com.phoesai.projectwaifu.core.prompt.PersonaPrompt
 import com.phoesai.projectwaifu.core.prompt.PersonaStyle
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
+import com.phoesai.projectwaifu.persona.ui.WaifuControlThemeSwitcher
+import com.phoesai.projectwaifu.persona.ui.WaifuPersonaProfileCard
 import com.phoesai.projectwaifu.settings.PersonaStore
 import com.phoesai.projectwaifu.settings.changesNothing
 import com.phoesai.projectwaifu.ui.components.GroupCard
@@ -50,6 +55,7 @@ fun PersonaScreen(store: PersonaStore, onBack: () -> Unit) {
     val c = MikaTheme.colors
     val active = remember { store.personas.value.firstOrNull { it.id == store.activeId.value } }
     val context = LocalContext.current
+    val waifuStore = remember(context) { WaifuProfileStore(context) }
     val myStyle = stringResource(R.string.persona_my_style)
     val saveFailed = stringResource(R.string.persona_save_failed)
 
@@ -77,7 +83,12 @@ fun PersonaScreen(store: PersonaStore, onBack: () -> Unit) {
     LifecycleResumeEffect(Unit) { onPauseOrDispose { latestPersist() } }
 
     PageScaffold(stringResource(R.string.persona_title), onBack) {
-        // 称呼:Mika 的自称,空着就是 Mika;只接受名字里该有的字符,别的当场提示,不悄悄删
+        WaifuPersonaProfileCard(store = waifuStore, showPersonaChips = false)
+        Spacer(Modifier.height(12.dp))
+        WaifuControlThemeSwitcher(store = waifuStore)
+        Spacer(Modifier.height(16.dp))
+
+        // 称呼:Project Waifu 的自称,空着就是 Project Waifu;只接受名字里该有的字符,别的当场提示,不悄悄删
         GroupCard(
             note = if (nicknameOk) stringResource(R.string.persona_nickname_about)
             else stringResource(R.string.persona_nickname_invalid, PersonaPrompt.MAX_NICKNAME),
