@@ -72,7 +72,9 @@ fun FloatingIconRail(
                 accentColor = accentColor,
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    modifier = Modifier
+                        .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.94f))
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
