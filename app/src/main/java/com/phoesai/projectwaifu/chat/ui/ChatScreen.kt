@@ -680,8 +680,10 @@ fun ChatScreen(
         val composerBottomDp = with(density) { composerHeight.toDp() }
         var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
         var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
-        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
+        var showBrainOverlay by rememberSaveable { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = showBentoCockpit || showBrainOverlay) {
             showBentoCockpit = false
+            showBrainOverlay = false
             railDestination = WaifuRailDestination.CHAT
         }
 
