@@ -101,6 +101,7 @@ fun WaifuBentoDashboard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.92f))
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
