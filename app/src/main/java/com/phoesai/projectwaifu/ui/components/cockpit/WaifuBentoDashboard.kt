@@ -101,6 +101,7 @@ fun WaifuBentoDashboard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.92f))
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -202,6 +203,7 @@ fun WaifuBentoDashboard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.92f))
                     .padding(14.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -242,6 +244,7 @@ private fun TelemetryArcTile(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.92f))
                 .padding(vertical = 10.dp, horizontal = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),

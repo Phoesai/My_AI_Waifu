@@ -11,11 +11,11 @@ import org.junit.Test
 
 /** 外观改了(设置页或任务里)界面当场跟着换,不靠重建界面。 */
 class FeatureFlagsThemeTest {
-    @Test fun defaultsToSystemAndUnknownFallsBack() {
+    @Test fun defaultsToDarkAndUnknownFallsBack() {
         val prefs = FeatureFlagsCapsuleTest.MemoryPrefs()
-        assertEquals(ThemeMode.System, FeatureFlags(prefs).themeMode())
+        assertEquals(ThemeMode.Dark, FeatureFlags(prefs).themeMode())
         prefs.edit().putString("theme_mode", "Sepia").commit()
-        assertEquals(ThemeMode.System, FeatureFlags(prefs).themeMode())
+        assertEquals(ThemeMode.Dark, FeatureFlags(prefs).themeMode())
     }
 
     @Test fun changesEmitCurrentThenEachChange() = runTest {
@@ -23,11 +23,11 @@ class FeatureFlagsThemeTest {
         val seen = mutableListOf<ThemeMode>()
         val job = launch { flags.themeModeChanges().take(3).toList(seen) }
         runCurrent()
-        flags.setThemeMode(ThemeMode.Dark)
+        flags.setThemeMode(ThemeMode.System)
         runCurrent()
         SelfConfigImpl(flags).set("appearance", "light")
         job.join()
-        assertEquals(listOf(ThemeMode.System, ThemeMode.Dark, ThemeMode.Light), seen)
+        assertEquals(listOf(ThemeMode.Dark, ThemeMode.System, ThemeMode.Light), seen)
     }
 
     @Test fun accentDefaultsToBlueAndUnknownFallsBack() {
