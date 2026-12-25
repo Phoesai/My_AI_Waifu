@@ -244,6 +244,7 @@ private fun TelemetryArcTile(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(WaifuThemeTokens.MidnightSurface.copy(alpha = 0.92f))
                 .padding(vertical = 10.dp, horizontal = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
