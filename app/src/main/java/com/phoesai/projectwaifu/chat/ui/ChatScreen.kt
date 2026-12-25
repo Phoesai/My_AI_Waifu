@@ -398,6 +398,13 @@ fun ChatScreen(
     }
 
     val context = LocalContext.current
+    val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+    val activePersona by profileStore.activePersona.collectAsState()
+    val personaAccent = when (activePersona) {
+        WaifuPersona.ALICE -> WaifuThemeTokens.GoldHighlight
+        WaifuPersona.ZERO_TWO -> WaifuThemeTokens.CrimsonPrimary
+        WaifuPersona.MIKASA -> WaifuThemeTokens.CyanPrimary
+    }
 
     val c = MikaTheme.colors
     val haze = remember { HazeState() }
