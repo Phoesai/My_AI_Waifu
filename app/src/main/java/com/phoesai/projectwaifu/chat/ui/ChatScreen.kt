@@ -398,6 +398,13 @@ fun ChatScreen(
     }
 
     val context = LocalContext.current
+    val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
+    val activePersona by profileStore.activePersona.collectAsState()
+    val personaAccent = when (activePersona) {
+        WaifuPersona.ALICE -> WaifuThemeTokens.GoldHighlight
+        WaifuPersona.ZERO_TWO -> WaifuThemeTokens.CrimsonPrimary
+        WaifuPersona.MIKASA -> WaifuThemeTokens.CyanPrimary
+    }
 
     val c = MikaTheme.colors
     val haze = remember { HazeState() }
@@ -466,7 +473,15 @@ fun ChatScreen(
             ) {
                 if (emptyConversation) {
                     item("empty") {
-                        EmptyState(ui.conversationId, Modifier.fillParentMaxHeight(), reduceMotion = reduceMotion, fieldFocused = composerFocused, onSkydive = onSkydive, onPick = pickTask)
+                        EmptyState(
+                            ui.conversationId,
+                            Modifier.fillParentMaxHeight(),
+                            reduceMotion = reduceMotion,
+                            fieldFocused = composerFocused,
+                            activePersonaOverride = activePersona,
+                            onSkydive = onSkydive,
+                            onPick = pickTask,
+                        )
                     }
                 }
                 ui.exchanges.forEachIndexed { i, ex ->
@@ -503,15 +518,8 @@ fun ChatScreen(
 
         // 状态栏和顶栏后面从页面底色淡出到透明:往上滚的内容不和时间、电量叠在一起
         val topFade = MikaTheme.colors.bg.let { bg -> remember(bg) { Brush.verticalGradient(0f to bg, 0.4f to bg, 1f to bg.copy(alpha = 0f)) } }
-        val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
-        val activePersona by profileStore.activePersona.collectAsState()
-        val personaAccent = when (activePersona) {
-            WaifuPersona.ALICE -> WaifuThemeTokens.GoldHighlight
-            WaifuPersona.ZERO_TWO -> WaifuThemeTokens.CrimsonPrimary
-            WaifuPersona.MIKASA -> WaifuThemeTokens.CyanPrimary
-        }
         Column(Modifier.behindMenu(menuOpen) { lift.value }.background(topFade).onSizeChanged { topHeight = it.height }) {
-            // Project Waifu Sci-Fi Cockpit Top Bar: Left (Menu + New) / Center (Brand + Active Persona) / Right (Voice Call + More)
+            // Project Waifu Sci-Fi Cockpit Top Bar: Left (Menu + New) / Center (Compact Brand + Active Persona) / Right (Voice Call + More)
             Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
                 Box(
                     Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
@@ -531,23 +539,23 @@ fun ChatScreen(
                                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.chat_usage_title)) { showUsage = true }
                                 .testTag("chat-usage-title")
                                 .height(MikaSize.IconButton + 4.dp)
-                                .padding(horizontal = 14.dp),
+                                .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Box(
                                 Modifier
-                                    .size(8.dp)
+                                    .size(7.dp)
                                     .clip(CircleShape)
                                     .background(personaAccent),
                             )
                             Text(
-                                text = ChatCopy.APP_TITLE,
-                                style = MikaType.Title.copy(
+                                text = "WAIFU",
+                                style = MikaType.BodyStrong.copy(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.6.sp,
                                     fontFamily = FontFamily.Monospace,
-                                ).withProjectWaifuBurmeseTypography(ChatCopy.APP_TITLE),
+                                ),
                                 color = c.ink,
                                 maxLines = 1,
                             )
@@ -556,10 +564,11 @@ fun ChatScreen(
                                 style = MikaType.Micro.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace,
-                                    letterSpacing = 0.8.sp,
+                                    letterSpacing = 0.6.sp,
                                 ),
                                 color = personaAccent,
                                 maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -671,8 +680,10 @@ fun ChatScreen(
         val composerBottomDp = with(density) { composerHeight.toDp() }
         var railDestination by rememberSaveable { mutableStateOf(WaifuRailDestination.CHAT) }
         var showBentoCockpit by rememberSaveable { mutableStateOf(false) }
-        androidx.activity.compose.BackHandler(enabled = showBentoCockpit) {
+        var showBrainOverlay by rememberSaveable { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(enabled = showBentoCockpit || showBrainOverlay) {
             showBentoCockpit = false
+            showBrainOverlay = false
             railDestination = WaifuRailDestination.CHAT
         }
 
@@ -742,24 +753,43 @@ fun ChatScreen(
             }
         }
 
-        if (!composerFocused) {
+        if (showBrainOverlay) {
+            com.phoesai.projectwaifu.ui.components.cockpit.WaifuBrainOverlay(
+                projectNames = projects.map { it.name },
+                accentColor = personaAccent,
+                onClose = {
+                    showBrainOverlay = false
+                    railDestination = WaifuRailDestination.CHAT
+                },
+            )
+        }
+
+        if (!composerFocused && !showBrainOverlay) {
             FloatingIconRail(
                 selected = railDestination,
                 onSelect = { dest ->
                     railDestination = dest
                     when (dest) {
-                        WaifuRailDestination.CHAT -> showBentoCockpit = false
-                        WaifuRailDestination.ASSISTANT -> showBentoCockpit = !showBentoCockpit
+                        WaifuRailDestination.CHAT -> {
+                            showBentoCockpit = false
+                            showBrainOverlay = false
+                        }
+                        WaifuRailDestination.ASSISTANT -> {
+                            showBrainOverlay = false
+                            showBentoCockpit = !showBentoCockpit
+                        }
                         WaifuRailDestination.WORKSPACE -> {
                             showBentoCockpit = false
+                            showBrainOverlay = false
                             deviceBrowserConversation = vm.libraryTargetConversation()
                         }
                         WaifuRailDestination.BRAIN -> {
                             showBentoCockpit = false
-                            onOpenDrawer()
+                            showBrainOverlay = true
                         }
                         WaifuRailDestination.CONTROL -> {
                             showBentoCockpit = false
+                            showBrainOverlay = false
                             openSettings()
                         }
                     }
@@ -775,8 +805,8 @@ fun ChatScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .behindMenu(menuOpen) { lift.value }
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .padding(bottom = (composerBottomDp - 4.dp).coerceAtLeast(0.dp)),
+                    .padding(horizontal = 12.dp)
+                    .padding(bottom = composerBottomDp + 8.dp),
             )
         }
 
