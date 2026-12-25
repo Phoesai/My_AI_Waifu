@@ -79,13 +79,15 @@ internal fun EmptyState(
     reduceMotion: Boolean = false,
     /** 输入框此刻有焦点:失焦的那一刻示例就回来,不等收键盘的动画放完。 */
     fieldFocused: Boolean = false,
+    activePersonaOverride: WaifuPersona? = null,
     onSkydive: (() -> Unit)? = null,
     onPick: (RecommendedTask) -> Unit,
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
     val profileStore = remember(context) { WaifuProfileStore(context.applicationContext) }
-    val activePersona by profileStore.activePersona.collectAsState()
+    val storedPersona by profileStore.activePersona.collectAsState()
+    val activePersona = activePersonaOverride ?: storedPersona
     val ttsState by TtsPlaybackStateHolder.state.collectAsState()
     val (personaPrimary, personaSecondary) = when (activePersona) {
         WaifuPersona.ALICE -> WaifuColors.AlicePrimary to WaifuColors.AliceSecondary
