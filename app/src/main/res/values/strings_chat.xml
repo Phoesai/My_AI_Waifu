@@ -314,8 +314,8 @@
     <string name="chat_idea_screenshot">Find my most recent screenshot</string>
     <string name="chat_idea_meeting">Add a meeting tomorrow at 3 pm</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">Share Mika with a friend</string>
-    <string name="chat_example_share">Share the Mika project link https://github.com/phoesai/projectwaifu with a friend, and tell them it can operate the phone for them.</string>
+    <string name="chat_example_share_title">Share Project Waifu with a friend</string>
+    <string name="chat_example_share">Share the Project Waifu link https://github.com/phoesai/projectwaifu with a friend, and tell them it can operate the phone for them.</string>
     <string name="chat_video">Video</string>
     <string name="chat_video_play">Play</string>
     <string name="chat_editing_message">Editing message</string>
