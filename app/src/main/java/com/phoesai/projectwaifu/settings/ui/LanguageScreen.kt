@@ -13,6 +13,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.phoesai.projectwaifu.i18n.uiLocale
+import com.phoesai.projectwaifu.persona.WaifuProfileStore
+import com.phoesai.projectwaifu.persona.ui.WaifuControlThemeSwitcher
 import com.phoesai.projectwaifu.ui.components.RowChevron
 import com.phoesai.projectwaifu.ui.components.RowValue
 import java.util.Locale
@@ -71,6 +73,7 @@ import com.phoesai.projectwaifu.ui.theme.MikaType
 fun LanguageScreen(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val flags = remember { FeatureFlags.get(context) }
+    val waifuStore = remember(context) { WaifuProfileStore(context) }
     // 跟着设置走:任务里改了外观,这页也对得上
     val themeMode by remember(flags) { flags.themeModeChanges() }.collectAsState(flags.themeMode())
     val themeAccent by remember(flags) { flags.themeAccentChanges() }.collectAsState(flags.themeAccent())
@@ -93,6 +96,8 @@ fun LanguageScreen(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, onB
         return LanguagePickScreen(language, onLanguage, onBack = { languageOpen = false })
     }
     PageScaffold(stringResource(R.string.appearance_title), onBack) {
+        WaifuControlThemeSwitcher(store = waifuStore)
+        Spacer(Modifier.height(12.dp))
         GroupLabel(stringResource(R.string.appearance_group))
         GroupCard {
             Column(Modifier.fillMaxWidth().focusHighlightTarget(SettingsFocusKey.APPEARANCE)) {

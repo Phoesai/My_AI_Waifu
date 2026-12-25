@@ -1,6 +1,7 @@
 package com.phoesai.projectwaifu.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import com.phoesai.projectwaifu.persona.WaifuPersona
 
 /**
  * Single source of truth for Project Waifu OLED dark theme tokens:
@@ -151,4 +152,11 @@ object WaifuThemeTokens {
         grid = MidnightGrid,
         isDark = true,
     )
+
+    /** Resolves the OLED dark [MikaColors] palette matching the active [WaifuPersona]. */
+    fun forPersona(persona: WaifuPersona): MikaColors = when (persona) {
+        WaifuPersona.ALICE -> GoldenIntegrityDarkColors
+        WaifuPersona.ZERO_TWO -> CrimsonDarlingDarkColors
+        WaifuPersona.MIKASA -> MikasaCyanSteelDarkColors
+    }
 }
