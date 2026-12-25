@@ -473,7 +473,15 @@ fun ChatScreen(
             ) {
                 if (emptyConversation) {
                     item("empty") {
-                        EmptyState(ui.conversationId, Modifier.fillParentMaxHeight(), reduceMotion = reduceMotion, fieldFocused = composerFocused, onSkydive = onSkydive, onPick = pickTask)
+                        EmptyState(
+                            ui.conversationId,
+                            Modifier.fillParentMaxHeight(),
+                            reduceMotion = reduceMotion,
+                            fieldFocused = composerFocused,
+                            activePersonaOverride = activePersona,
+                            onSkydive = onSkydive,
+                            onPick = pickTask,
+                        )
                     }
                 }
                 ui.exchanges.forEachIndexed { i, ex ->
